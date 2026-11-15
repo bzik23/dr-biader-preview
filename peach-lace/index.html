@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
 <title>ד״ר ביאדר - אפרסק ותחרה</title>
-<script>(function(){var r=document.documentElement,v=(location.search.match(/[?&]v=(a|b|c|d)/)||[])[1];r.setAttribute("data-palette","peach");if(!v){try{v=localStorage.getItem("biader-ver")}catch(e){}}if(v==="b"||v==="c"||v==="d")r.setAttribute("data-style",v);})();</script>
+<script>(function(){var r=document.documentElement,v=(location.search.match(/[?&]v=(a|b|c|d|e)/)||[])[1];r.setAttribute("data-palette","peach");if(!v){try{v=localStorage.getItem("biader-ver")}catch(e){}}if(v==="b"||v==="c"||v==="d"||v==="e")r.setAttribute("data-style",v);})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1134,6 +1134,40 @@ section.tone-g100{background:var(--g100)!important}
 /* version switcher mark for D: play triangle */
 .pal--ver [data-ver="d"]::before,.pal--ver [data-href$="v=d"]::before{content:"";position:absolute;inset:8px 7px 8px 10px;background:rgba(255,255,255,.95);
   clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* =====================================================================
+   VERSION E "FRAMED VIDEO": like D (only the middle clip, copy beside
+   it, rest of page = A) but the video is smaller: a framed rectangle
+   in the left column with an offset lace block behind it.
+   Applied only under html[data-style="e"]; video src swapped in JS.
+   ===================================================================== */
+:root[data-style="e"] .hero{padding:calc(72px + env(safe-area-inset-top,0px) + clamp(20px,3vw,40px)) 0 clamp(52px,6vw,84px)}
+:root[data-style="e"] .hero-grid2{grid-template-columns:1fr 1fr}
+:root[data-style="e"] .hero-art{width:min(100%,450px);aspect-ratio:auto;height:min(70vh,620px);height:min(70svh,620px);min-height:440px;margin:0;justify-self:center}
+:root[data-style="e"] .arch{border-radius:6px}
+:root[data-style="e"] .a-pist{display:none}
+:root[data-style="e"] .a-lace{transform:translate(6%,5%)}
+:root[data-style="e"] .a-vid{background-image:url(../media/panel-poster.jpg)}
+:root[data-style="e"] .a-vid video{object-position:center 40%}
+:root[data-style="e"] .a-vid::after{inset:14px;border-radius:2px}
+
+@media (max-width:980px){
+  :root[data-style="e"] .hero-grid2{grid-template-columns:1fr}
+  :root[data-style="e"] .hero-art{order:-1;width:min(100%,420px);height:54svh;min-height:340px;margin:0 auto 34px}
+  :root[data-style="e"] .a-lace{transform:translate(4%,4%)}
+}
+
+/* version switcher mark for E: small play triangle */
+.pal--ver [data-ver="e"]::before,.pal--ver [data-href$="v=e"]::before{content:"";position:absolute;inset:10px 9px 10px 12px;background:rgba(255,255,255,.95);
+  clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* header fit with 6 version circles */
+.nav-links{gap:1.5rem}
+.nav-links a{white-space:nowrap}
+.pal.pal--ver{gap:3px;padding:3px}
+.pal.pal--ver button{width:25px;height:25px}
+@media (max-width:560px){.pal.pal--ver{gap:2px;padding:2px}.pal.pal--ver button{width:22px;height:22px}.pal--ver button::before{transform:scale(.82)}#hdr .nav-right{gap:6px}}
+@media (max-width:370px){#hdr .brand-logo{height:26px}}
 </style>
 
 <div id="app">
@@ -1165,6 +1199,7 @@ section.tone-g100{background:var(--g100)!important}
           <button type="button" data-ver="b" style="--a:#5C7A36;--b:#F3C4AA" aria-label="גרסה ב - עיגולים ותחרה רקומה" title="גרסה ב - עיגולים ותחרה רקומה"></button>
           <button type="button" data-ver="c" style="--a:#93B067;--b:#EFA584" aria-label="גרסה ג - עלי כותרת" title="גרסה ג - עלי כותרת"></button>
           <button type="button" data-ver="d" style="--a:#EFA584;--b:#C8714C" aria-label="גרסה ד - סרטון גדול" title="גרסה ד - סרטון גדול"></button>
+          <button type="button" data-ver="e" style="--a:#EFA584;--b:#93B067" aria-label="גרסה ה - סרטון ממוסגר" title="גרסה ה - סרטון ממוסגר"></button>
           <button type="button" data-ver="o" data-href="../peach-original/" style="--a:#EFA584;--b:#93B067" aria-label="המקורית - אפרסק פיסטוק מעמוד הפלטות" title="המקורית - אפרסק פיסטוק מעמוד הפלטות"></button>
         </div>
         <button class="icon-btn" id="theme" aria-label="החלפת מצב תצוגה" title="מצב בהיר/כהה">
@@ -1774,7 +1809,7 @@ section.tone-g100{background:var(--g100)!important}
 <script>
 (function(){
   var root=document.documentElement,toast=document.getElementById("palToast"),t;
-  var names={a:"גרסה א · קשתות ותחרה",b:"גרסה ב · עיגולים ותחרה רקומה",c:"גרסה ג · עלי כותרת",d:"גרסה ד · סרטון גדול"};
+  var names={a:"גרסה א · קשתות ותחרה",b:"גרסה ב · עיגולים ותחרה רקומה",c:"גרסה ג · עלי כותרת",d:"גרסה ד · סרטון גדול",e:"גרסה ה · סרטון ממוסגר"};
   function mark(v){document.querySelectorAll(".pal--ver [data-ver]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ver===v?"true":"false");});}
   function set(v){
     if(v!=="a")root.setAttribute("data-style",v);else root.removeAttribute("data-style");vid(v);
@@ -1782,9 +1817,9 @@ section.tone-g100{background:var(--g100)!important}
     toast.textContent=names[v];toast.classList.add("on");clearTimeout(t);t=setTimeout(function(){toast.classList.remove("on");},1600);
   }
   function vid(v){var el=document.querySelector(".a-vid video");if(!el)return;var s=el.querySelector("source");
-    var want=v==="d"?"../media/panel-mid.mp4":"../media/panel-left.mp4";
+    var mid=v==="d"||v==="e";var want=mid?"../media/panel-mid.mp4":"../media/panel-left.mp4";
     if(s.getAttribute("src")===want)return;s.setAttribute("src",want);
-    el.poster=v==="d"?"../media/panel-poster.jpg":"../media/panel-left-poster.jpg";el.load();var pr=el.play();if(pr&&pr.catch)pr.catch(function(){});}
+    el.poster=mid?"../media/panel-poster.jpg":"../media/panel-left-poster.jpg";el.load();var pr=el.play();if(pr&&pr.catch)pr.catch(function(){});}
   mark(root.getAttribute("data-style")||"a");vid(root.getAttribute("data-style")||"a");
   document.querySelectorAll(".pal--ver [data-ver]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.href){location.href=b.dataset.href;return;}set(b.dataset.ver);});});
 })();
