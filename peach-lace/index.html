@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
 <title>ד״ר ביאדר - אפרסק ותחרה</title>
-<script>(function(){var r=document.documentElement,v=(location.search.match(/[?&]v=(a|b)/)||[])[1];r.setAttribute("data-palette","peach");if(!v){try{v=localStorage.getItem("biader-ver")}catch(e){}}if(v==="b")r.setAttribute("data-style","b");})();</script>
+<script>(function(){var r=document.documentElement,v=(location.search.match(/[?&]v=(a|b|c)/)||[])[1];r.setAttribute("data-palette","peach");if(!v){try{v=localStorage.getItem("biader-ver")}catch(e){}}if(v==="b"||v==="c")r.setAttribute("data-style",v);})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1024,6 +1024,80 @@ section.tone-g100{background:var(--g100)!important}
 /* version switcher */
 .pal--ver button{width:28px;height:28px}
 .pal--ver [data-ver="b"]::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.95)}
+
+/* =====================================================================
+   VERSION C "PETAL": same peach+pistachio bands & lace as A, but no
+   arches or circles: leaf/petal frames (two opposite corners rounded),
+   alternating direction, layered offsets, pinking-shear zigzag edges.
+   Applied only under html[data-style="c"].
+   ===================================================================== */
+:root[data-style="c"]{
+  --leaf-r:clamp(64px,8vw,120px);
+  --leaf:0 var(--leaf-r) 0 var(--leaf-r);
+  --leaf-m:var(--leaf-r) 0 var(--leaf-r) 0;
+  --leaf-s:0 44px 0 44px;
+  --leaf-sm:44px 0 44px 0;
+  --zigzag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v1L12 11.5 0 1zM10.8 3.6h2.4v2.4h-2.4z'/%3E%3C/svg%3E");
+}
+/* zigzag trim instead of scallops */
+:root[data-style="c"] .edge{height:12px}
+:root[data-style="c"] .edge::before{-webkit-mask:var(--zigzag) repeat-x center top/24px 12px;mask:var(--zigzag) repeat-x center top/24px 12px}
+
+/* buttons: petal shaped */
+:root[data-style="c"] .btn{border-radius:0 22px 0 22px}
+:root[data-style="c"] .icon-btn{border-radius:50%}
+
+/* hero: video in a petal frame, mirrored lace block + pistachio petal behind */
+:root[data-style="c"] .hero-art{width:min(100%,400px);aspect-ratio:4/5}
+:root[data-style="c"] .arch{border-radius:var(--leaf)}
+:root[data-style="c"] .a-lace{border-radius:var(--leaf-m);transform:translate(10%,7%)}
+:root[data-style="c"] .a-pist{transform:translate(-8%,-6%)}
+:root[data-style="c"] .a-vid::after{inset:10px;border-radius:0 calc(var(--leaf-r) - 10px) 0 calc(var(--leaf-r) - 10px)}
+:root[data-style="c"] .hero-quote{border-inline-start-width:0;padding-inline-start:0;padding-top:1rem;border-top:2px solid var(--olive);max-width:38ch}
+
+/* why cards */
+:root[data-style="c"] .why-card{border-radius:var(--leaf-s)}
+:root[data-style="c"] .why-card:nth-child(even){border-radius:var(--leaf-sm)}
+:root[data-style="c"] .why-num{border-bottom:2px solid var(--p300);display:inline-block;padding-bottom:.1rem;width:max-content}
+
+/* treatments: petal frames, direction alternates */
+:root[data-style="c"] .tcard-img{aspect-ratio:4/5}
+:root[data-style="c"] .tcard-img::before,
+:root[data-style="c"] .tcard-img .ph{border-radius:var(--leaf-s)}
+:root[data-style="c"] .tcard:nth-child(even) .tcard-img::before,
+:root[data-style="c"] .tcard:nth-child(even) .tcard-img .ph{border-radius:var(--leaf-sm)}
+:root[data-style="c"] .tcard-img::before{transform:translate(-6%,5%)}
+:root[data-style="c"] .tcard:hover .tcard-img::before{transform:translate(-9%,8%)}
+
+/* testimonials, B&A, form, gallery */
+:root[data-style="c"] .tst-card{border-radius:var(--leaf-s)}
+:root[data-style="c"] .tst-card:nth-child(even){border-radius:var(--leaf-sm)}
+:root[data-style="c"] .tst-score{border-radius:0 40px 0 40px}
+:root[data-style="c"] .ba-stage{border-radius:0 36px 0 36px}
+:root[data-style="c"] .ba-item:nth-child(even) .ba-stage{border-radius:36px 0 36px 0}
+:root[data-style="c"] form{border-radius:var(--leaf-s)}
+:root[data-style="c"] input,:root[data-style="c"] select,:root[data-style="c"] textarea{border-radius:0 12px 0 12px}
+:root[data-style="c"] .slide{border-radius:0 70px 0 70px}
+:root[data-style="c"] .slide:nth-child(even){border-radius:70px 0 70px 0}
+:root[data-style="c"] .flow-dot{border-radius:0 4px 0 4px;width:10px}
+:root[data-style="c"] .tst-dot{border-radius:0 4px 0 4px;width:10px}
+
+/* about: petal portrait, mirrored lace block behind */
+:root[data-style="c"] .about-art .about-media{border-radius:var(--leaf)}
+:root[data-style="c"] .about-media .frame{border-radius:0 calc(var(--leaf-r) - 14px) 0 calc(var(--leaf-r) - 14px)}
+:root[data-style="c"] .about-art .l1{border-radius:var(--leaf-m);transform:translate(9%,6%)}
+:root[data-style="c"] .about-art .l2{border-radius:var(--leaf);transform:translate(-7%,-5%)}
+:root[data-style="c"] .about .vision{border-inline-start-width:0;padding-inline-start:0;padding-top:1rem;border-top:2px solid var(--p300)}
+:root[data-style="c"] .cred span{border-radius:0 14px 0 14px}
+
+/* youtube */
+:root[data-style="c"] .yt-media::before{border-radius:var(--leaf-m)}
+:root[data-style="c"] .yt-media .ph{border-radius:var(--leaf)}
+
+.pal--ver [data-ver="o"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+/* version switcher mark for C */
+.pal--ver [data-ver="a"]::before,.pal--ver [data-href$="v=a"]::before{content:"";position:absolute;inset:7px 8px 6px;border:1.5px solid rgba(255,255,255,.95);border-radius:99px 99px 2px 2px}
+.pal--ver [data-ver="c"]::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(255,255,255,.95);border-radius:0 7px 0 7px}
 </style>
 
 <div id="app">
@@ -1053,6 +1127,8 @@ section.tone-g100{background:var(--g100)!important}
         <div class="pal pal--ver" role="group" aria-label="בחירת גרסת עיצוב">
           <button type="button" data-ver="a" style="--a:#EFA584;--b:#93B067" aria-label="גרסה א - קשתות ותחרה" title="גרסה א - קשתות ותחרה"></button>
           <button type="button" data-ver="b" style="--a:#5C7A36;--b:#F3C4AA" aria-label="גרסה ב - עיגולים ותחרה רקומה" title="גרסה ב - עיגולים ותחרה רקומה"></button>
+          <button type="button" data-ver="c" style="--a:#93B067;--b:#EFA584" aria-label="גרסה ג - עלי כותרת" title="גרסה ג - עלי כותרת"></button>
+          <button type="button" data-ver="o" data-href="../peach-original/" style="--a:#EFA584;--b:#93B067" aria-label="המקורית - אפרסק פיסטוק מעמוד הפלטות" title="המקורית - אפרסק פיסטוק מעמוד הפלטות"></button>
         </div>
         <button class="icon-btn" id="theme" aria-label="החלפת מצב תצוגה" title="מצב בהיר/כהה">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" id="theme-ic"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
@@ -1661,15 +1737,15 @@ section.tone-g100{background:var(--g100)!important}
 <script>
 (function(){
   var root=document.documentElement,toast=document.getElementById("palToast"),t;
-  var names={a:"גרסה א · קשתות ותחרה",b:"גרסה ב · עיגולים ותחרה רקומה"};
+  var names={a:"גרסה א · קשתות ותחרה",b:"גרסה ב · עיגולים ותחרה רקומה",c:"גרסה ג · עלי כותרת"};
   function mark(v){document.querySelectorAll(".pal--ver [data-ver]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ver===v?"true":"false");});}
   function set(v){
-    if(v==="b")root.setAttribute("data-style","b");else root.removeAttribute("data-style");
+    if(v==="b"||v==="c")root.setAttribute("data-style",v);else root.removeAttribute("data-style");
     mark(v);try{localStorage.setItem("biader-ver",v);}catch(e){}
     toast.textContent=names[v];toast.classList.add("on");clearTimeout(t);t=setTimeout(function(){toast.classList.remove("on");},1600);
   }
-  mark(root.getAttribute("data-style")==="b"?"b":"a");
-  document.querySelectorAll(".pal--ver [data-ver]").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.ver);});});
+  mark(root.getAttribute("data-style")||"a");
+  document.querySelectorAll(".pal--ver [data-ver]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.href){location.href=b.dataset.href;return;}set(b.dataset.ver);});});
 })();
 </script>
 </body></html>
