@@ -943,6 +943,18 @@ html.a11y-still .hero-id{opacity:1!important}
 /* ===== about moved up under the trust strip (25/12), doctor in his clinic ===== */
 #about{padding-top:clamp(40px,5vw,80px)}
 #about .about-media img{object-position:64% 50%}
+
+/* ===== kids tile open state (25/12): boy pulled left, brighter, clear of the menu ===== */
+@media (hover:hover) and (min-width:981px){
+  .treat-gallery:hover .tcat--kids:hover img{object-fit:contain;object-position:0% 100%;transform:translateX(-15%) scale(1.04);transform-origin:50% 100%;filter:brightness(1.1) saturate(1.04)}
+  .treat-gallery:hover .tcat--kids:hover::after{background:
+    linear-gradient(to left, rgba(var(--shade-rgb),.9) 0%, rgba(var(--shade-rgb),.74) 24%, rgba(var(--shade-rgb),.22) 44%, rgba(var(--shade-rgb),0) 58%),
+    linear-gradient(to top, rgba(var(--shade-rgb),.28) 0%, rgba(var(--shade-rgb),0) 26%)}
+}
+
+/* nose tile: face centred when closed, pulled left of the menu when open */
+.tcat img.tcat-nose-img{object-position:14% 40%}
+@media (hover:hover) and (min-width:981px){.treat-gallery:hover .tcat:hover img.tcat-nose-img{object-position:0% 40%}}
 </style>
 
 <div id="app">
@@ -1126,7 +1138,7 @@ html.a11y-still .hero-id{opacity:1!important}
           <div class="tcat-label"><h3>ניתוחי חזה</h3><span class="tcat-sub">הרמה · הגדלה · הקטנה</span><div class="tcat-list"><ul class="tcat-list-in"><li>הגדלת חזה</li><li>הקטנת חזה</li><li>הרמת חזה</li><li>החלפת שתלים</li><li>גניקומסטיה</li></ul></div><span class="t-arrow">←</span></div>
         </a>
         <a class="tcat rv" href="#contact" aria-label="ניתוחי אף">
-          <img src="../img/cat-nose-man.jpg" alt="גבר צעיר בפרופיל לפני ניתוח אף, להמחשה" style="object-position:50% 40%">
+          <img src="../img/cat-nose-man.jpg" alt="גבר צעיר בפרופיל לפני ניתוח אף, להמחשה" class="tcat-nose-img">
           <div class="tcat-label"><h3>ניתוחי אף</h3><span class="tcat-sub">גישה סגורה ופתוחה</span><span class="t-arrow">←</span></div>
         </a>
         <a class="tcat rv" href="#contact" aria-label="עיצוב הגוף">
