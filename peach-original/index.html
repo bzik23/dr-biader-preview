@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
 <title>ד״ר ביאדר - אפרסק פיסטוק מקורי</title>
-<script>document.documentElement.setAttribute("data-palette","peach");</script>
+<script>document.documentElement.setAttribute("data-palette","peach");document.documentElement.setAttribute("data-theme","light");</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -867,7 +867,7 @@ footer{background:var(--foot-bg);color:rgb(var(--foot-rgb));
 
 /* ===== accessibility widget (25/12): bottom-left ===== */
 .a11y-btn{position:fixed;z-index:56;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:calc(18px + env(safe-area-inset-left,0px));
-  width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;
+  width:52px;height:52px;border-radius:50%;border:0;background:var(--mauve);color:var(--ink);display:grid;place-items:center;cursor:pointer;
   box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transition:transform .3s}
 .a11y-btn:hover{transform:scale(1.08)}
 .a11y-btn:focus-visible,.a11y-panel button:focus-visible,.a11y-panel a:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:3px}
@@ -906,6 +906,7 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
 .treat-gallery{grid-template-columns:repeat(6,1fr)}
 @media (max-width:980px){.treat-gallery{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.treat-gallery{grid-template-columns:1fr}}
+.hero-rating{margin-top:1.8rem}
 </style>
 
 <div id="app">
@@ -932,9 +933,6 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>
         </a>
         <a href="#contact" class="btn btn-primary" style="padding:.7em 1.3em">לתיאום ייעוץ</a>
-        <button class="icon-btn" id="theme" aria-label="החלפת מצב תצוגה" title="מצב בהיר/כהה">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" id="theme-ic"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
-        </button>
         <button class="icon-btn burger" id="burger" aria-label="תפריט">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
@@ -973,10 +971,6 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
             “בחרתי בכירורגיה פלסטית מאחר וזה התחום היחידי שבו אתה בוחר להינתח, ולא מאין ברירה.”
             <cite>ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית</cite>
           </blockquote>
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">לתיאום פגישת ייעוץ</a>
-            <a href="#wa" class="btn btn-ghost" data-wa>שיחה בוואטסאפ</a>
-          </div>
           <div class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 222 חוות דעת מטופלים</div>
         </div>
       </div>
@@ -1373,24 +1367,8 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
   "use strict";
   var root=document.documentElement;
 
-  /* THEME */
-  var stored;try{stored=localStorage.getItem("biader-theme");}catch(e){}
-  if(stored)root.setAttribute("data-theme",stored);
-  function sunMoon(){
-    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
-    var ic=document.getElementById("theme-ic");
-    if(dark){ic.innerHTML='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';}
-    else{ic.innerHTML='<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>';}
-  }
-  sunMoon();
-  document.getElementById("theme").addEventListener("click",function(){
-    var cur=root.getAttribute("data-theme");
-    var isDark=cur==="dark"||(!cur&&matchMedia("(prefers-color-scheme:dark)").matches);
-    var next=isDark?"light":"dark";
-    root.setAttribute("data-theme",next);
-    try{localStorage.setItem("biader-theme",next);}catch(e){}
-    sunMoon();
-  });
+  /* THEME: light only (toggle removed 25/12) */
+  root.setAttribute("data-theme","light");
 
   /* HEADER SCROLL */
   var hdr=document.getElementById("hdr");
