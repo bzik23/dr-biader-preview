@@ -847,13 +847,23 @@ footer{background:var(--foot-bg);color:rgb(var(--foot-rgb));
     linear-gradient(to top, rgba(var(--scrim-rgb),.32) 0%, rgba(var(--scrim-rgb),0) 38%),
     radial-gradient(120% 90% at 86% 8%, var(--mauve-soft) 0%, transparent 46%)}
 }
-.hero h1{font-size:clamp(2.3rem,4.2vw,4.5rem);line-height:1.05;letter-spacing:-.015em;text-shadow:none;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* hero typography = /signature/ (Frank Ruhl 700, ink + mauve-deep italic, line rise) */
+.hero h1.blend{font-size:clamp(2.4rem,4.3vw,4.6rem);line-height:1.04;font-weight:700;color:var(--ink);text-shadow:none;margin-top:.9rem;
+  letter-spacing:-.015em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .hero .eyebrow{font-size:.82rem;letter-spacing:.2em}
-.hero-quote{font-size:clamp(1.12rem,1.45vw,1.42rem);line-height:1.6;margin-top:2rem;text-shadow:none}
+.hero-quote{text-shadow:none;font-size:clamp(1.12rem,1.45vw,1.42rem);line-height:1.6;color:var(--ink);border-inline-start-width:2px;margin-top:2rem}
 .hero-quote cite{font-size:.86rem}
 .hero-rating{font-size:.95rem}
-@media (max-width:980px){.hero h1{font-size:clamp(2.1rem,8.6vw,3rem)}}
+.hero h1.blend .accent{color:var(--mauve-deep);font-style:italic;font-family:var(--font-display)}
+.hero h1.blend .l{display:block;white-space:nowrap;overflow:hidden;padding:0 .14em .08em;margin-inline:-.14em}
+.hero h1.blend .l>span{display:block;transform:translateY(105%);animation:sgRise 1.25s cubic-bezier(.22,.8,.24,1) .15s forwards}
+.hero h1.blend .l+.l>span{animation-delay:.3s}
+@keyframes sgRise{to{transform:none}}
+.hero-copy>.eyebrow,.hero-quote,.hero-cta,.hero-rating{opacity:0;animation:sgFade 1s cubic-bezier(.22,.8,.24,1) forwards}
+.hero-copy>.eyebrow{animation-delay:.05s}.hero-quote{animation-delay:.6s;max-width:34ch}.hero-cta{animation-delay:.75s}.hero-rating{animation-delay:.85s}
+@keyframes sgFade{to{opacity:1}}
+@media (max-width:980px){.hero h1.blend{font-size:clamp(2.3rem,10vw,3.2rem)}.hero-quote{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){.hero h1.blend .l>span{transform:none;animation:none}.hero-copy>.eyebrow,.hero-quote,.hero-cta,.hero-rating{opacity:1;animation:none}}
 </style>
 
 <div id="app">
@@ -922,9 +932,9 @@ footer{background:var(--foot-bg);color:rgb(var(--foot-rgb));
         </div>
       </div>
       <div class="wrap hero-inner">
-        <div class="hero-copy rv">
+        <div class="hero-copy">
           <span class="eyebrow">כירורגיה פלסטית · משחזרת · קרניופציאלית</span>
-          <h1>אסתטיקה טבעית,<br><span class="accent">בראייה של כירורג</span></h1>
+          <h1 class="blend"><span class="l"><span>אסתטיקה טבעית,</span></span><span class="l"><span class="accent">בראייה של כירורג</span></span></h1>
           <blockquote class="hero-quote">
             “בחרתי בכירורגיה פלסטית מאחר וזה התחום היחידי שבו אתה בוחר להינתח, ולא מאין ברירה.”
             <cite>ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית</cite>
