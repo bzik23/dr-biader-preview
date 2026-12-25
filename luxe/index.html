@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ד״ר ביאדר בלאל · מומחה לכירורגיה פלסטית</title>
+<meta name="description" content="ד״ר ביאדר בלאל, מומחה לכירורגיה פלסטית. מרפאה ברמת החייל, תל אביב.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;600&display=swap">
+<link rel="preload" as="image" href="media/hero-clinic-poster.jpg">
+<style>
+/* ============ CONCEPT ============
+   A fine shopping street: one uniform warm-ivory surface, one image at a time,
+   full resolution (no blur, no filters), 2-3 things per screen, very little copy.
+   Ink for text, the logo's gold only as a hairline accent. */
+:root{
+  --bg:#F6F0EA;
+  --ink:#1D1A17;
+  --muted:#6E655E;
+  --line:rgba(29,26,23,.14);
+  --gold:#A98A45;
+  --pad:clamp(20px,5vw,80px);
+  --display:"Frank Ruhl Libre",Georgia,serif;
+  --body:"Assistant",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.eyebrow{display:block;font-size:.78rem;letter-spacing:.18em;color:var(--gold);font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.1;margin-top:.7rem}
+.line{display:block;width:44px;height:1px;background:var(--gold);margin:1.6rem 0}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:1em 2em;font-weight:600;font-size:.95rem;letter-spacing:.02em;
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);transition:background .35s var(--ease),color .35s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink)}
+.link{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:.25em;transition:border-color .3s}
+.link:hover{border-color:var(--ink)}
+.section{padding:clamp(88px,12vw,180px) var(--pad)}
+.wrap{max-width:1360px;margin-inline:auto}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ HEADER ============ */
+header{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:var(--bg);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:2rem;padding:18px var(--pad);max-width:1520px;margin-inline:auto}
+.brand img{height:40px;width:auto}
+.nav-links{display:flex;gap:2rem;margin-inline-start:auto;font-size:.92rem}
+.nav-links a{position:relative;padding-block:.3em}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:1.4rem}
+.nav-cta .tel{font-size:.92rem;direction:ltr}
+.nav-cta .btn{padding:.75em 1.4em}
+.burger{display:none;width:40px;height:40px;place-items:center}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:22px var(--pad);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav-top{display:flex;justify-content:space-between;align-items:center}
+.mnav nav{display:flex;flex-direction:column;gap:1.2rem;margin-top:12vh;font-family:var(--display);font-size:2rem}
+.mnav .btn{margin-top:auto;justify-content:center}
+
+/* ============ HERO ============
+   Video on the left half at native sharpness. The headline is set in white with
+   mix-blend-mode:difference and runs across the seam: on the ivory it reads dark,
+   where it crosses the doctor's black scrubs it turns light. */
+.hero{position:relative;height:100svh;min-height:660px;isolation:isolate;overflow:hidden;background:var(--bg)}
+.hero-media{position:absolute;inset-block:0;left:0;width:50%;background:#E9E4DE}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-tag{position:absolute;right:24px;bottom:22px;z-index:2;color:#fff;font-size:.78rem;letter-spacing:.14em;display:flex;align-items:center;gap:14px}
+.hero-tag button{width:30px;height:30px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center}
+/* no z-index / transform here: either would make a stacking context and the
+   headline would blend against nothing instead of the video */
+.hero-copy{position:absolute;right:var(--pad);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hero h1{font-size:clamp(3rem,8.4vw,10rem);line-height:.98;font-weight:300;color:#fff;mix-blend-mode:difference;margin:1.2rem 0 0}
+.hero h1 .l{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:block;transform:translateY(105%);animation:rise 1.3s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.14s}
+@keyframes rise{to{transform:none}}
+.hero-sub{max-width:30ch;margin:2rem 0 2.4rem;font-size:1.08rem;color:var(--muted);opacity:0;animation:fade 1s .7s var(--ease) forwards}
+.hero-cta{display:flex;align-items:center;gap:1.8rem;opacity:0;animation:fade 1s .85s var(--ease) forwards}
+.hero .eyebrow{opacity:0;animation:fade 1s .2s var(--ease) forwards}
+@keyframes fade{to{opacity:1}}
+
+/* ============ PROOF (3 items) ============ */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-inline:var(--pad)}
+.proof div{padding:clamp(34px,4vw,56px) 1rem;text-align:center}
+.proof div+div{border-inline-start:1px solid var(--line)}
+.proof b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1}
+.proof span{display:block;margin-top:.7rem;font-size:.9rem;color:var(--muted)}
+
+/* ============ CLINIC (one image at a time) ============ */
+.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:center}
+.frame{position:relative;aspect-ratio:4/5;max-height:86svh;width:100%;overflow:hidden;background:#E9E4DE}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.frame img.on{opacity:1}
+.frame img.cut,.tlist .thumb.cut{object-fit:cover;object-position:66% 100%;background:var(--bg)}
+.clinic-ctrl{display:flex;align-items:center;gap:1.4rem;margin-top:2.6rem}
+.clinic-ctrl .cnt{font-family:var(--display);font-size:1.1rem;min-width:4.5em;direction:ltr;text-align:right}
+.arrow{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .3s}
+.arrow:hover{border-color:var(--ink)}
+.clinic-cap{margin-top:1rem;color:var(--muted);font-size:.95rem;min-height:1.6em}
+
+/* ============ TREATMENTS ============ */
+.treat{display:grid;grid-template-columns:6fr 5fr;gap:clamp(40px,7vw,120px);align-items:center}
+.tlist{list-style:none;margin:2.4rem 0 0;padding:0;border-top:1px solid var(--line)}
+.tlist a{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);transition:padding .45s var(--ease)}
+.tlist .n{font-size:.78rem;color:var(--gold);letter-spacing:.1em}
+.tlist h3{font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.15}
+.tlist small{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:.25rem;opacity:.0;max-height:0;transition:opacity .4s,max-height .45s var(--ease)}
+.tlist .go{opacity:0;transform:translateX(8px);transition:opacity .35s,transform .45s var(--ease)}
+.tlist a:hover,.tlist a.on{padding-inline-start:.9rem}
+.tlist a.on small,.tlist a:hover small{opacity:1;max-height:2.4em}
+.tlist a.on .go,.tlist a:hover .go{opacity:1;transform:none}
+.tlist .thumb{display:none}
+
+/* ============ BEFORE / AFTER ============ */
+.tabs{display:flex;gap:1.6rem;margin-top:2.4rem}
+.tabs button{padding-bottom:.35em;border-bottom:1px solid transparent;color:var(--muted);font-weight:600;font-size:.95rem}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.ba{position:relative;aspect-ratio:4/5;max-height:86svh;width:100%;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;--split:50%;background:#E9E4DE}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--split);width:1px;background:#fff}
+.ba .knob{position:absolute;top:50%;left:var(--split);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
+.ba .tg{position:absolute;bottom:18px;font-size:.75rem;letter-spacing:.16em;color:#fff;font-weight:600}
+.ba .tg.b{left:20px}.ba .tg.a{right:20px}
+.note{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
+
+/* ============ STORIES ============ */
+.stories-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.score{font-size:.95rem;color:var(--muted)}
+.score b{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--ink);margin-inline-end:.3rem}
+.score .st{color:var(--gold);letter-spacing:.12em;margin-inline-end:.6rem}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin-top:3.4rem}
+.vcard .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E9E4DE}
+.vcard img,.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard .play{position:absolute;inset:0;display:grid;place-items:center}
+.vcard .play span{width:78px;height:78px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.vcard .play:hover span{transform:scale(1.08)}
+.vcard figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:1.1rem}
+.vcard figcaption b{font-family:var(--display);font-weight:400;font-size:1.35rem}
+.vcard figcaption span{color:var(--muted);font-size:.9rem}
+.vcard q{display:block;margin-top:.4rem;color:var(--muted);font-size:.95rem;quotes:"\201C" "\201D"}
+.review{margin-top:clamp(64px,8vw,110px);text-align:center;max-width:780px;margin-inline:auto}
+.review p{font-family:var(--display);font-weight:300;font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.45;margin:0;min-height:2.9em;transition:opacity .6s}
+.review cite{display:block;margin-top:1.2rem;font-style:normal;font-size:.88rem;color:var(--muted);transition:opacity .6s}
+.review.fade p,.review.fade cite{opacity:0}
+
+/* ============ ABOUT ============ */
+.about blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.45}
+.creds{list-style:none;padding:0;margin:2.4rem 0 0;font-size:.95rem;color:var(--muted)}
+.creds li{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.creds li:first-child{border-top:1px solid var(--line)}
+
+/* ============ CONTACT ============ */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+.cinfo{margin-top:2.4rem;display:grid;gap:1.1rem;font-size:1rem}
+.cinfo span{display:block;font-size:.78rem;letter-spacing:.14em;color:var(--muted)}
+form{display:grid;gap:1.6rem;align-content:start}
+label{display:block;font-size:.78rem;letter-spacing:.14em;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:.6rem 0;border-radius:0;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink)}
+textarea{resize:vertical}
+form .btn{justify-self:start}
+.fmsg{min-height:1.4em;margin:0;font-size:.92rem}
+
+/* ============ FOOTER ============ */
+footer{padding:64px var(--pad) 40px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;max-width:1360px;margin-inline:auto}
+.foot img{height:74px;width:auto}
+.foot nav{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.9rem}
+.foot small{display:block;width:100%;margin-top:2rem;color:var(--muted);font-size:.8rem}
+.wa{position:fixed;left:22px;bottom:22px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .nav-links{gap:1.3rem}
+  .nav-cta .tel{display:none}
+}
+@media (max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:grid;margin-inline-start:auto}
+  .brand img{height:34px}
+  .hero{height:auto;min-height:0;padding-bottom:64px}
+  .hero-media{position:relative;width:100%;height:64svh}
+  .hero-copy{position:relative;right:auto;top:auto;bottom:auto;display:block;padding:0 var(--pad);margin-top:-1em;font-size:clamp(3rem,13vw,5rem)}
+  .hero-copy .eyebrow{position:absolute;top:-3.2rem;font-size:.72rem;color:#fff}
+  .hero h1{font-size:1em;margin:0}
+  .hero-sub,.hero-cta{font-size:17px}
+  .hero-sub{margin:1.4rem 0 2rem}
+  .hero-tag{display:none}
+  .split,.treat,.contact{grid-template-columns:1fr}
+  .split .frame-col{order:-1}
+  .treat .frame{display:none}
+  .tlist a{grid-template-columns:2.4rem 1fr 64px;align-items:center}
+  .tlist small{opacity:1;max-height:none}
+  .tlist .go{display:none}
+  .tlist .thumb{display:block;width:64px;height:80px;object-fit:cover}
+  .tlist a:hover,.tlist a.on{padding-inline-start:0}
+  .vids{grid-template-columns:1fr}
+  .proof b{font-size:2rem}
+}
+@media (max-width:560px){
+  .proof{grid-template-columns:1fr;margin-inline:var(--pad)}
+  .proof div+div{border-inline-start:0;border-top:1px solid var(--line)}
+  .proof div{padding:28px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .l span{transform:none}
+  .hero-sub,.hero-cta,.hero .eyebrow{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="nav">
+    <a href="#top" class="brand" aria-label="ד״ר ביאדר בלאל, דף הבית"><img src="../img/logo-h.png" alt="Dr. Biader, Plastic Surgeon" width="543" height="120"></a>
+    <nav class="nav-links" aria-label="ניווט ראשי">
+      <a href="#clinic">המרפאה</a>
+      <a href="#treatments">טיפולים</a>
+      <a href="#results">תוצאות</a>
+      <a href="#stories">מטופלים</a>
+      <a href="#about">ד״ר ביאדר</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="tel" href="tel:0503593642">050-359-3642</a>
+      <a class="btn" href="#contact">לתיאום ייעוץ</a>
+    </div>
+    <button class="burger" id="burger" aria-label="תפריט"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <div class="mnav-top">
+    <img src="../img/logo-h.png" alt="Dr. Biader" style="height:34px;width:auto">
+    <button id="mclose" aria-label="סגירה"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav>
+    <a href="#clinic">המרפאה</a>
+    <a href="#treatments">טיפולים</a>
+    <a href="#results">תוצאות</a>
+    <a href="#stories">מטופלים</a>
+    <a href="#about">ד״ר ביאדר</a>
+  </nav>
+  <a class="btn" href="#contact">לתיאום ייעוץ</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="פתיחה">
+    <div class="hero-media">
+      <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/hero-clinic-poster.jpg" aria-hidden="true">
+        <source src="media/hero-clinic.mp4" type="video/mp4">
+      </video>
+      <div class="hero-tag">
+        <button id="vidToggle" aria-label="עצירת הסרטון"><svg width="12" height="12" viewBox="0 0 12 12" fill="#fff" id="vidIc"><rect x="2" y="1.5" width="2.6" height="9"/><rect x="7.4" y="1.5" width="2.6" height="9"/></svg></button>
+        <span>המרפאה · רמת החייל</span>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">ד״ר ביאדר בלאל</span>
+      <h1><span class="l"><span>מומחה</span></span><span class="l"><span>לכירורגיה פלסטית.</span></span></h1>
+      <p class="hero-sub">יוקרה ודיוק, נגישים לכל אחד ואחת.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">לתיאום ייעוץ</a>
+        <a class="link" href="#wa" data-wa>וואטסאפ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <div class="proof rv" role="list">
+    <div role="listitem"><b>בורד</b><span>מומחה בכירורגיה פלסטית</span></div>
+    <div role="listitem"><b>+12</b><span>שנות ניסיון</span></div>
+    <div role="listitem"><b>5.0</b><span>222 חוות דעת מטופלים</span></div>
+  </div>
+
+  <!-- CLINIC -->
+  <section class="section" id="clinic">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">המרפאה</span>
+        <h2>שקט. מסודר.<br>מוקפד.</h2>
+        <span class="line"></span>
+        <p style="margin:0;color:var(--muted)">רחוב הברזל 11, רמת החייל, תל אביב</p>
+        <div class="clinic-ctrl">
+          <button class="arrow" id="cNext" aria-label="התמונה הבאה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l7 7-7 7M22 12H2"/></svg></button>
+          <button class="arrow" id="cPrev" aria-label="התמונה הקודמת"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg></button>
+          <span class="cnt" id="cCount">01 / 05</span>
+        </div>
+        <p class="clinic-cap" id="cCap" aria-live="polite">לאונג׳ ההמתנה</p>
+      </div>
+      <div class="frame-col rv">
+        <div class="frame" id="cFrame">
+          <img class="on" src="img/clinic-lounge.jpg" alt="לאונג׳ ההמתנה במרפאת ד״ר ביאדר" data-cap="לאונג׳ ההמתנה">
+          <img src="img/clinic-office.jpg" alt="חדר הייעוץ של ד״ר ביאדר" data-cap="חדר הייעוץ" loading="lazy">
+          <img src="img/clinic-treatment.jpg" alt="ד״ר ביאדר בטיפול פנים במרפאה" data-cap="טיפול במרפאה" loading="lazy">
+          <img src="img/clinic-instruments.jpg" alt="מכשור כירורגי מסודר על משטח שיש" data-cap="המכשור" loading="lazy">
+          <img src="img/clinic-products.jpg" alt="חומרי הזרקה מותגיים במרפאה" data-cap="החומרים" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS -->
+  <section class="section" id="treatments" style="padding-top:0">
+    <div class="wrap treat">
+      <div class="rv">
+        <span class="eyebrow">טיפולים</span>
+        <h2>שישה תחומים.</h2>
+        <ul class="tlist" id="tlist">
+          <li><a href="#contact" class="on" data-i="0"><span class="n">01</span><h3>ניתוחי אף<small>גישה סגורה ופתוחה</small></h3><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg><img class="thumb" src="../img/cat-nose.jpg" alt="" loading="lazy"></a></li>
+          <li><a href="#contact" data-i="1"><span class="n">02</span><h3>ניתוחי חזה<small>הגדלה · הקטנה · הרמה · גניקומסטיה</small></h3><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg><img class="thumb" src="../img/cat-breast.jpg" alt="" loading="lazy"></a></li>
+          <li><a href="#contact" data-i="2"><span class="n">03</span><h3>פנים וצוואר<small>מתיחה · עפעפיים · אוזניים</small></h3><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg><img class="thumb" src="../img/cat-face.jpg" alt="" loading="lazy"></a></li>
+          <li><a href="#contact" data-i="3"><span class="n">04</span><h3>עיצוב הגוף<small>בטן · שאיבת שומן · זרועות</small></h3><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg><img class="thumb" src="../img/cat-body.jpg" alt="" loading="lazy"></a></li>
+          <li><a href="#contact" data-i="4"><span class="n">05</span><h3>ילדים<small>שפה שסועה · אוזניים · כירורגיה לילדים</small></h3><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg><img class="thumb cut" src="img/kids-cutout.webp" alt="" loading="lazy"></a></li>
+          <li><a href="#contact" data-i="5"><span class="n">06</span><h3>אסתטיקה<small>בוטוקס · חומצה היאלורונית</small></h3><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l-7 7 7 7M2 12h20"/></svg><img class="thumb" src="../img/cat-aesthetic.jpg" alt="" loading="lazy"></a></li>
+        </ul>
+      </div>
+      <div class="frame rv" id="tFrame" aria-hidden="true">
+        <img class="on" src="../img/cat-nose.jpg" alt="">
+        <img src="../img/cat-breast.jpg" alt="" loading="lazy">
+        <img src="../img/cat-face.jpg" alt="" loading="lazy">
+        <img src="../img/cat-body.jpg" alt="" loading="lazy">
+        <img class="cut" src="img/kids-cutout.webp" alt="" loading="lazy">
+        <img src="../img/cat-aesthetic.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section" id="results" style="padding-top:0">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">תוצאות</span>
+        <h2>טבעי.<br>כאילו תמיד היה שם.</h2>
+        <span class="line"></span>
+        <p style="margin:0;color:var(--muted)">ניתוח אף. גררו כדי להשוות.</p>
+        <div class="tabs" role="tablist" aria-label="זווית צילום">
+          <button role="tab" aria-selected="true" data-b="../img/ba-front-before.jpg" data-a="../img/ba-front-after.jpg">חזית</button>
+          <button role="tab" aria-selected="false" data-b="../img/ba-profile-before.jpg" data-a="../img/ba-profile-after.jpg">צד</button>
+        </div>
+        <p class="note">תמונות אמיתיות של מטופלת, מוצגות בהסכמתה.</p>
+      </div>
+      <div class="frame-col rv">
+        <div class="ba" id="ba">
+          <img class="after" id="baA" src="../img/ba-front-after.jpg" alt="אחרי ניתוח אף אצל ד״ר ביאדר" draggable="false">
+          <img class="before" id="baB" src="../img/ba-front-before.jpg" alt="לפני ניתוח אף" draggable="false">
+          <span class="bar"></span>
+          <span class="tg b">לפני</span><span class="tg a">אחרי</span>
+          <span class="knob" role="slider" tabindex="0" aria-label="השוואת לפני ואחרי" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="section" id="stories" style="padding-top:0">
+    <div class="wrap">
+      <div class="stories-head rv">
+        <div>
+          <span class="eyebrow">מטופלים</span>
+          <h2>במילים שלהם.</h2>
+        </div>
+        <p class="score"><b>5.0</b><span class="st" aria-hidden="true">★★★★★</span>222 חוות דעת מאומתות</p>
+      </div>
+      <div class="vids">
+        <figure class="vcard rv" style="margin:0">
+          <div class="media">
+            <img src="media/tst-mika.jpg" alt="מיקה מספרת על ניתוח האף שלה" loading="lazy">
+            <button class="play" data-src="media/tst-mika.mp4" aria-label="צפייה בסרטון של מיקה, עם קול"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+          </div>
+          <figcaption><div><b>מיקה, 16</b><q>הכי מרוצה בעולם מהתוצאה.</q></div><span>ניתוח אף</span></figcaption>
+        </figure>
+        <figure class="vcard rv" style="margin:0;transition-delay:.12s">
+          <div class="media">
+            <img src="media/tst-polina.jpg" alt="פולינה מספרת על מתיחת הפנים שלה" loading="lazy">
+            <button class="play" data-src="media/tst-polina.mp4" aria-label="צפייה בסרטון של פולינה, עם קול"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+          </div>
+          <figcaption><div><b>פולינה, 69</b><q>רציתי לא להשתנות. ואני נראית טבעי.</q></div><span>מתיחת פנים</span></figcaption>
+        </figure>
+      </div>
+      <div class="review rv" id="review" aria-live="polite">
+        <p id="rvText"></p>
+        <cite id="rvWho"></cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about" style="padding-top:0">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="eyebrow">ד״ר ביאדר בלאל</span>
+        <h2>מנתח.</h2>
+        <span class="line"></span>
+        <blockquote>“בחרתי בכירורגיה פלסטית מאחר וזה התחום היחידי שבו אתה בוחר להינתח, ולא מאין ברירה.”</blockquote>
+        <ul class="creds">
+          <li>מומחה בכירורגיה פלסטית ומשחזרת · שיבא</li>
+          <li>תת-התמחות קרניופציאלית · טאיפיי</li>
+          <li>עברית · English · العربية</li>
+        </ul>
+      </div>
+      <div class="frame-col rv">
+        <div class="frame"><img class="on" src="img/or-surgeon.jpg" alt="ד״ר ביאדר בחדר הניתוח" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" style="padding-top:0">
+    <div class="wrap contact">
+      <div class="rv">
+        <span class="eyebrow">ייעוץ</span>
+        <h2>נתחיל בשיחה.</h2>
+        <span class="line"></span>
+        <p style="margin:0;color:var(--muted)">פגישת ייעוץ אישית, מקוזזת בטיפול.</p>
+        <div class="cinfo">
+          <div><span>טלפון</span><a href="tel:0503593642" style="direction:ltr;display:inline-block">050-359-3642</a></div>
+          <div><span>וואטסאפ</span><a href="#wa" data-wa>שליחת הודעה</a></div>
+          <div><span>כתובת</span>רחוב הברזל 11, רמת החייל, תל אביב</div>
+        </div>
+      </div>
+      <form id="cform" class="rv" novalidate>
+        <div><label for="f-name">שם</label><input id="f-name" name="name" autocomplete="name"></div>
+        <div><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div><label for="f-topic">תחום</label>
+          <select id="f-topic" name="topic"><option>ניתוחי אף</option><option>ניתוחי חזה</option><option>פנים וצוואר</option><option>עיצוב הגוף</option><option>ילדים</option><option>אסתטיקה</option><option>אחר</option></select>
+        </div>
+        <button class="btn" type="submit">שליחה</button>
+        <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <img src="../img/logo-stacked.png" alt="Dr. Biader, Plastic Surgeon" width="473" height="400" loading="lazy">
+    <nav aria-label="קישורים">
+      <a href="#clinic">המרפאה</a><a href="#treatments">טיפולים</a><a href="#results">תוצאות</a><a href="#contact">צור קשר</a>
+      <a href="https://www.instagram.com/dr.biader" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@DoctorBiader" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <small>© 2026 ד״ר ביאדר בלאל · עיצוב ופיתוח Bzik</small>
+  </div>
+</footer>
+
+<a class="wa" href="#wa" data-wa aria-label="שיחה בוואטסאפ"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg></a>
+
+<script>
+(function(){
+  "use strict";
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* header */
+  var hdr=document.getElementById("hdr");
+  function onScroll(){hdr.classList.toggle("scrolled",scrollY>40);}
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* mobile nav */
+  var mnav=document.getElementById("mnav");
+  document.getElementById("burger").onclick=function(){mnav.classList.add("open");};
+  function closeM(){mnav.classList.remove("open");}
+  document.getElementById("mclose").onclick=closeM;
+  mnav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeM);});
+
+  /* whatsapp, number built on click */
+  document.querySelectorAll("[data-wa]").forEach(function(el){
+    el.addEventListener("click",function(e){e.preventDefault();
+      window.open("https://wa.me/972503593642?text="+encodeURIComponent("היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ"),"_blank","noopener");});
+  });
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+
+  /* hero video pause/play */
+  var hv=document.getElementById("heroVid"),vt=document.getElementById("vidToggle"),vi=document.getElementById("vidIc");
+  function setIc(){var p=hv.paused;vi.innerHTML=p?'<path d="M3 1.5v9l7.5-4.5z"/>':'<rect x="2" y="1.5" width="2.6" height="9"/><rect x="7.4" y="1.5" width="2.6" height="9"/>';vt.setAttribute("aria-label",p?"הפעלת הסרטון":"עצירת הסרטון");}
+  if(reduce){hv.removeAttribute("autoplay");hv.pause();}
+  vt.onclick=function(){if(hv.paused)hv.play();else hv.pause();setIc();};
+  hv.addEventListener("play",setIc);hv.addEventListener("pause",setIc);setIc();
+
+  /* one-image-at-a-time frame */
+  function stepper(frame,onChange){
+    var imgs=[].slice.call(frame.querySelectorAll("img")),cur=0;
+    return function(i){i=(i+imgs.length)%imgs.length;if(i===cur)return;imgs[cur].classList.remove("on");imgs[i].classList.add("on");cur=i;if(onChange)onChange(i,imgs[i]);};
+  }
+  /* clinic */
+  var cFrame=document.getElementById("cFrame"),cN=cFrame.querySelectorAll("img").length,ci=0,cTimer;
+  var goC=stepper(cFrame,function(i,img){document.getElementById("cCount").textContent=("0"+(i+1)).slice(-2)+" / "+("0"+cN).slice(-2);document.getElementById("cCap").textContent=img.dataset.cap;});
+  function showC(i){ci=(i+cN)%cN;goC(ci);}
+  function auto(){clearInterval(cTimer);if(!reduce)cTimer=setInterval(function(){showC(ci+1);},5200);}
+  document.getElementById("cNext").onclick=function(){showC(ci+1);auto();};
+  document.getElementById("cPrev").onclick=function(){showC(ci-1);auto();};
+  cFrame.addEventListener("mouseenter",function(){clearInterval(cTimer);});
+  cFrame.addEventListener("mouseleave",auto);
+  auto();
+
+  /* treatments: hover/focus a name, the single frame swaps */
+  var goT=stepper(document.getElementById("tFrame"));
+  var links=[].slice.call(document.querySelectorAll("#tlist a"));
+  links.forEach(function(a){
+    function act(){links.forEach(function(x){x.classList.toggle("on",x===a);});goT(+a.dataset.i);}
+    a.addEventListener("mouseenter",act);a.addEventListener("focus",act);
+  });
+
+  /* before / after */
+  var ba=document.getElementById("ba"),knob=ba.querySelector(".knob");
+  function setS(p){p=Math.max(0,Math.min(100,p));ba.style.setProperty("--split",p+"%");knob.setAttribute("aria-valuenow",Math.round(p));}
+  function fromX(x){var r=ba.getBoundingClientRect();setS((x-r.left)/r.width*100);}
+  var drag=false;
+  ba.addEventListener("pointerdown",function(e){drag=true;fromX(e.clientX);try{ba.setPointerCapture(e.pointerId);}catch(_){}});
+  ba.addEventListener("pointermove",function(e){if(drag||e.pointerType==="mouse")fromX(e.clientX);});
+  ba.addEventListener("pointerup",function(){drag=false;});
+  ba.addEventListener("pointercancel",function(){drag=false;});
+  knob.addEventListener("keydown",function(e){var c=parseFloat(ba.style.getPropertyValue("--split"))||50;
+    if(e.key==="ArrowLeft"){setS(c-5);e.preventDefault();}if(e.key==="ArrowRight"){setS(c+5);e.preventDefault();}});
+  document.querySelectorAll(".tabs button").forEach(function(b,_,all){
+    b.onclick=function(){all.forEach(function(x){x.setAttribute("aria-selected",x===b);});
+      document.getElementById("baB").src=b.dataset.b;document.getElementById("baA").src=b.dataset.a;setS(50);};
+  });
+
+  /* video stories: play inline with sound, one at a time */
+  document.querySelectorAll(".vcard .play").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".vcard video").forEach(function(v){v.pause();});
+      var v=document.createElement("video");
+      v.src=btn.dataset.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.setAttribute("playsinline","");
+      v.poster=btn.parentNode.querySelector("img").src;
+      btn.parentNode.appendChild(v);btn.remove();v.play().catch(function(){});
+    });
+  });
+
+  /* one review at a time */
+  var R=[
+    ["זה לא רק מנתח, זה אומן שיודע בדיוק מה הוא עושה.","אורטל א. · מתיחת בטן ושאיבת שומן"],
+    ["האף יצא עדין, טבעי ומדויק לפנים שלי.","לי נ. · ניתוח אף"],
+    ["טיפל בבתנו בת שבעה ימים בנועם ובאנושיות מדהימה.","תמיר פ. · טיפול בתינוקת"],
+    ["ההחלמה היתה סופר מהירה, והתוצאה פשוט וואו.","קסניה נ. · הרמה והגדלת חזה"],
+    ["כבר מהרגע הראשון הרגשתי שאני בידיים מקצועיות.","לימור ת. · תיקון ניתוח אף"],
+    ["אדיב וסופר מקצועי, והקשיב בדיוק למה שביקשתי.","ורדה ג. · הקטנת חזה"]
+  ];
+  var rv=document.getElementById("review"),rt=document.getElementById("rvText"),rw=document.getElementById("rvWho"),ri=0;
+  function showR(i){rt.textContent="“"+R[i][0]+"”";rw.textContent=R[i][1];}
+  showR(0);
+  if(!reduce)setInterval(function(){rv.classList.add("fade");setTimeout(function(){ri=(ri+1)%R.length;showR(ri);rv.classList.remove("fade");},600);},6500);
+
+  /* form (demo) */
+  document.getElementById("cform").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=document.getElementById("f-name").value.trim(),p=document.getElementById("f-phone").value.trim(),m=document.getElementById("fmsg");
+    if(!n||!p){m.textContent="נא למלא שם וטלפון.";return;}
+    m.textContent="תודה "+n+". נחזור אליך בהקדם.";this.reset();
+  });
+})();
+</script>
+</body>
+</html>
