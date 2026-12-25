@@ -114,13 +114,14 @@ header.scrolled{background:var(--bg);border-color:var(--line)}
 /* ============ TREATMENTS ============ */
 .treat{display:grid;grid-template-columns:6fr 5fr;gap:clamp(40px,7vw,120px);align-items:center}
 .tlist{list-style:none;margin:2.4rem 0 0;padding:0;border-top:1px solid var(--line)}
-.tlist a{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);transition:padding .45s var(--ease)}
+.tlist a{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.tlist h3{transition:transform .45s var(--ease)}
 .tlist .n{font-size:.78rem;color:var(--gold);letter-spacing:.1em}
 .tlist h3{font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.15}
-.tlist small{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:.25rem;opacity:.0;max-height:0;transition:opacity .4s,max-height .45s var(--ease)}
+.tlist small{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:.25rem;opacity:0;transition:opacity .4s}
 .tlist .go{opacity:0;transform:translateX(8px);transition:opacity .35s,transform .45s var(--ease)}
-.tlist a:hover,.tlist a.on{padding-inline-start:.9rem}
-.tlist a.on small,.tlist a:hover small{opacity:1;max-height:2.4em}
+.tlist a:hover h3,.tlist a.on h3{transform:translateX(-.9rem)}
+.tlist a.on small,.tlist a:hover small{opacity:1}
 .tlist a.on .go,.tlist a:hover .go{opacity:1;transform:none}
 .tlist .thumb{display:none}
 
@@ -204,10 +205,10 @@ footer{padding:64px var(--pad) 40px;border-top:1px solid var(--line)}
   .split .frame-col{order:-1}
   .treat .frame{display:none}
   .tlist a{grid-template-columns:2.4rem 1fr 64px;align-items:center}
-  .tlist small{opacity:1;max-height:none}
+  .tlist small{opacity:1}
   .tlist .go{display:none}
   .tlist .thumb{display:block;width:64px;height:80px;object-fit:cover}
-  .tlist a:hover,.tlist a.on{padding-inline-start:0}
+  .tlist a:hover h3,.tlist a.on h3{transform:none}
   .vids{grid-template-columns:1fr}
   .proof b{font-size:2rem}
 }
