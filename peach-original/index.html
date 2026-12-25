@@ -913,6 +913,16 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
 .foot-social{gap:.8rem;margin-top:.8rem}
 .foot-social a{width:46px;height:46px;border:1px solid #C29A4A;color:#C29A4A;transition:background .25s,border-color .25s,color .25s,transform .25s}
 .foot-social a:hover,.foot-social a:focus-visible{background:#C29A4A;border-color:#C29A4A;color:#14100E;transform:translateY(-2px)}
+
+/* ===== hero signature line (25/12): the doctor's name above his specialty ===== */
+.hero-id{display:flex;flex-direction:column;gap:.45rem;padding-inline-start:1rem;border-inline-start:2px solid var(--mauve);
+  opacity:0;animation:sgFade 1s cubic-bezier(.22,.8,.24,1) .05s forwards}
+.hero-name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,1.75vw,1.75rem);line-height:1.1;color:var(--ink)}
+.hero-spec{font-size:.82rem;letter-spacing:.14em;font-weight:600;color:var(--mauve-deep)}
+.hero-id+h1.blend{margin-top:1.6rem}
+@media (max-width:980px){.hero-id{align-items:center;padding-inline-start:0;border:0}.hero-spec{letter-spacing:.08em}}
+@media (prefers-reduced-motion:reduce){.hero-id{opacity:1;animation:none}}
+html.a11y-still .hero-id{opacity:1!important}
 </style>
 
 <div id="app">
@@ -971,11 +981,10 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow">מומחה כירורגיה פלסטית, משחזרת וקרניופציאלית</span>
+          <div class="hero-id"><span class="hero-name">ד״ר ביאדר בלאל</span><span class="hero-spec">מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית</span></div>
           <h1 class="blend"><span class="l"><span>אסתטיקה טבעית,</span></span><span class="l"><span class="accent">בראייה של כירורג</span></span></h1>
           <blockquote class="hero-quote">
             “בחרתי בכירורגיה פלסטית מאחר וזה התחום היחידי שבו אתה בוחר להינתח, ולא מאין ברירה.”
-            <cite>ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית</cite>
           </blockquote>
           <div class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 222 חוות דעת מטופלים</div>
         </div>
