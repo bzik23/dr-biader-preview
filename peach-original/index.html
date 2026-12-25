@@ -923,6 +923,22 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
 @media (max-width:980px){.hero-id{align-items:center;padding-inline-start:0;border:0}.hero-spec{letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.hero-id{opacity:1;animation:none}}
 html.a11y-still .hero-id{opacity:1!important}
+
+/* ===== header actions (25/12): larger, one family of 48px pills ===== */
+#hdr .nav-right{gap:.8rem}
+#hdr .hdr-phone{height:48px;padding:0 .5rem 0 1.15rem;gap:.65rem;border:1px solid var(--line);border-radius:99px;
+  font-size:1.02rem;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.55);transition:border-color .25s,color .25s,transform .25s}
+#hdr .hdr-phone-ic{width:34px;height:34px;border-radius:50%;background:var(--mauve-soft);color:var(--mauve-deep);display:grid;place-items:center;flex:0 0 auto}
+#hdr .hdr-phone:hover{border-color:var(--mauve);color:var(--ink);transform:translateY(-1px)}
+#hdr .hdr-wa{width:48px;height:48px;background:var(--olive);border-color:var(--olive);color:#fff;
+  box-shadow:0 12px 24px -14px rgba(60,80,30,.7);transition:transform .25s,filter .25s}
+#hdr .hdr-wa:hover{filter:brightness(1.06);border-color:var(--olive);transform:translateY(-1px)}
+#hdr .hdr-cta{height:48px;padding:0 1.25em 0 1.6em;font-size:1rem;font-weight:700;letter-spacing:.01em;gap:.6em;transition:transform .25s,box-shadow .25s,background .25s}
+#hdr .hdr-cta:hover{transform:translateY(-1px)}
+#hdr .hdr-cta-ar{display:inline-block;transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+#hdr .hdr-cta:hover .hdr-cta-ar{transform:translateX(-4px)}
+#hdr .burger{width:46px;height:46px}
+@media (max-width:1260px){#hdr .hdr-phone{display:none}}
 </style>
 
 <div id="app">
@@ -942,13 +958,13 @@ html.a11y-still .hero-id{opacity:1!important}
       </nav>
       <div class="nav-right">
         <a href="tel:0503593642" class="hdr-phone num" aria-label="התקשרו אל המרפאה 050-359-3642">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span class="hdr-phone-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
           050-359-3642
         </a>
         <a href="#wa" class="icon-btn hdr-wa" data-wa aria-label="שיחה בוואטסאפ">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>
         </a>
-        <a href="#contact" class="btn btn-primary" style="padding:.7em 1.3em">לתיאום ייעוץ</a>
+        <a href="#contact" class="btn btn-primary hdr-cta">לתיאום ייעוץ<span class="hdr-cta-ar" aria-hidden="true">←</span></a>
         <button class="icon-btn burger" id="burger" aria-label="תפריט">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
