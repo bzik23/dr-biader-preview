@@ -898,6 +898,14 @@ html.a11y-still .hero h1.blend .l>span{transform:none!important}
 html.a11y-still .hero-copy>.eyebrow,html.a11y-still .hero-quote,html.a11y-still .hero-cta,html.a11y-still .hero-rating{opacity:1!important}
 html.a11y-still .rv{opacity:1!important;transform:none!important}
 @media print{.a11y-btn,.a11y-panel{display:none}}
+
+/* ===== kids category (25/12) ===== */
+.tcat--kids{background:var(--mauve-soft)}
+.tcat--kids img{object-fit:cover;object-position:62% 100%;filter:none}
+.tcat--kids:hover img{filter:none}
+.treat-gallery{grid-template-columns:repeat(6,1fr)}
+@media (max-width:980px){.treat-gallery{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.treat-gallery{grid-template-columns:1fr}}
 </style>
 
 <div id="app">
@@ -1058,7 +1066,7 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
         <div class="sec-head center rv">
           <span class="eyebrow">תחומי הטיפול</span>
           <h2>מגוון מלא, מניתוח ועד אסתטיקה</h2>
-          <p class="lead">חמישה תחומים תחת קורת גג אחת: ארבעה כירורגיים, ולצידם אסתטיקה לא-ניתוחית בעין של מנתח.</p>
+          <p class="lead">שישה תחומים תחת קורת גג אחת: חמישה כירורגיים, ולצידם אסתטיקה לא-ניתוחית בעין של מנתח.</p>
         </div>
       </div>
       <div class="treat-gallery">
@@ -1078,9 +1086,13 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
           <img src="../img/cat-face.jpg" alt="ניתוחי פנים וצוואר והצמדת אוזניים">
           <div class="tcat-label"><h3>ניתוחי פנים וצוואר</h3><span class="tcat-sub">מתיחה · עפעפיים · אוזניים</span><div class="tcat-list"><ul class="tcat-list-in"><li>מתיחת פנים</li><li>הרמת מצח</li><li>עפעפיים עליונים / תחתונים</li><li>מתיחת פנים וצוואר</li><li>הרמת גבות</li><li>הרמת סנטר</li><li>הצמדת אוזניים</li></ul></div><span class="t-arrow">←</span></div>
         </a>
+        <a class="tcat tcat--kids rv" href="#contact" aria-label="כירורגיה פלסטית לילדים">
+          <img src="../img/kids-cutout.webp" alt="ילד מחייך לאחר ניתוח, להמחשה">
+          <div class="tcat-label"><h3>ילדים</h3><span class="tcat-sub">שפה שסועה · אוזניים · כירורגיה לילדים</span><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">שפה וחך שסועים</li><li>תיקון שפה שסועה</li><li>תיקון חך שסוע</li><li>ניתוחי השלמה לאף ולשפה</li><li class="tcat-group">אוזניים</li><li>הצמדת אוזניים לילדים</li><li class="tcat-group">כירורגיה פלסטית לילדים</li><li>מומים מולדים</li></ul></div><span class="t-arrow">←</span></div>
+        </a>
         <a class="tcat rv" href="#contact" aria-label="טיפולים אסתטיים לא ניתוחיים">
           <img src="../img/cat-aesthetic.jpg" alt="טיפולים אסתטיים - בוטוקס, חומצה היאלורונית וטיפול בנגעים">
-          <div class="tcat-label"><h3>אסתטיקה</h3><span class="tcat-sub">בוטוקס · אסתטי ורפואי</span><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">בוטוקס אסתטי</li><li>מצח</li><li>גבות</li><li>צידי עיניים</li><li>אזורים נוספים</li><li class="tcat-group">רפואי ופונקציונלי</li><li>מיגרנות כרוניות</li><li>הזעת יתר</li><li>חריקת שיניים</li></ul></div><span class="t-arrow">←</span></div>
+          <div class="tcat-label"><h3>אסתטיקה</h3><span class="tcat-sub">בוטוקס · אסתטי ורפואי</span><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">בוטוקס אסתטי</li><li>מצח</li><li>גבות</li><li>צידי עיניים</li><li>אזורים נוספים</li><li class="tcat-group">רפואי ופונקציונלי</li><li>הזעת יתר</li><li>חריקת שיניים</li></ul></div><span class="t-arrow">←</span></div>
         </a>
       </div>
     </section>
@@ -1299,7 +1311,7 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
             <label for="f-topic">תחום הפנייה</label>
             <select id="f-topic" name="topic">
               <option>ניתוח אף</option><option>ניתוחי חזה</option><option>ניתוחי פנים וצוואר</option>
-              <option>עיצוב הגוף</option><option>הצמדת אוזניים</option><option>אסתטיקה והזרקות</option><option>אחר</option>
+              <option>עיצוב הגוף</option><option>ילדים</option><option>הצמדת אוזניים</option><option>אסתטיקה והזרקות</option><option>אחר</option>
             </select>
           </div>
           <div>
@@ -1332,6 +1344,7 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
           <a href="#treatments">ניתוחי חזה</a>
           <a href="#treatments">ניתוחי פנים וצוואר</a>
           <a href="#treatments">עיצוב הגוף</a>
+          <a href="#treatments">ילדים</a>
           <a href="#treatments">אסתטיקה והזרקות</a>
         </div>
         <div class="foot-col">
