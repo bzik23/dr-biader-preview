@@ -836,6 +836,24 @@ footer{background:var(--foot-bg);color:rgb(var(--foot-rgb));
 .pal.pal--ver button{width:25px;height:25px}
 @media (max-width:560px){.pal.pal--ver{gap:2px;padding:2px}.pal.pal--ver button{width:22px;height:22px}.pal--ver button::before{transform:scale(.82)}#hdr .nav-right{gap:6px}}
 @media (max-width:370px){#hdr .brand-logo{height:26px}}
+
+/* ===== hero copy refresh (25/12): bigger, crisper, pulled toward the video ===== */
+@media (min-width:981px){
+  .hero-copy{max-width:min(44vw,700px);padding-inline-start:clamp(0px,7vw,170px)}
+  /* light veil carried further left so the gap between video and copy reads as one calm surface */
+  .hero-panels::after{background:
+    linear-gradient(to left, rgba(var(--scrim-rgb),.97) 0%, rgba(var(--scrim-rgb),.93) 30%, rgba(var(--scrim-rgb),.7) 44%, rgba(var(--scrim-rgb),.25) 54%, rgba(var(--scrim-rgb),0) 62%),
+    linear-gradient(to bottom, rgba(var(--scrim-rgb),.6) 0%, rgba(var(--scrim-rgb),0) 15%),
+    linear-gradient(to top, rgba(var(--scrim-rgb),.32) 0%, rgba(var(--scrim-rgb),0) 38%),
+    radial-gradient(120% 90% at 86% 8%, var(--mauve-soft) 0%, transparent 46%)}
+}
+.hero h1{font-size:clamp(2.3rem,4.2vw,4.5rem);line-height:1.05;letter-spacing:-.015em;text-shadow:none;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.hero .eyebrow{font-size:.82rem;letter-spacing:.2em}
+.hero-quote{font-size:clamp(1.12rem,1.45vw,1.42rem);line-height:1.6;margin-top:2rem;text-shadow:none}
+.hero-quote cite{font-size:.86rem}
+.hero-rating{font-size:.95rem}
+@media (max-width:980px){.hero h1{font-size:clamp(2.1rem,8.6vw,3rem)}}
 </style>
 
 <div id="app">
