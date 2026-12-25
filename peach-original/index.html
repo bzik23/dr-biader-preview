@@ -955,6 +955,22 @@ html.a11y-still .hero-id{opacity:1!important}
 /* nose tile: face centred when closed, pulled left of the menu when open */
 .tcat img.tcat-nose-img{object-position:14% 40%}
 @media (hover:hover) and (min-width:981px){.treat-gallery:hover .tcat:hover img.tcat-nose-img{object-position:0% 40%}}
+
+/* ===== video testimonials (25/12, from /signature/) ===== */
+/* video testimonials */
+.vtst{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);max-width:880px;margin:0 auto clamp(36px,4vw,56px)}
+.vcard{margin:0}
+.vmedia{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm)}
+.vmedia img,.vmedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--ink)}
+.vplay span{width:74px;height:74px;border-radius:50%;background:var(--bg);display:grid;place-items:center;
+  box-shadow:0 12px 30px -10px rgba(var(--shade-rgb),.5);transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.vplay:hover span{transform:scale(1.08)}
+.vcard figcaption{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;margin-top:.9rem}
+.vcard figcaption b{font-family:var(--font-display);font-size:1.25rem}
+.vcard figcaption span{color:var(--mauve-deep);font-size:.85rem;font-weight:600;align-self:center}
+.vcard figcaption q{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+@media (max-width:560px){.vtst{grid-template-columns:1fr}}
 </style>
 
 <div id="app">
@@ -1174,6 +1190,18 @@ html.a11y-still .hero-id{opacity:1!important}
           <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
           <span class="divider" aria-hidden="true"></span>
           <span class="sub"><b>222</b> ביקורות מאומתות · דירוג מושלם</span>
+        </div>
+        <div class="vtst">
+          <figure class="vcard rv">
+            <div class="vmedia"><img src="../media/tst-mika.jpg" alt="מיקה מספרת על ניתוח האף שלה" loading="lazy">
+              <button class="vplay" data-src="../media/tst-mika.mp4" aria-label="צפייה בסרטון של מיקה, עם קול"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+            <figcaption><b>מיקה, 16</b><span>ניתוח אף</span><q>הכי מרוצה בעולם מהתוצאה.</q></figcaption>
+          </figure>
+          <figure class="vcard rv" style="animation-delay:.1s">
+            <div class="vmedia"><img src="../media/tst-polina.jpg" alt="פולינה מספרת על מתיחת הפנים שלה" loading="lazy">
+              <button class="vplay" data-src="../media/tst-polina.mp4" aria-label="צפייה בסרטון של פולינה, עם קול"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+            <figcaption><b>פולינה, 69</b><span>מתיחת פנים</span><q>רציתי לא להשתנות, ואני נראית טבעי.</q></figcaption>
+          </figure>
         </div>
         <div class="tst-slider" id="tstSlider">
           <div class="tst-track" id="tstTrack">
@@ -1545,6 +1573,15 @@ html.a11y-still .hero-id{opacity:1!important}
       if(Math.abs(bg.currentTime-fg.currentTime)>0.25)bg.currentTime=fg.currentTime;
     },1000);
   })();
+
+  /* video testimonials play inline with sound */
+  document.querySelectorAll(".vplay").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".vmedia video").forEach(function(v){v.pause();});
+      var v=document.createElement("video");v.src=btn.dataset.src;v.controls=true;v.autoplay=true;v.setAttribute("playsinline","");
+      v.poster=btn.parentNode.querySelector("img").src;btn.parentNode.appendChild(v);btn.remove();v.play().catch(function(){});
+    });
+  });
 
   /* TESTIMONIALS AUTO SLIDER — single row, advances every 1.5s (RTL-aware) */
   (function(){
