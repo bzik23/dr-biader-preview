@@ -206,5 +206,6 @@ ld=[{"@context":"https://schema.org","@type":"MedicalProcedure","name":"ניתו
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":x}} for q,x in faq]}]
 o=ab(head)+css+'</style>\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'+shell+main+foot+js1+tail
 if S: Image.open(S+'/comp/or2.jpg').convert('RGB').resize((1400,933),Image.LANCZOS).save('img/lift-or.webp',quality=84,method=6)
+o=o.replace('href="privacy/"','href="../privacy/"')
 os.makedirs('peach-original/breast-lift',exist_ok=True); open('peach-original/breast-lift/index.html','w',encoding='utf-8',newline='\n').write(o)
 t=re.sub(r'<[^>]+>',' ',main); print('words',len(t.split()),'phrase',t.count('הרמת חזה'),'emdash','—' in main)

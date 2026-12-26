@@ -1100,12 +1100,34 @@ html.a11y-still .hero-id{opacity:1!important}
 .m-cat>div{margin-inline-start:26px;padding:.1rem 0 .7rem;padding-inline-start:40px;border-inline-start:1px solid #C29A4A}
 .mnav .m-list a{display:flex;align-items:center;min-height:44px;font-family:var(--font-body);font-size:1.08rem;font-weight:500;line-height:1.3;padding:.3rem 0;border:0;color:var(--muted)}
 .mnav{overflow-y:auto}
-/* footer map */
-.foot-grid{grid-template-columns:1.25fr .8fr .8fr 1.5fr}
-.foot-map iframe{display:block;width:100%;height:210px;border:0;border-radius:14px;outline:1px solid #C29A4A;outline-offset:5px;margin:5px 0 1.1rem;background:#2a2320}
-.foot-map p{color:rgba(var(--foot-rgb),.82);font-size:.95rem;margin:0 0 .3rem}
-.foot-map a{display:inline-block;margin-inline-end:1.2rem;color:#D9B56A;text-decoration:underline;text-underline-offset:4px}
-@media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand,.foot-map{grid-column:1/-1}.foot-map iframe{height:240px}}
+/* footer */
+footer{padding-bottom:env(safe-area-inset-bottom,0px)}
+.ft-wrap{max-width:1760px;margin-inline:auto;padding-inline:clamp(22px,2.6vw,56px)}
+.ft-main{display:grid;grid-template-columns:minmax(200px,240px) 1fr minmax(250px,320px);gap:clamp(32px,4.2vw,84px);align-items:start}
+.ft-brand .foot-logo{width:min(200px,56vw)}
+.ft-brand p{margin-top:1.1rem;color:rgba(var(--foot-rgb),.72);font-size:.98rem;line-height:1.7;max-width:26ch}
+footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line-height:1.2;color:#D9B56A;margin:0 0 1.3rem}
+.ft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem clamp(16px,2vw,36px);border-top:1px solid rgba(194,154,74,.45);padding-top:1.3rem}
+.ft-cat+.ft-cat{margin-top:1.7rem}
+.ft-cat h4{margin:0 0 .5rem;font-family:var(--font-display);font-weight:700;font-size:1.12rem;line-height:1.3}
+.ft-cat ul{list-style:none;margin:0;padding:0}
+.ft-cat li a{display:block;padding:.26rem 0;color:rgba(var(--foot-rgb),.72);font-size:.95rem;line-height:1.4;text-wrap:balance}
+.ft-cat a,.ft-nav a{transition:color .25s}.ft-cat a:hover,.ft-cat li a:hover,.ft-nav a:hover{color:#E8C988}
+.foot-map iframe{display:block;width:calc(100% - 10px);height:200px;border:0;border-radius:14px;outline:1px solid #C29A4A;outline-offset:5px;margin:5px 5px 1.1rem;background:#2a2320}
+.foot-map p{color:rgba(var(--foot-rgb),.85);font-size:.98rem;margin:0 0 .3rem}
+.foot-map a{display:inline-block;padding:.3rem 0;margin-inline-end:1.2rem;color:#D9B56A;text-decoration:underline;text-underline-offset:4px;font-size:.95rem}
+.ft-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.4rem 2rem;margin-top:clamp(36px,4vw,56px);padding:1.5rem 0;border-block:1px solid rgba(255,255,255,.13)}
+.ft-nav{display:flex;flex-wrap:wrap;gap:.3rem clamp(18px,2.4vw,38px)}.ft-nav a{padding:.5rem 0;font-size:1rem;color:rgba(var(--foot-rgb),.88)}
+.ft-nav{align-items:center}.ft-nav h3{margin:0;padding-inline-end:clamp(18px,2.4vw,38px);border-inline-end:1px solid rgba(194,154,74,.55)}
+@media (max-width:760px){.ft-nav h3{width:100%;text-align:center;padding:0 0 .5rem;border:0}}
+.ft-soc{display:flex;gap:.8rem}
+.form-priv{margin:0;font-size:.95rem;line-height:1.55;color:var(--muted);text-wrap:pretty}.form-priv a{color:var(--mauve-deep);text-decoration:underline;text-underline-offset:3px}
+.ft-soc a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#fff;transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+.ft-soc a:hover{transform:translateY(-3px)}footer a:focus-visible{outline:2px solid #E8C988;outline-offset:4px}
+.so-ig{background:radial-gradient(circle at 28% 108%,#FDF497 0 6%,#FD5949 45%,#D6249F 62%,#285AEB 96%)}.so-fb{background:#1877F2}.so-yt{background:#F00}.so-wa{background:#25D366}.ft-soc .so-ml{background:#D9B56A;color:#14100E}
+.ft-end{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3rem 2.4rem;min-height:104px;padding:1.2rem 70px;text-align:center;font-size:.88rem;color:rgba(var(--foot-rgb),.6)}
+@media (max-width:1240px){.ft-main{grid-template-columns:240px 1fr}.ft-treat{grid-column:1/-1;order:3}.foot-map{justify-self:end;width:min(100%,460px)}}
+@media (max-width:760px){.ft-main{grid-template-columns:1fr;gap:2.6rem}.ft-treat{order:0}.foot-map{justify-self:stretch;width:100%}.ft-cols{grid-template-columns:1fr 1fr;gap:2rem 1.4rem}.foot-map iframe{height:230px}.ft-bar{flex-direction:column}.ft-nav{justify-content:center}}
 /* before/after: big oval stage, faces choose the treatment (home + nose page) */
 .nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .nb-copy .lead{margin-top:.9rem;text-wrap:pretty;max-width:44ch}
@@ -1437,11 +1459,11 @@ html.a11y-still .hero-id{opacity:1!important}
           <figure class="slide"><img src="../img/consult.jpg" alt="פגישת ייעוץ אישית במרפאה"><figcaption><b>הייעוץ</b><span>אבחון כן ופתוח, בלי לחץ</span></figcaption></figure>
           <figure class="slide"><img src="../img/flow-office.webp" alt="ד״ר ביאדר ליד השולחן בחדר הייעוץ שלו"><figcaption><b>חדר הייעוץ</b><span>כאן מתחילה כל תוכנית טיפול</span></figcaption></figure>
           <figure class="slide"><img src="../img/nose.jpg" alt="סימון טרום-ניתוחי מדויק של אזור הטיפול"><figcaption><b>התכנון</b><span>סימון מדויק לפני כל ניתוח</span></figcaption></figure>
+          <figure class="slide"><img src="../img/flow-logo.webp" alt="ד״ר ביאדר מחייך ליד לוגו המרפאה"><figcaption><b>האדם</b><span>מאחורי כל טיפול</span></figcaption></figure>
           <figure class="slide"><img src="../img/surgery.jpg" alt="ד״ר ביאדר בחדר הניתוח עם צוות רפואי"><figcaption><b>חדר הניתוח</b><span>מיומנות וצוות מנוסה</span></figcaption></figure>
           <figure class="slide"><img src="../img/flow-loupes.webp" alt="ד״ר ביאדר עם משקפי הגדלה בזמן ניתוח"><figcaption><b>מבט מקרוב</b><span>משקפי הגדלה, לכל פרט קטן</span></figcaption></figure>
           <figure class="slide"><img src="../img/ear.jpg" alt="תכנון מדויק של ניתוח הצמדת אוזניים"><figcaption><b>הדיוק</b><span>מילימטרים משנים תוצאה</span></figcaption></figure>
           <figure class="slide"><img src="../img/aesthetic.jpg" alt="טיפול אסתטי של הזרקות בפנים"><figcaption><b>אסתטיקה</b><span>הזרקות בעין של כירורג</span></figcaption></figure>
-          <figure class="slide"><img src="../img/flow-logo.webp" alt="ד״ר ביאדר מחייך ליד לוגו המרפאה"><figcaption><b>האדם</b><span>מאחורי כל טיפול</span></figcaption></figure>
         </div>
         <div class="flow-nav" id="flowNav"></div>
       </div>
@@ -1586,6 +1608,7 @@ html.a11y-still .hero-id{opacity:1!important}
             <textarea id="f-msg" name="msg" rows="3" placeholder="מה תרצו לשתף לפני הפגישה?"></textarea>
           </div>
           <button class="btn btn-primary" type="submit" style="justify-content:center">שליחה לתיאום ייעוץ</button>
+          <p class="form-priv">הפרטים נמסרים מרצון ומשמשים לחזרה אליך ולתיאום הייעוץ. אין צורך לפרט כאן מידע רפואי. <a href="privacy/">מדיניות הפרטיות</a></p>
           <p class="form-msg" id="fmsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -1594,47 +1617,34 @@ html.a11y-still .hero-id{opacity:1!important}
 
   <!-- FOOTER -->
   <footer>
-    <div class="wrap">
-      <div class="foot-grid">
-        <div class="foot-brand">
+    <div class="ft-wrap">
+      <div class="ft-main">
+        <div class="ft-brand">
           <img class="foot-logo" src="../img/logo-stacked.png" alt="Dr. Biader, Plastic Surgeon - ד״ר ביאדר בלאל" width="473" height="400" loading="lazy" decoding="async">
           <p>מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית. אסתטיקה טבעית, במגע עדין ובליווי אישי.</p>
-          <span class="foot-follow">עקבו אחרינו</span>
-          <div class="foot-social">
-            <a href="https://www.instagram.com/dr.biader" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-            <a href="https://www.facebook.com/dr.biader" target="_blank" rel="noopener" aria-label="פייסבוק"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.2A21 21 0 0 0 14.8 0C12.4 0 11 1.4 11 4v2H8v3h3v9h3z"/></svg></a>
-            <a href="https://www.youtube.com/@DoctorBiader" target="_blank" rel="noopener" aria-label="יוטיוב"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.4A2.5 2.5 0 0 0 1.4 7.2C1 8.7 1 12 1 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.4a2.5 2.5 0 0 0 1.8-1.8C23 15.3 23 12 23 12zM10 15V9l5 3z"/></svg></a>
+        </div>
+        <div class="ft-treat">
+          <h3>הטיפולים שלנו</h3>
+          <div class="ft-cols">
+            <div><div class="ft-cat"><h4><a href="#t-breast">ניתוחי חזה</a></h4><ul><li><a href="#t-breast">הגדלת חזה</a></li><li><a href="#t-breast">הקטנת חזה</a></li><li><a href="breast-lift/">הרמת חזה</a></li><li><a href="#t-breast">החלפת שתלים</a></li><li><a href="#t-breast">גניקומסטיה</a></li></ul></div><div class="ft-cat"><h4><a href="nose-surgery/">ניתוחי אף</a></h4><ul><li><a href="nose-surgery/">ניתוח אף</a></li><li><a href="nose-surgery/#methods">גישה סגורה ופתוחה</a></li></ul></div></div>
+            <div><div class="ft-cat"><h4><a href="#t-body">עיצוב הגוף</a></h4><ul><li><a href="#t-body">מתיחת בטן</a></li><li><a href="#t-body">שאיבת שומן</a></li><li><a href="#t-body">עיצוב והרמת ישבן</a></li><li><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a></li><li><a href="#t-body">מאמי מייקאובר</a></li><li><a href="#t-body">פלג גוף עליון/תחתון</a></li><li><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a></li><li><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></li></ul></div></div>
+            <div><div class="ft-cat"><h4><a href="#t-face">ניתוחי פנים וצוואר</a></h4><ul><li><a href="#t-face">מתיחת פנים</a></li><li><a href="#t-face">הרמת מצח</a></li><li><a href="#t-face">עפעפיים עליונים / תחתונים</a></li><li><a href="#t-face">מתיחת פנים וצוואר</a></li><li><a href="#t-face">הרמת גבות</a></li><li><a href="#t-face">הרמת סנטר</a></li><li><a href="#t-face">הצמדת אוזניים</a></li></ul></div></div>
+            <div><div class="ft-cat"><h4><a href="#t-kids">ילדים</a></h4><ul><li><a href="#t-kids">תיקון שפה שסועה</a></li><li><a href="#t-kids">תיקון חך שסוע</a></li><li><a href="#t-kids">הצמדת אוזניים לילדים</a></li><li><a href="#t-kids">מומים מולדים</a></li></ul></div><div class="ft-cat"><h4><a href="#t-aesthetic">אסתטיקה</a></h4><ul><li><a href="#t-aesthetic">בוטוקס אסתטי</a></li><li><a href="#t-aesthetic">בוטוקס להזעת יתר</a></li></ul></div></div>
           </div>
         </div>
-        <div class="foot-col">
-          <h4>הטיפולים</h4>
-          <a href="nose-surgery/">ניתוחי אף</a>
-          <a href="#treatments">ניתוחי חזה</a>
-          <a href="#treatments">ניתוחי פנים וצוואר</a>
-          <a href="#treatments">עיצוב הגוף</a>
-          <a href="#treatments">ילדים</a>
-          <a href="#treatments">אסתטיקה והזרקות</a>
-        </div>
-        <div class="foot-col">
-          <h4>ניווט</h4>
-          <a href="#about">אודות</a>
-          <a href="#ba">לפני ואחרי</a>
-          <a href="#testimonials">המלצות</a>
-          <a href="#contact">צור קשר</a>
-          <a href="#contact">הצהרת נגישות</a>
-        </div>
-        <div class="foot-col foot-map">
-          <h4>המרפאה</h4>
+        <div class="foot-map">
+          <h3>המרפאה</h3>
           <iframe src="https://www.google.com/maps?q=%D7%94%D7%91%D7%A8%D7%96%D7%9C+11,+%D7%AA%D7%9C+%D7%90%D7%91%D7%99%D7%91&amp;hl=iw&amp;z=16&amp;output=embed" title="מפת גוגל: המרפאה של ד״ר ביאדר, הברזל 11, רמת החייל, תל אביב" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <p>הברזל 11, רמת החייל, תל אביב</p>
           <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%94%D7%91%D7%A8%D7%96%D7%9C+11,+%D7%AA%D7%9C+%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener">ניווט בגוגל מפות</a>
           <a href="https://waze.com/ul?q=%D7%94%D7%91%D7%A8%D7%96%D7%9C%2011,%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91&amp;navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>
         </div>
       </div>
-      <div class="foot-bottom">
-        <span>© 2026 ד״ר ביאדר בלאל. כל הזכויות שמורות.</span>
-        <span>עיצוב ופיתוח · Bzik שיווק דיגיטלי</span>
+      <div class="ft-bar">
+        <nav class="ft-nav" aria-labelledby="ftMap"><h3 id="ftMap">מפת אתר</h3><a href="#top">דף הבית</a><a href="#about">אודות</a><a href="#ba">לפני ואחרי</a><a href="#testimonials">המלצות</a><a href="#contact">צור קשר</a><a href="#contact">הצהרת נגישות</a><a href="privacy/">מדיניות פרטיות</a></nav>
+        <div class="ft-soc"><a class="so-ig" href="https://www.instagram.com/dr.biader" target="_blank" rel="noopener" aria-label="אינסטגרם" title="אינסטגרם"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></svg></a><a class="so-fb" href="https://www.facebook.com/dr.biader" target="_blank" rel="noopener" aria-label="פייסבוק" title="פייסבוק"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.700 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.3-1.500 1.600-1.500h1.600V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.800V13h2.700v8z"/></svg></a><a class="so-yt" href="https://www.youtube.com/@DoctorBiader" target="_blank" rel="noopener" aria-label="יוטיוב" title="יוטיוב"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.600 7.500a2.500 2.500 0 0 0-1.800-1.800C18.200 5.300 12 5.300 12 5.300s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.500C2 9 2 12 2 12s0 3 .4 4.500a2.500 2.500 0 0 0 1.800 1.800c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800C22 15 22 12 22 12s0-3-.4-4.500zM10 15V9l5.200 3z"/></svg></a><a class="so-wa" href="#wa" data-wa aria-label="וואטסאפ" title="וואטסאפ"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg></a><a class="so-ml" href="mailto:Dr.biaderclinic@gmail.com" aria-label="שליחת מייל" title="שליחת מייל"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.800 7l8.200 6.200L20.200 7"/></svg></a></div>
       </div>
+      <div class="ft-end"><span>© 2026 ד״ר ביאדר בלאל. כל הזכויות שמורות.</span><span>עיצוב ופיתוח · Bzik שיווק דיגיטלי</span></div>
     </div>
   </footer>
 

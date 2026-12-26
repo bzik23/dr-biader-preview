@@ -183,6 +183,7 @@ css=base_css+'''
 ld=[{"@context":"https://schema.org","@type":"MedicalProcedure","name":"ניתוח אף","alternateName":["רינופלסטיקה","Rhinoplasty"],"procedureType":"https://schema.org/SurgicalProcedure","bodyLocation":"אף","description":D},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":x}} for q,x in faq]}]
 o=ab(head)+css+'</style>\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'+shell+main+foot+j+tail
+o=o.replace('href="privacy/"','href="../privacy/"')
 os.makedirs('peach-original/nose-surgery',exist_ok=True); open('peach-original/nose-surgery/index.html','w',encoding='utf-8',newline='\n').write(o)
 t=re.sub(r'<[^>]+>',' ',main); print('words',len(t.split()),'phrase',t.count('ניתוח אף'),'emdash','—' in main)
 miss=[u for u in set(re.findall(r'(?:src|poster|data-src)="(\.\./[^"]+)"',o)) if not os.path.exists(os.path.join('peach-original/nose-surgery',u))]; print('missing',miss)
