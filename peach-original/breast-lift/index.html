@@ -1109,6 +1109,17 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .tp-cuts figure{margin:0;text-align:center}.tp-cuts svg{width:150px;max-width:100%;color:var(--mauve-deep)}
 .tp-cuts figcaption{font-size:.98rem;line-height:1.45;color:var(--muted)}.tp-cuts figcaption b{display:block;color:var(--ink)}
 .tp-steps{position:relative;isolation:isolate;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,38px);text-align:center}
+.tp-ba{background:var(--surface)}
+.tp-bagrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.tp-ba .lead{margin-top:.9rem;text-wrap:pretty}.tp-bat{margin-top:.9rem;color:var(--muted);font-size:1.06rem;line-height:1.7;max-width:50ch;text-wrap:pretty}
+.tp-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem clamp(30px,4vw,60px);max-width:540px;width:100%;margin-inline:auto}
+.tp-pair figure{margin:0;text-align:center}
+.tp-ov{aspect-ratio:3/4;margin:10px;border-radius:50%;overflow:hidden;background:var(--bg);outline:1px solid #C29A4A;outline-offset:9px}
+.tp-ov svg,.tp-ov img{display:block;width:100%;height:100%;object-fit:cover}
+.tp-pair figcaption{margin-top:1.5rem;font-family:var(--font-display);font-weight:700;font-size:1.35rem}
+.tp-pair figure:nth-child(2) figcaption{color:var(--mauve-deep)}
+.tp-pair p{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.6rem;font-size:.92rem;color:var(--muted)}
+.tp-pair i{width:30px;border-top:2px dashed #94691F}
 .tp-way{overflow-x:clip}
 .tp-steps::before{content:"";position:absolute;z-index:-1;top:95px;left:12%;right:12%;border-top:1.5px dashed rgba(194,154,74,.75)}
 .tp-steps .wl-pic{width:190px;height:190px}
@@ -1135,7 +1146,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
   .tp-facts dl{grid-template-columns:1fr 1fr;row-gap:1.8rem;border-radius:44px;padding:1.7rem .5rem;margin-inline:9px}
   .tp-facts dl div:nth-child(3)::before{display:none}
   .tp-facts dl div{justify-content:start;padding-inline-start:22%}
-  .tp-hgrid,.tp-two,.tp-dgrid{grid-template-columns:1fr}
+  .tp-hgrid,.tp-two,.tp-dgrid,.tp-bagrid{grid-template-columns:1fr}
   .tp-pic{width:min(48vw,300px);order:-1;margin-top:14px}
   .tp-o3{grid-template-columns:1fr;gap:1.6rem}
   .tp-cuts{grid-template-columns:repeat(3,1fr)}.tp-cuth{grid-column:1/-1}
@@ -1229,6 +1240,12 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
       <article><h3>הרמה עם שתל</h3><p>כשהחזה גם צנח וגם התרוקן. ההרמה מחזירה צורה, והשתל מוסיף מלאות, במידה שמתאימה למבנה הגוף.</p></article>
       <article><h3>הוצאת שתלים והרמה</h3><p>למי שכבר עברה הגדלה ורוצה להיפרד מהשתלים. מוציאים אותם ומעצבים מחדש את החזה באותו ניתוח, כשהדבר מתאים.</p></article></div>
       <div class="tp-cuts"><div class="tp-cuth"><h3>איפה יעברו החתכים?</h3><p>ככל שהצניחה קלה יותר, אפשר להסתפק בחתך קטן יותר. בפגישה נראה לך בדיוק מה מתאים.</p></div><figure><svg viewBox="0 0 160 128" aria-hidden="true"><path d="M22 14C10 78 44 116 80 116s70-38 58-102" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="80" cy="66" r="4" fill="currentColor" opacity=".45"/><circle cx="80" cy="66" r="17" fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/></svg><figcaption><b>סביב העטרה</b>לצניחה קלה, במקרים מתאימים.</figcaption></figure><figure><svg viewBox="0 0 160 128" aria-hidden="true"><path d="M22 14C10 78 44 116 80 116s70-38 58-102" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="80" cy="66" r="4" fill="currentColor" opacity=".45"/><circle cx="80" cy="66" r="17" fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M80 85V114" fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/></svg><figcaption><b>סביב העטרה וקו אנכי</b>לצניחה קלה עד בינונית.</figcaption></figure><figure><svg viewBox="0 0 160 128" aria-hidden="true"><path d="M22 14C10 78 44 116 80 116s70-38 58-102" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="80" cy="66" r="4" fill="currentColor" opacity=".45"/><circle cx="80" cy="66" r="17" fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M80 85V114" fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M40 97Q80 135 120 97" fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/></svg><figcaption><b>בתוספת קו בקפל התחתון</b>לצניחה משמעותית או לעודף עור גדול.</figcaption></figure></div>
+    </div></section>
+
+    <section class="section tp-ba" id="before-after"><div class="wrap tp-bagrid">
+      <div><h2>לפני ואחרי הרמת חזה</h2><p class="lead">בהרמה החזה והפטמה עולים אל מעל קו הקפל התחתון, והחלק התחתון מתהדק. הנפח נשאר כמעט אותו דבר, אבל הצורה משתנה.</p>
+      <p class="tp-bat">כל גוף שונה, וגם התוצאה. בפגישת הייעוץ אפשר לבקש לראות דוגמאות, ולהבין מה ריאלי לצפות במקרה שלך.</p><a class="tp-link" href="#contact">לתיאום פגישת ייעוץ</a></div>
+      <div class="tp-pair"><figure><div class="tp-ov"><svg viewBox="0 0 240 320" role="img" aria-label="איור פרופיל לפני הרמת חזה: הפטמה נמוכה מקו הקפל"><path d="M164 -10 C158 40 152 72 140 100 C124 138 88 168 80 208 C74 240 100 252 120 242 C134 235 142 222 146 205 C151 245 143 280 148 330 L250 330 L250 -10 Z" fill="#F9DDCD"/><path d="M164 -10 C158 40 152 72 140 100 C124 138 88 168 80 208 C74 240 100 252 120 242 C134 235 142 222 146 205 C151 245 143 280 148 330" fill="none" stroke="#B25E3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 215 C71 220 73 230 83 230" fill="#EBB59B" stroke="#B25E3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 205H214" fill="none" stroke="#94691F" stroke-width="1.6" stroke-dasharray="5 5"/></svg></div><figcaption>לפני</figcaption></figure><figure><div class="tp-ov"><svg viewBox="0 0 240 320" role="img" aria-label="איור פרופיל אחרי הרמת חזה: הפטמה גבוהה מקו הקפל"><path d="M164 -10 C158 38 152 62 138 84 C120 112 82 130 74 162 C68 194 104 218 146 205 C151 245 143 280 148 330 L250 330 L250 -10 Z" fill="#F9DDCD"/><path d="M164 -10 C158 38 152 62 138 84 C120 112 82 130 74 162 C68 194 104 218 146 205 C151 245 143 280 148 330" fill="none" stroke="#B25E3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 153 C66 153 65 164 73 168" fill="#EBB59B" stroke="#B25E3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 205H214" fill="none" stroke="#94691F" stroke-width="1.6" stroke-dasharray="5 5"/></svg></div><figcaption>אחרי</figcaption></figure><p><i aria-hidden="true"></i>קו הקפל התחתון. איור להמחשה בלבד.</p></div>
     </div></section>
 
     <section class="section tp-way"><div class="wrap">
