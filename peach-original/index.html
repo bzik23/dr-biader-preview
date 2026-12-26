@@ -624,7 +624,7 @@ header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var
 /* ============ COVERFLOW GALLERY ============ */
 .flow-wrap{position:relative;margin-top:8px}
 .flow{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;
-  padding:30px max(22px,env(safe-area-inset-right,0px)) 40px max(22px,env(safe-area-inset-left,0px));
+  padding:30px max(22px,calc(50% - clamp(115px,17vw,200px))) 40px;
   scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
 .flow::-webkit-scrollbar{display:none}
 .flow.drag{cursor:grabbing;scroll-snap-type:none}
@@ -952,20 +952,20 @@ html.a11y-still .hero-id{opacity:1!important}
 /* about text (26/12): one even block, no lone last word */
 #about .ab-txt{max-width:600px;text-align:justify;text-wrap:pretty}
 #about .nb{white-space:nowrap}
-#about .cred{display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+#about .cred{display:flex;flex-wrap:wrap;gap:.6rem .5rem;max-width:600px;margin-top:1.3rem}
+#about .ci{width:15px;height:15px;flex:none;color:#C29A4A}
 /* credentials (26/12): a soft gold light passes from pill to pill */
-#about .cred span{position:relative;overflow:hidden;text-align:center;animation:credEdge 8s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#about .cred span{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:.5rem .8rem;animation:credEdge 8s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 #about .cred span::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(194,154,74,.34) 50%,transparent 68%);transform:translateX(110%);animation:credLight 8s ease-in-out infinite}
 #about .cred span:nth-child(2),#about .cred span:nth-child(2)::after{animation-delay:.7s}
 #about .cred span:nth-child(3),#about .cred span:nth-child(3)::after{animation-delay:1.4s}
 #about .cred span:nth-child(4),#about .cred span:nth-child(4)::after{animation-delay:2.1s}
-#about .cred span:nth-child(5){grid-column:1/-1}
 #about .cred span:nth-child(5),#about .cred span:nth-child(5)::after{animation-delay:2.8s}
 @keyframes credLight{0%{transform:translateX(110%)}20%,100%{transform:translateX(-110%)}}
 @keyframes credEdge{0%,26%,100%{border-color:var(--line)}11%{border-color:#C29A4A}}
 @media (hover:hover){#about .cred span:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #C29A4A,var(--shadow-sm)}}
 @media (prefers-reduced-motion:reduce){#about .cred span,#about .cred span::after{animation:none}}
-@media (max-width:480px){#about .cred{gap:.5rem;grid-template-columns:auto auto}#about .cred span{font-size:.74rem;padding-inline:.4rem;white-space:nowrap}}
+@media (max-width:480px){#about .cred{gap:.5rem .35rem}#about .cred span{font-size:.74rem;padding-inline:.5rem}#about .ci{display:none}}
 
 /* ===== kids tile open state (25/12): boy sits left, clear of the menu ===== */
 @media (hover:hover) and (min-width:981px){
@@ -1017,6 +1017,32 @@ html.a11y-still .hero-id{opacity:1!important}
   .wl-item h3{font-size:1.2rem}
   .wl-tools{position:static;width:190px;margin:.4rem auto 0}
 }
+
+/* ===== treatments dropdown (26/12) ===== */
+.has-mega{display:flex;align-items:center;gap:.1rem}
+.mg-btn{display:grid;place-items:center;width:24px;height:44px;margin-inline-end:-6px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
+.mg-btn svg{transition:transform .25s}
+.has-mega.open .mg-btn svg{transform:rotate(180deg)}
+.mega{position:absolute;top:100%;left:0;right:0;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.has-mega.open .mega{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.mega-in{width:min(1176px,calc(100vw - 44px));margin:0 auto;padding:1.7rem 1.8rem 1.8rem;display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:1.4rem 1.2rem;background:var(--l-surface,#fff);background:#fff;border:1px solid var(--line);border-top:2px solid #C29A4A;border-radius:0 0 14px 14px;box-shadow:0 30px 60px -34px rgba(var(--shadow-rgb),.5)}
+.mega-in{max-height:calc(100vh - 92px);overflow-y:auto}
+.mnav .btn{justify-content:center}
+.mg-col{display:flex;flex-direction:column;max-width:178px}
+.nav-links .mega a{white-space:normal;font-size:.92rem;line-height:1.35;padding:.34rem 0;color:var(--muted);opacity:1}
+.nav-links .mega a::after{display:none}
+.nav-links .mega a:hover{color:var(--mauve-deep)}
+.nav-links .mega .mg-h{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink);padding-bottom:.5rem;margin-bottom:.35rem;border-bottom:1px solid var(--line)}
+@media (max-width:1180px){.mega-in{grid-template-columns:repeat(3,1fr)}.mg-col{max-width:none}}
+.tcat{scroll-margin-top:110px}
+.tcat:target{outline:3px solid #C29A4A;outline-offset:-3px}
+.m-tr{border-bottom:1px solid var(--line)}
+.m-tr summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-family:var(--font-display);font-size:1.7rem;font-weight:700;padding:.5rem 0}
+.m-tr summary::-webkit-details-marker{display:none}
+.m-tr summary svg{width:18px;height:18px;transition:transform .25s}
+.m-tr[open] summary svg{transform:rotate(180deg)}
+.mnav .m-list a{display:block;font-family:var(--font-body);font-size:1.12rem;font-weight:500;padding:.62rem .9rem;border:0;color:var(--muted)}
+.mnav{overflow-y:auto}
 </style>
 
 <div id="app">
@@ -1029,7 +1055,7 @@ html.a11y-still .hero-id{opacity:1!important}
       </a>
       <nav class="nav-links" aria-label="ניווט ראשי">
         <a href="#about">אודות הרופא</a>
-        <a href="#treatments">הטיפולים</a>
+        <div class="has-mega" id="megaWrap"><a href="#treatments">הטיפולים</a><button type="button" class="mg-btn" aria-expanded="false" aria-controls="mega" aria-label="פתיחת רשימת הטיפולים"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="mega" id="mega"><div class="mega-in"><div class="mg-col"><a class="mg-h" href="#t-breast">ניתוחי חזה</a><a href="#t-breast">הגדלת חזה</a><a href="#t-breast">הקטנת חזה</a><a href="#t-breast">הרמת חזה</a><a href="#t-breast">החלפת שתלים</a><a href="#t-breast">גניקומסטיה</a></div><div class="mg-col"><a class="mg-h" href="#t-nose">ניתוחי אף</a><a href="#t-nose">גישה סגורה ופתוחה</a></div><div class="mg-col"><a class="mg-h" href="#t-body">עיצוב הגוף</a><a href="#t-body">מתיחת בטן</a><a href="#t-body">שאיבת שומן</a><a href="#t-body">עיצוב זרועות</a><a href="#t-body">עיצוב והרמת ישבן</a><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="#t-body">מאמי מייקאובר</a><a href="#t-body">פלג גוף עליון/תחתון</a><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></div><div class="mg-col"><a class="mg-h" href="#t-face">ניתוחי פנים וצוואר</a><a href="#t-face">מתיחת פנים</a><a href="#t-face">הרמת מצח</a><a href="#t-face">עפעפיים עליונים / תחתונים</a><a href="#t-face">מתיחת פנים וצוואר</a><a href="#t-face">הרמת גבות</a><a href="#t-face">הרמת סנטר</a><a href="#t-face">הצמדת אוזניים</a></div><div class="mg-col"><a class="mg-h" href="#t-kids">ילדים</a><a href="#t-kids">תיקון שפה שסועה</a><a href="#t-kids">תיקון חך שסוע</a><a href="#t-kids">הצמדת אוזניים לילדים</a><a href="#t-kids">מומים מולדים</a></div><div class="mg-col"><a class="mg-h" href="#t-aesthetic">אסתטיקה</a><a href="#t-aesthetic">בוטוקס אסתטי</a><a href="#t-aesthetic">בוטוקס להזעת יתר</a><a href="#t-aesthetic">בוטוקס לחריקת שיניים</a></div></div></div></div>
         <a href="#ba">לפני ואחרי</a>
         <a href="#testimonials">המלצות</a>
         <a href="#contact">צור קשר</a>
@@ -1057,7 +1083,7 @@ html.a11y-still .hero-id{opacity:1!important}
       <button class="icon-btn" id="mclose" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <a href="#about">אודות הרופא</a>
-    <a href="#treatments">הטיפולים</a>
+    <details class="m-tr"><summary>הטיפולים<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="m-list"><a href="#t-breast">ניתוחי חזה</a><a href="#t-nose">ניתוחי אף</a><a href="#t-body">עיצוב הגוף</a><a href="#t-face">ניתוחי פנים וצוואר</a><a href="#t-kids">ילדים</a><a href="#t-aesthetic">אסתטיקה</a><a href="#treatments">לכל הטיפולים</a></div></details>
     <a href="#ba">לפני ואחרי</a>
     <a href="#testimonials">המלצות</a>
     <a href="#contact">צור קשר</a>
@@ -1132,11 +1158,11 @@ html.a11y-still .hero-id{opacity:1!important}
           <p class="ab-txt">מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית, עם למעלה <span class="nb">מ-12 שנות</span> ניסיון. יצא לעצמאות לאחר שנים של עבודה כמנתח עצמאי במרפאת ד״ר וינקלר הנחשבת, וצבר ידע וניסיון רב בדיוק האסתטי של הפנים&nbsp;והגוף.</p>
           <p class="ab-txt">לצד הפעילות האסתטית, ד״ר ביאדר מתמחה בניתוחי שפה וחך שסוע ומומים מולדים, תת-התמחות נדירה שרכש בטאיוואן. הראייה הכירורגית-אנטומית הזו היא מה שהופך כל טיפול&nbsp;שלו&nbsp;למדויק&nbsp;וטבעי&nbsp;יותר.</p>
           <div class="cred">
-            <span>MD · האוניברסיטה העברית</span>
-            <span>מומחה פלסטיקה · שיבא תל השומר</span>
-            <span>קרניופציאלית · Taipei</span>
-            <span>מענה מלא: ניתוח ואסתטיקה</span>
-            <span>5.0 · 222 חוות דעת</span>
+            <span><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.500"/></svg>MD · האוניברסיטה העברית</span>
+            <span><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 21.500l5-2.700 5 2.700L15.500 14"/></svg>מומחה פלסטיקה · שיבא תל השומר</span>
+            <span><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>קרניופציאלית · Taipei</span>
+            <span><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg>מענה מלא: ניתוח ואסתטיקה</span>
+            <span><svg class="ci" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>5.0 · 222 חוות דעת</span>
           </div>
         </div>
       </div>
@@ -1181,27 +1207,27 @@ html.a11y-still .hero-id{opacity:1!important}
         </div>
       </div>
       <div class="treat-gallery">
-        <a class="tcat rv" href="#contact" aria-label="ניתוחי חזה">
+        <a id="t-breast" class="tcat rv" href="#contact" aria-label="ניתוחי חזה">
           <img src="../img/cat-breast.jpg" alt="ניתוחי חזה - הרמה, הגדלה והקטנה">
           <div class="tcat-label"><h3>ניתוחי חזה</h3><span class="tcat-sub">הרמה · הגדלה · הקטנה</span><div class="tcat-list"><ul class="tcat-list-in"><li>הגדלת חזה</li><li>הקטנת חזה</li><li>הרמת חזה</li><li>החלפת שתלים</li><li>גניקומסטיה</li></ul></div><span class="t-arrow">←</span></div>
         </a>
-        <a class="tcat rv" href="#contact" aria-label="ניתוחי אף">
+        <a id="t-nose" class="tcat rv" href="#contact" aria-label="ניתוחי אף">
           <img src="../img/cat-nose-man.jpg" alt="גבר צעיר בפרופיל לפני ניתוח אף, להמחשה" class="tcat-nose-img">
           <div class="tcat-label"><h3>ניתוחי אף</h3><span class="tcat-sub">גישה סגורה ופתוחה</span><span class="t-arrow">←</span></div>
         </a>
-        <a class="tcat rv" href="#contact" aria-label="עיצוב הגוף">
+        <a id="t-body" class="tcat rv" href="#contact" aria-label="עיצוב הגוף">
           <img src="../img/cat-body.jpg" alt="עיצוב הגוף - מתיחת בטן ושאיבת שומן">
           <div class="tcat-label"><h3>עיצוב הגוף</h3><span class="tcat-sub">מתיחת בטן · שאיבת שומן</span><div class="tcat-list"><ul class="tcat-list-in"><li>מתיחת בטן</li><li>שאיבת שומן</li><li>עיצוב זרועות</li><li>עיצוב והרמת ישבן</li><li>מתיחת ירכיים וליפטינג גוף היקפי</li><li>מאמי מייקאובר</li><li>פלג גוף עליון/תחתון</li><li>הסרת עודפי עור לאחר הרזיה</li><li>מתיחת בטן היקפית (Body Lift)</li></ul></div><span class="t-arrow">←</span></div>
         </a>
-        <a class="tcat rv" href="#contact" aria-label="ניתוחי פנים וצוואר">
+        <a id="t-face" class="tcat rv" href="#contact" aria-label="ניתוחי פנים וצוואר">
           <img src="../img/cat-face.jpg" alt="ניתוחי פנים וצוואר והצמדת אוזניים">
           <div class="tcat-label"><h3>ניתוחי פנים וצוואר</h3><span class="tcat-sub">מתיחה · עפעפיים · אוזניים</span><div class="tcat-list"><ul class="tcat-list-in"><li>מתיחת פנים</li><li>הרמת מצח</li><li>עפעפיים עליונים / תחתונים</li><li>מתיחת פנים וצוואר</li><li>הרמת גבות</li><li>הרמת סנטר</li><li>הצמדת אוזניים</li></ul></div><span class="t-arrow">←</span></div>
         </a>
-        <a class="tcat tcat--kids rv" href="#contact" aria-label="כירורגיה פלסטית לילדים">
+        <a id="t-kids" class="tcat tcat--kids rv" href="#contact" aria-label="כירורגיה פלסטית לילדים">
           <img src="../img/cat-kids-boy-warm.jpg" alt="ילד לאחר ניתוח כירורגיה פלסטית, תמונה להמחשה בלבד">
           <div class="tcat-label"><h3>ילדים</h3><span class="tcat-sub">שפה שסועה · אוזניים · כירורגיה לילדים</span><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">שפה וחך שסועים</li><li>תיקון שפה שסועה</li><li>תיקון חך שסוע</li><li>ניתוחי השלמה לאף ולשפה</li><li class="tcat-group">אוזניים</li><li>הצמדת אוזניים לילדים</li><li class="tcat-group">כירורגיה פלסטית לילדים</li><li>מומים מולדים</li></ul></div><span class="t-arrow">←</span></div>
         </a>
-        <a class="tcat rv" href="#contact" aria-label="טיפולים אסתטיים לא ניתוחיים">
+        <a id="t-aesthetic" class="tcat rv" href="#contact" aria-label="טיפולים אסתטיים לא ניתוחיים">
           <img src="../img/cat-aesthetic.jpg" alt="טיפולים אסתטיים - בוטוקס, חומצה היאלורונית וטיפול בנגעים">
           <div class="tcat-label"><h3>אסתטיקה</h3><span class="tcat-sub">בוטוקס · אסתטי ורפואי</span><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">בוטוקס אסתטי</li><li>מצח</li><li>גבות</li><li>צידי עיניים</li><li>אזורים נוספים</li><li class="tcat-group">רפואי ופונקציונלי</li><li>הזעת יתר</li><li>חריקת שיניים</li></ul></div><span class="t-arrow">←</span></div>
         </a>
@@ -1485,6 +1511,18 @@ html.a11y-still .hero-id{opacity:1!important}
   /* MOBILE NAV */
   var mnav=document.getElementById("mnav");
   function closeM(){mnav.classList.remove("open");}
+  /* treatments dropdown: hover with a mouse, chevron for touch and keyboard, Escape closes */
+  (function(){
+    var w=document.getElementById("megaWrap"),b=w.querySelector(".mg-btn"),t=0;
+    function set(o){clearTimeout(t);w.classList.toggle("open",o);b.setAttribute("aria-expanded",o);}
+    w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){set(true);}});
+    w.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){clearTimeout(t);t=setTimeout(function(){set(false);},220);}});
+    b.addEventListener("click",function(e){if(e.detail&&w.matches(":hover")&&matchMedia("(hover:hover)").matches){set(true);return;}set(!w.classList.contains("open"));});
+    w.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});
+    w.addEventListener("focusout",function(e){if(e.relatedTarget&&!w.contains(e.relatedTarget))set(false);});
+    addEventListener("keydown",function(e){if(e.key==="Escape"&&w.classList.contains("open")){set(false);b.focus();}});
+    document.addEventListener("pointerdown",function(e){if(!w.contains(e.target))set(false);});
+  })();
   document.getElementById("burger").addEventListener("click",function(){mnav.classList.add("open");});
   document.getElementById("mclose").addEventListener("click",closeM);
   mnav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeM);});
@@ -1517,14 +1555,25 @@ html.a11y-still .hero-id{opacity:1!important}
     slides.forEach(function(s,i){s.classList.toggle("active",i===best);});
     dots.forEach(function(d,i){d.classList.toggle("on",i===best);});
   }
+  /* own tween: native smooth scrolling stalled against the mandatory scroll-snap */
+  var cur=0,raf=0;
+  function halt(){cancelAnimationFrame(raf);flow.style.scrollSnapType="";}
   function centerOn(i){
-    var s=slides[i];
-    flow.scrollTo({left:s.offsetLeft-(flow.clientWidth-s.clientWidth)/2,behavior:"smooth"});
+    halt();cur=i;
+    var f=flow.getBoundingClientRect(),r=slides[i].getBoundingClientRect();
+    var from=flow.scrollLeft,dist=(r.left+r.width/2)-(f.left+f.width/2),t0=performance.now();
+    var dur=matchMedia("(prefers-reduced-motion:reduce)").matches?0:(Math.abs(dist)>flow.clientWidth?750:650);
+    flow.style.scrollSnapType="none";
+    (function step(now){
+      var k=dur?Math.min(1,Math.max(0,(now-t0)/dur)):1;
+      flow.scrollLeft=from+dist*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);
+      if(k<1)raf=requestAnimationFrame(step);else{flow.style.scrollSnapType="";update();}
+    })(t0);
   }
   flow.addEventListener("scroll",function(){window.requestAnimationFrame(update);},{passive:true});
   /* drag to scroll */
   var down=false,sx=0,sl=0,moved=false;
-  flow.addEventListener("pointerdown",function(e){down=true;moved=false;sx=e.clientX;sl=flow.scrollLeft;flow.classList.add("drag");});
+  flow.addEventListener("pointerdown",function(e){halt();down=true;moved=false;sx=e.clientX;sl=flow.scrollLeft;flow.classList.add("drag");});
   addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;flow.scrollLeft=sl-dx;});
   addEventListener("pointerup",function(){if(!down)return;down=false;flow.classList.remove("drag");
     var nearest=0,bd=1e9,fc=flow.getBoundingClientRect(),mid=fc.left+fc.width/2;
@@ -1533,23 +1582,19 @@ html.a11y-still .hero-id{opacity:1!important}
   });
   setTimeout(function(){centerOn(Math.floor(slides.length/2));setTimeout(update,350);},60);
   addEventListener("resize",update);
-  /* AUTO-ADVANCE — the centered image moves on its own every 1.5s (pause on hover/drag) */
+  /* AUTO-ADVANCE: a new image every 1.5s, also under a resting mouse; waits only while the visitor drags */
   (function(){
     if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-    var t=null;
-    function curIndex(){
-      var fc=flow.getBoundingClientRect(),mid=fc.left+fc.width/2,best=0,bd=1e9;
-      slides.forEach(function(s,i){var r=s.getBoundingClientRect();var d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});
-      return best;
-    }
-    function next(){if(down)return;centerOn((curIndex()+1)%slides.length);}
-    function start(){stop();t=setInterval(next,1500);}
-    function stop(){if(t){clearInterval(t);t=null;}}
-    flow.addEventListener("mouseenter",stop);
-    flow.addEventListener("mouseleave",start);
-    flow.addEventListener("pointerdown",stop);
-    addEventListener("pointerup",function(){if(!flow.matches(":hover"))start();});
-    start();
+    var seen=false,hold=0;
+    new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;},{threshold:.2}).observe(flow);
+    function release(){down=false;flow.classList.remove("drag");hold=Date.now()+1200;}
+    addEventListener("pointerup",function(e){if(flow.contains(e.target))hold=Date.now()+1200;});
+    addEventListener("pointercancel",release);
+    setInterval(function(){
+      if(!seen||down||document.hidden||Date.now()<hold||document.documentElement.classList.contains("a11y-still"))return;
+      slides.forEach(function(s,i){if(s.classList.contains("active"))cur=i;});
+      centerOn((cur+1)%slides.length);
+    },1500);
   })();
 
   /* BEFORE / AFTER — press the knob (or anywhere on the image) and drag it sideways; arrows for keyboard.
