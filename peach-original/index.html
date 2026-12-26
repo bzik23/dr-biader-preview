@@ -919,6 +919,13 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
 .hero-name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,1.75vw,1.75rem);line-height:1.1;color:var(--ink)}
 .hero-spec{font-size:.82rem;letter-spacing:.14em;font-weight:600;color:var(--mauve-deep)}
 .hero-id+h1.blend{margin-top:1.6rem}
+/* wave (26/12): letters rise one after the other, right to left, then rest */
+.hero-spec{position:relative}
+.hs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-spec .wv{display:inline-block;white-space:nowrap}
+.hero-spec i{display:inline-block;font-style:normal;animation:specWave 6s ease-in-out calc(1.2s + var(--i)*45ms) infinite}
+@keyframes specWave{0%,16%,100%{transform:none;color:var(--mauve-deep)}5%{transform:translateY(-.5em);color:var(--mauve)}11%{transform:translateY(.14em)}}
+@media (prefers-reduced-motion:reduce){.hero-spec i{animation:none}}
 @media (max-width:980px){.hero-id{align-items:center;padding-inline-start:0;border:0}.hero-spec{letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.hero-id{opacity:1;animation:none}}
 html.a11y-still .hero-id{opacity:1!important}
@@ -1049,7 +1056,7 @@ html.a11y-still .hero-id{opacity:1!important}
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <div class="hero-id"><span class="hero-name">ד״ר ביאדר בלאל</span><span class="hero-spec">מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית</span></div>
+          <div class="hero-id"><span class="hero-name">ד״ר ביאדר בלאל</span><span class="hero-spec"><span class="hs-sr">מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית</span><span aria-hidden="true"><span class="wv"><i style="--i:0">מ</i><i style="--i:1">ו</i><i style="--i:2">מ</i><i style="--i:3">ח</i><i style="--i:4">ה</i></span> <span class="wv"><i style="--i:6">ב</i><i style="--i:7">כ</i><i style="--i:8">י</i><i style="--i:9">ר</i><i style="--i:10">ו</i><i style="--i:11">ר</i><i style="--i:12">ג</i><i style="--i:13">י</i><i style="--i:14">ה</i></span> <span class="wv"><i style="--i:16">פ</i><i style="--i:17">ל</i><i style="--i:18">ס</i><i style="--i:19">ט</i><i style="--i:20">י</i><i style="--i:21">ת</i><i style="--i:22">,</i></span> <span class="wv"><i style="--i:24">מ</i><i style="--i:25">ש</i><i style="--i:26">ח</i><i style="--i:27">ז</i><i style="--i:28">ר</i><i style="--i:29">ת</i></span> <span class="wv"><i style="--i:31">ו</i><i style="--i:32">ק</i><i style="--i:33">ר</i><i style="--i:34">נ</i><i style="--i:35">י</i><i style="--i:36">ו</i><i style="--i:37">פ</i><i style="--i:38">צ</i><i style="--i:39">י</i><i style="--i:40">א</i><i style="--i:41">ל</i><i style="--i:42">י</i><i style="--i:43">ת</i></span></span></span></div>
           <h1 class="blend"><span class="l"><span>אסתטיקה טבעית,</span></span><span class="l"><span class="accent">בראייה של כירורג</span></span></h1>
           <blockquote class="hero-quote">
             “בחרתי בכירורגיה פלסטית מאחר וזה התחום היחידי שבו אתה בוחר להינתח, ולא מאין ברירה.”
