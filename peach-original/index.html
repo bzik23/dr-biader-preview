@@ -998,22 +998,24 @@ html.a11y-still .hero-id{opacity:1!important}
 /* ===== why patients choose (26/12): four circles on a dashed line, fine scissors at its end ===== */
 #why{position:relative;isolation:isolate;overflow-x:clip}
 #why .lead{text-wrap:balance}
-.why-line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,34px);padding-left:186px}
-.why-line::before{content:"";position:absolute;z-index:-1;top:91px;right:-50vw;left:170px;border-top:1.5px dashed rgba(194,154,74,.75)}
+.why-line{--m:clamp(0px,calc((100vw - 1176px)/2 - 24px),90px);position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.2vw,32px);padding-left:214px}
+.why-line::before{content:"";position:absolute;z-index:-1;top:104px;right:-50vw;left:190px;border-top:1.5px dashed rgba(194,154,74,.75)}
 .wl-item{text-align:center}
-.wl-pic{position:relative;width:184px;height:184px;margin:0 auto 1.4rem;border-radius:50%;overflow:hidden;background:var(--mauve-soft);box-shadow:0 0 0 9px var(--bg)}
+.wl-pic{position:relative;width:210px;height:210px;margin:0 auto 1.4rem;border-radius:50%;overflow:hidden;background:var(--mauve-soft);box-shadow:0 0 0 9px var(--bg)}
 .wl-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wl-item h3{font-size:1.4rem;line-height:1.25;margin:0 0 .5rem;text-wrap:balance}
 .wl-item p{color:var(--muted);font-size:1.02rem;line-height:1.62;text-wrap:pretty}
-.wl-scissors{position:absolute;left:14px;top:29px;width:134px;height:auto;transform:rotate(-114deg);pointer-events:none}
-@media (min-width:981px) and (max-width:1240px){.why-line{padding-left:150px}.why-line::before{left:134px;top:74px}.wl-pic{width:150px;height:150px}.wl-scissors{width:104px;top:27px;left:14px}}
+/* the doctor's own instruments, laid out quietly beside the circles */
+.wl-tools{position:absolute;z-index:-1;left:calc(var(--m)*-1);top:-64px;width:calc(184px + var(--m));height:auto;max-width:none;opacity:.8;pointer-events:none}
+@media (min-width:981px) and (max-width:1240px){.why-line{padding-left:160px}.why-line::before{left:142px;top:83px}.wl-pic{width:168px;height:168px}.wl-tools{width:138px;top:-10px}}
 @media (max-width:980px){
   .why-line{grid-template-columns:1fr;row-gap:1.8rem;padding-left:0;max-width:560px;margin-inline:auto}
-  .why-line::before{top:56px;bottom:92px;left:auto;right:55px;border-top:0;border-right:1.5px dashed rgba(194,154,74,.75)}
-  .wl-item{display:grid;grid-template-columns:112px 1fr;gap:1.3rem;align-items:center;text-align:start}
-  .wl-pic{width:112px;height:112px;margin:0;box-shadow:0 0 0 7px var(--bg)}
+  .why-line::before{display:none}
+  .wl-item{position:relative;display:grid;grid-template-columns:128px 1fr;gap:1.1rem;align-items:center;text-align:start}
+  .wl-item:not(:nth-child(4))::before{content:"";position:absolute;z-index:-1;top:50%;bottom:calc(-50% - 1.8rem);right:63px;border-right:1.5px dashed rgba(194,154,74,.75)}
+  .wl-pic{width:128px;height:128px;margin:0;box-shadow:0 0 0 7px var(--bg)}
   .wl-item h3{font-size:1.2rem}
-  .wl-scissors{position:static;width:86px;margin-right:13px;transform:rotate(156deg)}
+  .wl-tools{position:static;width:190px;margin:.4rem auto 0}
 }
 </style>
 
@@ -1164,7 +1166,7 @@ html.a11y-still .hero-id{opacity:1!important}
             <div class="wl-pic"><img src="../img/surgery.jpg" alt="ד״ר ביאדר בחדר הניתוח, שורשים של מצוינות כירורגית" loading="lazy" decoding="async" style="object-position:40% 50%"></div>
             <div class="wl-txt"><h3>שורשים במצוינות</h3><p>שנים של עבודה עצמאית במרפאת ד״ר וינקלר הנחשבת, לצד תת-התמחות נדירה בכירורגיה קרניופציאלית ומומים מולדים.</p></div>
           </article>
-          <img class="wl-scissors" src="../img/scissors-gold-fine.webp" alt="" aria-hidden="true" width="640" height="662" loading="lazy" decoding="async">
+          <img class="wl-tools" src="../img/instruments.webp" alt="" aria-hidden="true" width="840" height="1174" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
