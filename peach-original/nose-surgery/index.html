@@ -1194,13 +1194,16 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 
 /* ===== nose page ===== */
 .nh .tp-hgrid{grid-template-columns:1.08fr .92fr}
-.nh-film{position:relative;width:min(100%,470px);aspect-ratio:4/5;margin-inline:auto;margin-bottom:34px}
-.nh-film video{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;outline:1px solid #C29A4A;outline-offset:12px;background:var(--mauve-soft)}
-.vplay.nh-play{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;outline:0;background:none}
-.nh-play:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:14px}
-.vplay.nh-play span{bottom:0;transform:translate(-50%,56%)}
-.nh-play em{position:absolute;left:50%;bottom:-72px;transform:translateX(-50%);white-space:nowrap;font:600 1rem var(--font-body);color:var(--mauve-deep)}
-.vdlg{width:min(94vw,calc(88vh*.5625))}.vdlg video{aspect-ratio:9/16}
+.ff{position:relative}
+.ff video{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;outline:1px solid #C29A4A;outline-offset:12px;background:var(--mauve-soft);cursor:pointer}
+.ff-c{position:absolute;left:50%;bottom:0;transform:translate(-50%,60%);display:flex;gap:.7rem}
+.ff-c button{display:flex;align-items:center;justify-content:center;gap:.55rem;height:52px;min-width:52px;padding:0;border:1px solid #C29A4A;border-radius:99px;background:#fff;color:var(--mauve-deep);box-shadow:0 0 0 5px var(--mauve-soft);cursor:pointer;transition:background .3s,color .3s}
+.ff-c .ff-s{padding:0 1.1rem;font:600 1rem var(--font-body);white-space:nowrap}.ff-s em{font-style:normal}
+.ff-c button:hover{background:var(--mauve-deep);color:#fff}.ff-c button:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:6px}
+.ff .ps,.ff.on .pl,.ff .w,.ff.snd .x{display:none}.ff.on .ps,.ff.snd .w{display:inline}
+.ff:not([data-auto]):not(.st) .ff-s{display:none}
+.nh-film{width:min(100%,500px);aspect-ratio:4/5;margin-inline:auto;margin-bottom:34px}
+.nm-film .ff{aspect-ratio:3/4;margin:12px}
 .nb{background:var(--surface)}
 .nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .nb .lead{margin-top:.9rem;text-wrap:pretty;max-width:44ch}
@@ -1240,9 +1243,9 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .nr{padding-bottom:0}
 @media (max-width:980px){
   .nh .tp-hgrid,.nb-grid,.np-grid{grid-template-columns:1fr}
-  .nh-film{order:-1;width:min(66vw,360px);margin-top:14px;margin-bottom:84px}
+  .nh-film{order:-1;width:min(76vw,380px);margin-top:14px;margin-bottom:56px}
   .nb-copy{display:contents}.nb-copy h2{order:0}.nb .lead{order:1;margin-top:-1rem}.nb-stage{order:2}.nb-ths{order:3;width:100%;margin:0 auto}.nb-note{order:4;margin:0 auto}
-  .nm-grid{grid-template-columns:1fr;gap:2.4rem}.nm-film{order:-1}.nm-film .vplay{width:220px;margin-inline:auto}
+  .nm-grid{grid-template-columns:1fr;gap:2.4rem}.nm-film{order:-1}.nm-film .ff{width:min(66vw,260px);margin-inline:auto}
   .np-fig{width:min(72vw,320px)}
 }
 @media (max-width:620px){
@@ -1310,8 +1313,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
         <div class="tp-cta"><a class="btn btn-primary" href="#contact">לתיאום פגישת ייעוץ</a><a class="tp-wa" href="#wa" data-wa><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>שאלה בוואטסאפ</a></div>
         <p class="tp-sign"><b>ד״ר ביאדר בלאל</b> מומחה בכירורגיה פלסטית · דירוג 5.0 לפי 222 חוות דעת</p>
       </div>
-      <div class="nh-film"><video id="nhV" autoplay muted loop playsinline preload="auto" poster="../../media/nose-hero-poster.webp" width="720" height="900" aria-label="ד״ר ביאדר מסביר למטופל על ניתוח אף, מתכונן ומנתח"><source src="../../media/nose-hero.mp4" type="video/mp4"></video>
-        <button type="button" class="vplay nh-play" data-src="../../media/nose-full.mp4" data-name="ד״ר ביאדר על ניתוח אף"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>לסרטון המלא, עם קול</em></button></div>
+      <div class="ff nh-film" data-auto><video autoplay muted loop playsinline preload="auto" poster="../../media/nose-film-poster.webp" width="720" height="900" aria-label="ד״ר ביאדר מסביר למטופל על ניתוח אף, מתכונן ומנתח"><source src="../../media/nose-film.mp4" type="video/mp4"></video><div class="ff-c"><button type="button" class="ff-p" aria-label="הפעלת הסרטון"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="ps" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button><button type="button" class="ff-s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><em>להפעלת קול</em></button></div></div>
     </div></section>
 
     <section class="section nb" id="before-after"><div class="wrap nb-grid">
@@ -1349,7 +1351,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
       <div class="sec-head center"><h2>ניתוח אף סגור או פתוח?</h2><p class="lead">שתי הגישות טובות. ההבדל הוא במקום החתכים, והבחירה נעשית לפי האף שלך.</p></div>
       <div class="nm-grid">
         <article><h3>גישה סגורה</h3><p>כל החתכים נמצאים בתוך האף, בלי צלקת חיצונית בין הנחיריים.</p><ul><li>מתאימה להסרת גבנון ולעידון הקצה</li><li>ההחלמה לרוב מהירה יותר</li><li>דורשת מיומנות, כי שדה הראייה מצומצם</li></ul></article>
-        <figure class="nm-film"><button class="vplay" type="button" data-src="../../media/nose-closed.mp4" data-name="ניתוח אף סגור, מתוך חדר הניתוח" aria-label="צפייה בסרטון: ד״ר ביאדר מסביר על ניתוח אף סגור"><img src="../../img/nose-closed-poster.webp" width="630" height="840" alt="ד״ר ביאדר מנתח אף בגישה סגורה" loading="lazy" decoding="async"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+        <figure class="nm-film"><div class="ff"><video playsinline preload="none" poster="../../img/nose-closed-poster.webp" width="630" height="840" aria-label="ד״ר ביאדר מסביר על ניתוח אף סגור"><source src="../../media/nose-closed.mp4" type="video/mp4"></video><div class="ff-c"><button type="button" class="ff-p" aria-label="הפעלת הסרטון"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="ps" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button><button type="button" class="ff-s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><em>להפעלת קול</em></button></div></div>
           <figcaption><b>ד״ר ביאדר מסביר תוך כדי ניתוח</b><small>דקה אחת · כולל צילום מחדר הניתוח</small></figcaption></figure>
         <article><h3>גישה פתוחה</h3><p>נוסף חתך קטן בעור שבין הנחיריים, שבדרך כלל מיטשטש עם הזמן.</p><ul><li>מתאימה למבנה מורכב ולאסימטריה</li><li>נפוצה בניתוחים חוזרים</li><li>הנפיחות בקצה עשויה להימשך יותר</li></ul></article>
       </div>
@@ -1429,7 +1431,6 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
       </div>
     </section>
     <p class="wrap tp-note">המידע בעמוד הוא כללי ואינו תחליף לייעוץ רפואי אישי.</p>
-    <dialog class="vdlg" id="vDlg"><button type="button" aria-label="סגירת הסרטון"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video controls playsinline preload="none"></video></dialog>
   </main>
 
   <footer>
@@ -1570,24 +1571,34 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
     this.reset();
   });
 
-  /* video testimonials open large, with sound */
-  (function(){
-    var d=document.getElementById("vDlg"),v=d.querySelector("video"),from=null;
-    document.querySelectorAll(".vplay").forEach(function(b){b.addEventListener("click",function(){
-      from=b;v.src=b.dataset.src;d.setAttribute("aria-label","סרטון: "+b.dataset.name);d.showModal();v.play().catch(function(){});
-    });});
-    d.querySelector("button").addEventListener("click",function(){d.close();});
-    d.addEventListener("click",function(e){if(e.target===d)d.close();});
-    d.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.load();if(from)from.focus({preventScroll:true});});
-  })();
 
-
-  /* hero loop: quiet for reduced motion, paused while the full film is open */
+  /* films play inside their own frame. The hero one starts by itself, muted (browsers allow only that); its sound button restarts it with sound */
   (function(){
-    var v=document.getElementById("nhV"),d=document.getElementById("vDlg"),off=matchMedia("(prefers-reduced-motion:reduce)").matches;
-    function go(){if(!off)v.play().catch(function(){});}
-    if(off){v.removeAttribute("autoplay");v.pause();}
-    new MutationObserver(function(){d.open?v.pause():go();}).observe(d,{attributes:true,attributeFilter:["open"]});
+    var still=matchMedia("(prefers-reduced-motion:reduce)").matches,all=[];
+    [].forEach.call(document.querySelectorAll(".ff"),function(f){
+      var v=f.querySelector("video"),pb=f.querySelector(".ff-p"),sb=f.querySelector(".ff-s"),auto=f.hasAttribute("data-auto"),away=false,heard=!auto;
+      function ui(){
+        f.classList.toggle("on",!v.paused);f.classList.toggle("snd",!v.muted);
+        pb.setAttribute("aria-label",v.paused?"הפעלת הסרטון":"עצירת הסרטון");
+        sb.querySelector("em").textContent=v.muted?"להפעלת קול":"להשתקה";
+      }
+      function solo(){all.forEach(function(o){if(o!==v&&!o.muted)o.pause();});}
+      function play(){f.classList.add("st");if(!v.muted)solo();var r=v.play();if(r)r.catch(function(){});}
+      all.push(v);
+      function flip(){away=false;v.paused?play():v.pause();}
+      pb.addEventListener("click",flip);v.addEventListener("click",flip);
+      sb.addEventListener("click",function(){
+        v.muted=!v.muted;
+        if(!v.muted){if(!heard){heard=true;v.currentTime=0;}play();}
+      });
+      ["play","pause","volumechange"].forEach(function(e){v.addEventListener(e,ui);});
+      new IntersectionObserver(function(en){
+        if(!en[en.length-1].isIntersecting){if(!v.paused){away=true;v.pause();}}
+        else if(away){away=false;play();}
+      }).observe(v);
+      if(auto&&!still)play();
+      ui();
+    });
   })();
 
   /* before/after: thumbnails choose which pair is on the big stage */
