@@ -1076,6 +1076,11 @@ html.a11y-still .hero-id{opacity:1!important}
 @media (max-width:1120px){.mg-grid{grid-template-columns:minmax(215px,.9fr) 1.45fr 180px;gap:28px}.mg-pic{width:160px}.mg-cat{font-size:1.3rem}}
 @media (max-height:620px){.mg-grid{padding-block:1rem}.mg-cat{min-height:44px}.nav-links .mg-list a{padding:.3rem 0}}
 @media (prefers-reduced-motion:reduce){.mega,.mega *,.mega *::after{transition:none!important}}
+/* clinic tour video in About (26/12) */
+#about .about-media{aspect-ratio:3/4;width:100%}
+.about-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.tour-btn{position:absolute;z-index:2;left:26px;bottom:26px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#3A2E2A;cursor:pointer;transition:background .25s}
+.tour-btn:hover{background:#fff}.tour-btn .ps,.tour-btn.on .pl{display:none}.tour-btn.on .ps{display:block}
 .tcat{scroll-margin-top:110px}
 .tcat:target{outline:3px solid #C29A4A;outline-offset:-3px}
 .m-tr{border-bottom:1px solid var(--line)}
