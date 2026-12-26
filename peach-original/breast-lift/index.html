@@ -1150,7 +1150,11 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .tp-pair p{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.6rem;font-size:.92rem;color:var(--muted)}
 .tp-pair i{width:30px;border-top:2px dashed #94691F}
 .tp-way{overflow-x:clip}
-.tp-steps::before{content:"";position:absolute;z-index:-1;top:95px;left:12%;right:12%;border-top:1.5px dashed rgba(194,154,74,.75)}
+/* a gentle wave travels along the line, in the direction of the steps */
+.tp-steps::before{content:"";position:absolute;z-index:-1;top:86px;left:12%;right:12%;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18'%3E%3Cpath d='M-14 9Q0 -5 14 9T42 9T70 9' fill='none' stroke='%23C29A4A' stroke-width='1.7'/%3E%3C/svg%3E") 0 0/56px 18px repeat-x;animation:tpWave 2.6s linear infinite}
+@keyframes tpWave{to{background-position:-56px 0}}
+@keyframes tpWaveV{to{background-position:0 40px}}
+@media (prefers-reduced-motion:reduce){.tp-steps::before{animation:none!important}}
 .tp-steps .wl-pic{width:190px;height:190px}
 .tp-rec{margin-top:clamp(48px,6vw,80px)}
 .tp-rec dl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin:1.2rem 0 0;border-top:1px solid #C29A4A}
@@ -1182,7 +1186,8 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
   .tp-steps{grid-template-columns:1fr;gap:1.6rem;text-align:start;max-width:560px;margin-inline:auto}
   .tp-steps li{display:grid;grid-template-columns:128px 1fr;gap:1.1rem;align-items:center}
   .tp-steps .wl-pic{width:128px;height:128px}
-  .tp-steps::before{top:64px;bottom:64px;left:auto;right:63px;border-top:0;border-right:1.5px dashed rgba(194,154,74,.75)}
+  .tp-steps::before{top:64px;bottom:64px;left:auto;right:55px;width:18px;height:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='40'%3E%3Cpath d='M9 -10Q-5 0 9 10T9 30T9 50' fill='none' stroke='%23C29A4A' stroke-width='1.7'/%3E%3C/svg%3E") 0 0/18px 40px repeat-y;animation-name:tpWaveV}
+  .tp-steps{gap:2.6rem}
   .tp-rec dl{grid-template-columns:1fr 1fr;border-top:0}.tp-rec dl div{border-top:1px solid #C29A4A}
 }
 @media (max-width:620px){
