@@ -1023,25 +1023,53 @@ html.a11y-still .hero-id{opacity:1!important}
 .mg-btn{display:grid;place-items:center;width:24px;height:44px;margin-inline-end:-6px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
 .mg-btn svg{transition:transform .25s}
 .has-mega.open .mg-btn svg{transform:rotate(180deg)}
-.mega{position:absolute;top:100%;left:0;right:0;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
-.has-mega.open .mega{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-.mega-in{width:min(1176px,calc(100vw - 44px));margin:0 auto;padding:1.7rem 1.8rem 1.8rem;display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:1.4rem 1.2rem;background:var(--l-surface,#fff);background:#fff;border:1px solid var(--line);border-top:2px solid #C29A4A;border-radius:0 0 14px 14px;box-shadow:0 30px 60px -34px rgba(var(--shadow-rgb),.5)}
-.mega-in{max-height:calc(100vh - 92px);overflow-y:auto}
+.mega{position:absolute;top:100%;left:0;right:0;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.has-mega.open .mega{visibility:visible;opacity:1;transition-delay:0s}
+.mega::after{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:100vh;background:rgba(var(--shade-rgb),.3);pointer-events:none}
+#hdr:has(.has-mega.open){background:var(--bg);border-bottom-color:transparent}
+#hdr:has(.has-mega.open) .hdr-cta,#hdr:has(.has-mega.open) .hdr-wa{box-shadow:none}
+.mega-in{max-height:calc(100vh - 72px);overflow-y:auto;background:linear-gradient(var(--bg),var(--surface-2));border-bottom:1px solid #C29A4A;box-shadow:0 34px 60px -40px rgba(var(--shadow-rgb),.6);clip-path:inset(0 0 100% 0);transition:clip-path .42s cubic-bezier(.22,.8,.24,1)}
+.has-mega.open .mega-in{clip-path:inset(0 0 -80px 0)}
+.mg-grid{display:grid;grid-template-columns:minmax(250px,1fr) 1.45fr 230px;gap:clamp(28px,4.4vw,72px);align-items:center;padding-block:2rem 1.9rem}
+.mg-cats{display:flex;flex-direction:column}
+.mg-cat{display:flex;align-items:center;gap:1rem;width:100%;min-height:52px;padding:0;background:none;border:0;cursor:pointer;text-align:start;font-family:var(--font-display);font-weight:500;font-size:1.5rem;line-height:1.2;color:var(--ink);transition:color .25s}
+.mg-cat span{white-space:nowrap;transition:transform .35s cubic-bezier(.22,.8,.24,1)}
+.mg-cat::after{content:"";flex:1;height:1px;background:#C29A4A;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.mg-cat.on{color:var(--mauve-deep);font-weight:700}.mg-cat.on::after{transform:none}
+.mg-panes{display:grid;align-self:stretch}
+.mg-pane{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transform:translateX(10px);transition:opacity .16s,visibility 0s .16s,transform 0s .16s}
+.mg-pane.on{visibility:inherit;opacity:1;transform:none;transition:opacity .35s .08s,transform .45s .08s cubic-bezier(.22,.8,.24,1)}
+.mg-pane p{font-family:var(--font-display);font-size:1.22rem;line-height:1.4;color:var(--ink);margin:0 0 .8rem}
+.mg-list{display:grid;justify-items:start}.mg-list.two{grid-template-columns:1fr 1fr;column-gap:2rem}
+.nav-links .mega a{opacity:1}
+.nav-links .mg-list a{white-space:normal;font-size:1.05rem;font-weight:500;line-height:1.35;padding:.46rem 0;color:var(--muted);transition:color .2s,transform .3s cubic-bezier(.22,.8,.24,1)}
+.nav-links .mg-list a::after{display:none}
+.nav-links .mg-list a:hover,.nav-links .mg-list a:focus-visible{color:var(--mauve-deep);transform:translateX(-5px)}
+.nav-links .mg-all{align-self:flex-start;margin-top:.9rem;font-weight:700;color:var(--mauve-deep)}
+.nav-links .mg-all::after,.nav-links .mg-foot a::after{background:#C29A4A;transform:none}
+.mg-pic{position:relative;width:206px;aspect-ratio:3/4;margin:10px auto;border-radius:50%;outline:1px solid #C29A4A;outline-offset:9px;background:var(--mauve-soft)}
+.mg-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:0;filter:grayscale(.2) sepia(.16);transition:opacity .5s}
+.mg-pic img.on{opacity:1}
+.mg-foot{display:flex;justify-content:center;align-items:center;gap:.9rem;padding-block:1rem 1.3rem;font-size:1.02rem;color:var(--muted)}
+.nav-links .mg-foot a{font-size:1.02rem;font-weight:700;color:var(--mauve-deep)}
 .mnav .btn{justify-content:center}
-.mg-col{display:flex;flex-direction:column;max-width:178px}
-.nav-links .mega a{white-space:normal;font-size:.92rem;line-height:1.35;padding:.34rem 0;color:var(--muted);opacity:1}
-.nav-links .mega a::after{display:none}
-.nav-links .mega a:hover{color:var(--mauve-deep)}
-.nav-links .mega .mg-h{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink);padding-bottom:.5rem;margin-bottom:.35rem;border-bottom:1px solid var(--line)}
-@media (max-width:1180px){.mega-in{grid-template-columns:repeat(3,1fr)}.mg-col{max-width:none}}
+@media (max-width:1120px){.mg-grid{grid-template-columns:minmax(215px,.9fr) 1.45fr 180px;gap:28px}.mg-pic{width:160px}.mg-cat{font-size:1.3rem}}
+@media (max-height:620px){.mg-grid{padding-block:1rem}.mg-cat{min-height:44px}.nav-links .mg-list a{padding:.3rem 0}}
+@media (prefers-reduced-motion:reduce){.mega,.mega *,.mega *::after{transition:none!important}}
 .tcat{scroll-margin-top:110px}
 .tcat:target{outline:3px solid #C29A4A;outline-offset:-3px}
 .m-tr{border-bottom:1px solid var(--line)}
-.m-tr summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-family:var(--font-display);font-size:1.7rem;font-weight:700;padding:.5rem 0}
+.m-tr>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-family:var(--font-display);font-size:1.7rem;font-weight:700;padding:.5rem 0}
 .m-tr summary::-webkit-details-marker{display:none}
-.m-tr summary svg{width:18px;height:18px;transition:transform .25s}
-.m-tr[open] summary svg{transform:rotate(180deg)}
-.mnav .m-list a{display:block;font-family:var(--font-body);font-size:1.12rem;font-weight:500;padding:.62rem .9rem;border:0;color:var(--muted)}
+.m-tr summary svg{width:18px;height:18px;flex:none;transition:transform .25s}
+.m-tr[open]>summary svg,.m-cat[open]>summary svg{transform:rotate(180deg)}
+.m-list{padding:.2rem 0 1rem}
+.m-cat summary{display:flex;align-items:center;gap:1rem;min-height:64px;list-style:none;cursor:pointer;font-family:var(--font-display);font-size:1.25rem;font-weight:500;color:var(--ink)}
+.m-cat summary span{flex:1}.m-cat summary svg{width:14px;height:14px;color:#C29A4A}
+.m-cat img{width:46px;height:46px;flex:none;object-fit:cover;border-radius:50%;outline:1px solid #C29A4A;outline-offset:3px;margin-inline-start:4px;filter:grayscale(.2) sepia(.16)}
+.m-cat[open] summary{color:var(--mauve-deep);font-weight:700}
+.m-cat>div{margin-inline-start:26px;padding:.1rem 0 .7rem;padding-inline-start:40px;border-inline-start:1px solid #C29A4A}
+.mnav .m-list a{display:flex;align-items:center;min-height:44px;font-family:var(--font-body);font-size:1.08rem;font-weight:500;line-height:1.3;padding:.3rem 0;border:0;color:var(--muted)}
 .mnav{overflow-y:auto}
 
 /* ===== treatment page ===== */
@@ -1130,7 +1158,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
       </a>
       <nav class="nav-links" aria-label="ניווט ראשי">
         <a href="../#about">אודות הרופא</a>
-        <div class="has-mega" id="megaWrap"><a href="../#treatments">הטיפולים</a><button type="button" class="mg-btn" aria-expanded="false" aria-controls="mega" aria-label="פתיחת רשימת הטיפולים"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="mega" id="mega"><div class="mega-in"><div class="mg-col"><a class="mg-h" href="../#t-breast">ניתוחי חזה</a><a href="../#t-breast">הגדלת חזה</a><a href="../#t-breast">הקטנת חזה</a><a href="./">הרמת חזה</a><a href="../#t-breast">החלפת שתלים</a><a href="../#t-breast">גניקומסטיה</a></div><div class="mg-col"><a class="mg-h" href="../#t-nose">ניתוחי אף</a><a href="../#t-nose">גישה סגורה ופתוחה</a></div><div class="mg-col"><a class="mg-h" href="../#t-body">עיצוב הגוף</a><a href="../#t-body">מתיחת בטן</a><a href="../#t-body">שאיבת שומן</a><a href="../#t-body">עיצוב זרועות</a><a href="../#t-body">עיצוב והרמת ישבן</a><a href="../#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="../#t-body">מאמי מייקאובר</a><a href="../#t-body">פלג גוף עליון/תחתון</a><a href="../#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="../#t-body">מתיחת בטן היקפית (Body Lift)</a></div><div class="mg-col"><a class="mg-h" href="../#t-face">ניתוחי פנים וצוואר</a><a href="../#t-face">מתיחת פנים</a><a href="../#t-face">הרמת מצח</a><a href="../#t-face">עפעפיים עליונים / תחתונים</a><a href="../#t-face">מתיחת פנים וצוואר</a><a href="../#t-face">הרמת גבות</a><a href="../#t-face">הרמת סנטר</a><a href="../#t-face">הצמדת אוזניים</a></div><div class="mg-col"><a class="mg-h" href="../#t-kids">ילדים</a><a href="../#t-kids">תיקון שפה שסועה</a><a href="../#t-kids">תיקון חך שסוע</a><a href="../#t-kids">הצמדת אוזניים לילדים</a><a href="../#t-kids">מומים מולדים</a></div><div class="mg-col"><a class="mg-h" href="../#t-aesthetic">אסתטיקה</a><a href="../#t-aesthetic">בוטוקס אסתטי</a><a href="../#t-aesthetic">בוטוקס להזעת יתר</a><a href="../#t-aesthetic">בוטוקס לחריקת שיניים</a></div></div></div></div>
+        <div class="has-mega" id="megaWrap"><a href="../#treatments">הטיפולים</a><button type="button" class="mg-btn" aria-expanded="false" aria-controls="mega" aria-label="פתיחת רשימת הטיפולים"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="mega" id="mega"><div class="mega-in"><div class="wrap mg-grid"><div class="mg-cats"><button type="button" class="mg-cat on" data-mg="0" aria-controls="mgp0"><span>ניתוחי חזה</span></button><button type="button" class="mg-cat" data-mg="1" aria-controls="mgp1"><span>ניתוחי אף</span></button><button type="button" class="mg-cat" data-mg="2" aria-controls="mgp2"><span>עיצוב הגוף</span></button><button type="button" class="mg-cat" data-mg="3" aria-controls="mgp3"><span>ניתוחי פנים וצוואר</span></button><button type="button" class="mg-cat" data-mg="4" aria-controls="mgp4"><span>ילדים</span></button><button type="button" class="mg-cat" data-mg="5" aria-controls="mgp5"><span>אסתטיקה</span></button></div><div class="mg-panes"><div class="mg-pane on" id="mgp0"><p>הרמה, הגדלה והקטנה, בהתאמה לגוף שלך.</p><div class="mg-list"><a href="../#t-breast">הגדלת חזה</a><a href="../#t-breast">הקטנת חזה</a><a href="./">הרמת חזה</a><a href="../#t-breast">החלפת שתלים</a><a href="../#t-breast">גניקומסטיה</a></div><a class="mg-all" href="../#t-breast">עוד על ניתוחי חזה</a></div><div class="mg-pane" id="mgp1"><p>פרופיל מאוזן, שמתאים לפנים שלך.</p><div class="mg-list"><a href="../#t-nose">גישה סגורה ופתוחה</a></div><a class="mg-all" href="../#t-nose">עוד על ניתוחי אף</a></div><div class="mg-pane" id="mgp2"><p>קו מדויק יותר, בפרופורציה הנכונה לך.</p><div class="mg-list two"><a href="../#t-body">מתיחת בטן</a><a href="../#t-body">שאיבת שומן</a><a href="../#t-body">עיצוב זרועות</a><a href="../#t-body">עיצוב והרמת ישבן</a><a href="../#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="../#t-body">מאמי מייקאובר</a><a href="../#t-body">פלג גוף עליון/תחתון</a><a href="../#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="../#t-body">מתיחת בטן היקפית (Body Lift)</a></div><a class="mg-all" href="../#t-body">עוד על עיצוב הגוף</a></div><div class="mg-pane" id="mgp3"><p>מראה רענן, שעדיין נראה כמוך.</p><div class="mg-list two"><a href="../#t-face">מתיחת פנים</a><a href="../#t-face">הרמת מצח</a><a href="../#t-face">עפעפיים עליונים / תחתונים</a><a href="../#t-face">מתיחת פנים וצוואר</a><a href="../#t-face">הרמת גבות</a><a href="../#t-face">הרמת סנטר</a><a href="../#t-face">הצמדת אוזניים</a></div><a class="mg-all" href="../#t-face">עוד על ניתוחי פנים וצוואר</a></div><div class="mg-pane" id="mgp4"><p>ליווי רגיש, לילדים ולהורים.</p><div class="mg-list"><a href="../#t-kids">תיקון שפה שסועה</a><a href="../#t-kids">תיקון חך שסוע</a><a href="../#t-kids">הצמדת אוזניים לילדים</a><a href="../#t-kids">מומים מולדים</a></div><a class="mg-all" href="../#t-kids">עוד על ניתוחי ילדים</a></div><div class="mg-pane" id="mgp5"><p>טיפולים עדינים, בלי ניתוח.</p><div class="mg-list"><a href="../#t-aesthetic">בוטוקס אסתטי</a><a href="../#t-aesthetic">בוטוקס להזעת יתר</a><a href="../#t-aesthetic">בוטוקס לחריקת שיניים</a></div><a class="mg-all" href="../#t-aesthetic">עוד על אסתטיקה</a></div></div><div class="mg-pic" aria-hidden="true"><img class="on" src="../../img/cat-breast.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../../img/cat-nose-man.jpg" style="object-position:14% 50%" alt="" decoding="async"><img class="" src="../../img/cat-body.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../../img/cat-face.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../../img/cat-kids-boy-warm.jpg" style="object-position:22% 40%" alt="" decoding="async"><img class="" src="../../img/cat-aesthetic.jpg" style="object-position:14% 40%" alt="" decoding="async"></div></div><div class="wrap mg-foot"><span>רוצה להתייעץ לפני שבוחרים?</span><a href="#contact">לתיאום פגישת ייעוץ</a></div></div></div></div>
         <a href="../#ba">לפני ואחרי</a>
         <a href="../#testimonials">המלצות</a>
         <a href="#contact">צור קשר</a>
@@ -1158,7 +1186,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
       <button class="icon-btn" id="mclose" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <a href="../#about">אודות הרופא</a>
-    <details class="m-tr"><summary>הטיפולים<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="m-list"><a href="../#t-breast">ניתוחי חזה</a><a href="../#t-nose">ניתוחי אף</a><a href="../#t-body">עיצוב הגוף</a><a href="../#t-face">ניתוחי פנים וצוואר</a><a href="../#t-kids">ילדים</a><a href="../#t-aesthetic">אסתטיקה</a><a href="../#treatments">לכל הטיפולים</a></div></details>
+    <details class="m-tr"><summary>הטיפולים<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="m-list"><details class="m-cat" name="mcat"><summary><img src="../../img/cat-breast.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי חזה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="../#t-breast">הגדלת חזה</a><a href="../#t-breast">הקטנת חזה</a><a href="./">הרמת חזה</a><a href="../#t-breast">החלפת שתלים</a><a href="../#t-breast">גניקומסטיה</a></div></details><details class="m-cat" name="mcat"><summary><img src="../../img/cat-nose-man.jpg" style="object-position:14% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי אף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="../#t-nose">גישה סגורה ופתוחה</a></div></details><details class="m-cat" name="mcat"><summary><img src="../../img/cat-body.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>עיצוב הגוף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="../#t-body">מתיחת בטן</a><a href="../#t-body">שאיבת שומן</a><a href="../#t-body">עיצוב זרועות</a><a href="../#t-body">עיצוב והרמת ישבן</a><a href="../#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="../#t-body">מאמי מייקאובר</a><a href="../#t-body">פלג גוף עליון/תחתון</a><a href="../#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="../#t-body">מתיחת בטן היקפית (Body Lift)</a></div></details><details class="m-cat" name="mcat"><summary><img src="../../img/cat-face.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי פנים וצוואר</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="../#t-face">מתיחת פנים</a><a href="../#t-face">הרמת מצח</a><a href="../#t-face">עפעפיים עליונים / תחתונים</a><a href="../#t-face">מתיחת פנים וצוואר</a><a href="../#t-face">הרמת גבות</a><a href="../#t-face">הרמת סנטר</a><a href="../#t-face">הצמדת אוזניים</a></div></details><details class="m-cat" name="mcat"><summary><img src="../../img/cat-kids-boy-warm.jpg" style="object-position:22% 40%" alt="" loading="lazy" decoding="async"><span>ילדים</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="../#t-kids">תיקון שפה שסועה</a><a href="../#t-kids">תיקון חך שסוע</a><a href="../#t-kids">הצמדת אוזניים לילדים</a><a href="../#t-kids">מומים מולדים</a></div></details><details class="m-cat" name="mcat"><summary><img src="../../img/cat-aesthetic.jpg" style="object-position:14% 40%" alt="" loading="lazy" decoding="async"><span>אסתטיקה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="../#t-aesthetic">בוטוקס אסתטי</a><a href="../#t-aesthetic">בוטוקס להזעת יתר</a><a href="../#t-aesthetic">בוטוקס לחריקת שיניים</a></div></details></div></details>
     <a href="../#ba">לפני ואחרי</a>
     <a href="../#testimonials">המלצות</a>
     <a href="#contact">צור קשר</a>
@@ -1321,6 +1349,15 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
     function set(o){clearTimeout(t);w.classList.toggle("open",o);b.setAttribute("aria-expanded",o);}
     w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){set(true);}});
     w.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){clearTimeout(t);t=setTimeout(function(){set(false);},220);}});
+    /* categories: small delay so a diagonal move toward the list does not switch */
+    var cats=[].slice.call(w.querySelectorAll(".mg-cat")),panes=w.querySelectorAll(".mg-pane"),pics=w.querySelectorAll(".mg-pic img"),ct=0;
+    function pick(i){clearTimeout(ct);[cats,panes,pics].forEach(function(l){[].forEach.call(l,function(x,n){x.classList.toggle("on",n===i);});});}
+    cats.forEach(function(c,i){
+      c.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){clearTimeout(ct);ct=setTimeout(function(){pick(i);},110);}});
+      c.addEventListener("pointerleave",function(){clearTimeout(ct);});
+      c.addEventListener("focus",function(){pick(i);});
+      c.addEventListener("click",function(){pick(i);});
+    });
     b.addEventListener("click",function(e){if(e.detail&&w.matches(":hover")&&matchMedia("(hover:hover)").matches){set(true);return;}set(!w.classList.contains("open"));});
     w.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});
     w.addEventListener("focusout",function(e){if(e.relatedTarget&&!w.contains(e.relatedTarget))set(false);});
