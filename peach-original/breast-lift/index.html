@@ -631,6 +631,7 @@ header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var
 .slide{flex:0 0 clamp(230px,34vw,400px);scroll-snap-align:center;position:relative;
   aspect-ratio:3/4;border-radius:6px;overflow:hidden;box-shadow:var(--shadow-sm);
   transform:scale(.78);opacity:.42;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,box-shadow .55s;background:var(--surface-2)}
+.flow.jump .slide{transition:none}
 .slide.active{transform:scale(1.07);opacity:1;box-shadow:var(--shadow);z-index:2}
 .slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .slide figcaption{position:absolute;inset-block-end:0;inset-inline:0;padding:1.3rem 1.2rem .95rem;
@@ -1076,6 +1077,8 @@ html.a11y-still .hero-id{opacity:1!important}
 @media (max-width:1120px){.mg-grid{grid-template-columns:minmax(215px,.9fr) 1.45fr 180px;gap:28px}.mg-pic{width:160px}.mg-cat{font-size:1.3rem}}
 @media (max-height:620px){.mg-grid{padding-block:1rem}.mg-cat{min-height:44px}.nav-links .mg-list a{padding:.3rem 0}}
 @media (prefers-reduced-motion:reduce){.mega,.mega *,.mega *::after{transition:none!important}}
+/* carousel: closer together, so the photos reach both edges of the screen (26/12) */
+#flow{gap:0}#flow .slide{margin:0}
 /* clinic tour video in About (26/12) */
 #about .about-media{aspect-ratio:3/4;width:100%}
 .about-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}

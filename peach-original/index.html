@@ -631,6 +631,7 @@ header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var
 .slide{flex:0 0 clamp(230px,34vw,400px);scroll-snap-align:center;position:relative;
   aspect-ratio:3/4;border-radius:6px;overflow:hidden;box-shadow:var(--shadow-sm);
   transform:scale(.78);opacity:.42;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,box-shadow .55s;background:var(--surface-2)}
+.flow.jump .slide{transition:none}
 .slide.active{transform:scale(1.07);opacity:1;box-shadow:var(--shadow);z-index:2}
 .slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .slide figcaption{position:absolute;inset-block-end:0;inset-inline:0;padding:1.3rem 1.2rem .95rem;
@@ -1076,6 +1077,8 @@ html.a11y-still .hero-id{opacity:1!important}
 @media (max-width:1120px){.mg-grid{grid-template-columns:minmax(215px,.9fr) 1.45fr 180px;gap:28px}.mg-pic{width:160px}.mg-cat{font-size:1.3rem}}
 @media (max-height:620px){.mg-grid{padding-block:1rem}.mg-cat{min-height:44px}.nav-links .mg-list a{padding:.3rem 0}}
 @media (prefers-reduced-motion:reduce){.mega,.mega *,.mega *::after{transition:none!important}}
+/* carousel: closer together, so the photos reach both edges of the screen (26/12) */
+#flow{gap:0}#flow .slide{margin:0}
 /* clinic tour video in About (26/12) */
 #about .about-media{aspect-ratio:3/4;width:100%}
 .about-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
@@ -1394,7 +1397,6 @@ html.a11y-still .hero-id{opacity:1!important}
           <figure class="slide"><img src="../img/flow-loupes.webp" alt="ד״ר ביאדר עם משקפי הגדלה בזמן ניתוח"><figcaption><b>מבט מקרוב</b><span>משקפי הגדלה, לכל פרט קטן</span></figcaption></figure>
           <figure class="slide"><img src="../img/ear.jpg" alt="תכנון מדויק של ניתוח הצמדת אוזניים"><figcaption><b>הדיוק</b><span>מילימטרים משנים תוצאה</span></figcaption></figure>
           <figure class="slide"><img src="../img/aesthetic.jpg" alt="טיפול אסתטי של הזרקות בפנים"><figcaption><b>אסתטיקה</b><span>הזרקות בעין של כירורג</span></figcaption></figure>
-          <figure class="slide"><img src="../img/face.jpg" alt="טיפול פנים מקצועי במרפאה"><figcaption><b>הליווי</b><span>יחס אישי לכל אורך הדרך</span></figcaption></figure>
           <figure class="slide"><img src="../img/flow-logo.webp" alt="ד״ר ביאדר מחייך ליד לוגו המרפאה"><figcaption><b>האדם</b><span>מאחורי כל טיפול</span></figcaption></figure>
         </div>
         <div class="flow-nav" id="flowNav"></div>
@@ -1605,11 +1607,16 @@ html.a11y-still .hero-id{opacity:1!important}
 
   /* COVERFLOW */
   var flow=document.getElementById("flow");
-  var slides=[].slice.call(flow.children);
+  var orig=[].slice.call(flow.children),N=orig.length;
   var nav=document.getElementById("flowNav");
-  slides.forEach(function(_,i){
+  /* endless loop: a copy of the set on each side, so both edges of the screen are always filled */
+  function copy(s){var c=s.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelector("img").alt="";return c;}
+  orig.forEach(function(s){flow.insertBefore(copy(s),orig[0]);});
+  orig.forEach(function(s){flow.appendChild(copy(s));});
+  var slides=[].slice.call(flow.children);
+  orig.forEach(function(_,i){
     var b=document.createElement("button");b.className="flow-dot";b.setAttribute("aria-label","תמונה "+(i+1));
-    b.addEventListener("click",function(){centerOn(i);});nav.appendChild(b);
+    b.addEventListener("click",function(){norm();centerOn(N+i);});nav.appendChild(b);
   });
   var dots=[].slice.call(nav.children);
   function update(){
@@ -1619,7 +1626,15 @@ html.a11y-still .hero-id{opacity:1!important}
       if(d<bd){bd=d;best=i;}
     });
     slides.forEach(function(s,i){s.classList.toggle("active",i===best);});
-    dots.forEach(function(d,i){d.classList.toggle("on",i===best);});
+    dots.forEach(function(d,i){d.classList.toggle("on",i===best%N);});
+    return best;
+  }
+  function mid(el){var r=el.getBoundingClientRect();return r.left+r.width/2;}
+  /* back to the middle copy without any visible change */
+  function norm(){
+    var b=update();if(b>=N&&b<2*N){cur=b;return;}
+    var to=b<N?b+N:b-N;
+    flow.classList.add("jump");flow.scrollLeft+=mid(slides[to])-mid(slides[b]);update();void flow.offsetWidth;flow.classList.remove("jump");cur=to;
   }
   /* own tween: native smooth scrolling stalled against the mandatory scroll-snap */
   var cur=0,raf=0;
@@ -1633,34 +1648,39 @@ html.a11y-still .hero-id{opacity:1!important}
     (function step(now){
       var k=dur?Math.min(1,Math.max(0,(now-t0)/dur)):1;
       flow.scrollLeft=from+dist*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);
-      if(k<1)raf=requestAnimationFrame(step);else{flow.style.scrollSnapType="";update();}
+      if(k<1)raf=requestAnimationFrame(step);else{norm();flow.style.scrollSnapType="";}
     })(t0);
   }
   flow.addEventListener("scroll",function(){window.requestAnimationFrame(update);},{passive:true});
   /* drag to scroll */
   var down=false,sx=0,sl=0,moved=false;
-  flow.addEventListener("pointerdown",function(e){halt();down=true;moved=false;sx=e.clientX;sl=flow.scrollLeft;flow.classList.add("drag");});
+  flow.addEventListener("pointerdown",function(e){halt();norm();down=true;moved=false;sx=e.clientX;sl=flow.scrollLeft;flow.classList.add("drag");});
   addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;flow.scrollLeft=sl-dx;});
   addEventListener("pointerup",function(){if(!down)return;down=false;flow.classList.remove("drag");
     var nearest=0,bd=1e9,fc=flow.getBoundingClientRect(),mid=fc.left+fc.width/2;
     slides.forEach(function(s,i){var r=s.getBoundingClientRect();var d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;nearest=i;}});
     centerOn(nearest);
   });
-  setTimeout(function(){centerOn(Math.floor(slides.length/2));setTimeout(update,350);},60);
-  addEventListener("resize",update);
-  /* AUTO-ADVANCE: a new image every 1.5s, also under a resting mouse; waits only while the visitor drags */
+  /* first view: already centred, no opening slide-in */
+  function place(){halt();flow.classList.add("jump");flow.style.scrollSnapType="none";flow.scrollLeft+=mid(slides[cur])-mid(flow);update();void flow.offsetWidth;flow.style.scrollSnapType="";flow.classList.remove("jump");}
+  cur=N;place();
+  addEventListener("resize",place);addEventListener("load",place);
+  /* AUTO-ADVANCE: a new image every 2s, also under a resting mouse; waits only while the visitor drags */
   (function(){
     if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
     var seen=false,hold=0;
-    new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;},{threshold:.2}).observe(flow);
+    new IntersectionObserver(function(e){var on=e[e.length-1].isIntersecting;if(on&&!seen)start();seen=on;},{threshold:.2}).observe(flow);
+    nav.addEventListener("click",start);
     function release(){down=false;flow.classList.remove("drag");hold=Date.now()+1200;}
     addEventListener("pointerup",function(e){if(flow.contains(e.target))hold=Date.now()+1200;});
     addEventListener("pointercancel",release);
-    setInterval(function(){
+    /* the 2s count starts when the visitor arrives, or after a dot is pressed */
+    var tm=0;
+    function start(){clearInterval(tm);tm=setInterval(tick,2000);}
+    function tick(){
       if(!seen||down||document.hidden||Date.now()<hold||document.documentElement.classList.contains("a11y-still"))return;
-      slides.forEach(function(s,i){if(s.classList.contains("active"))cur=i;});
-      centerOn((cur+1)%slides.length);
-    },1500);
+      norm();centerOn(cur+1);
+    }
   })();
 
   /* BEFORE / AFTER — press the knob (or anywhere on the image) and drag it sideways; arrows for keyboard.
