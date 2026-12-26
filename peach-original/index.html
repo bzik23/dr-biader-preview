@@ -981,19 +981,39 @@ html.a11y-still .hero-id{opacity:1!important}
 
 /* ===== video testimonials (25/12, from /signature/) ===== */
 /* video testimonials */
-.vtst{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);max-width:880px;margin:0 auto clamp(36px,4vw,56px)}
-.vcard{margin:0}
-.vmedia{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm)}
-.vmedia img,.vmedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vplay{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--ink)}
-.vplay span{width:74px;height:74px;border-radius:50%;background:var(--bg);display:grid;place-items:center;
-  box-shadow:0 12px 30px -10px rgba(var(--shade-rgb),.5);transition:transform .45s cubic-bezier(.22,.8,.24,1)}
-.vplay:hover span{transform:scale(1.08)}
-.vcard figcaption{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;margin-top:.9rem}
-.vcard figcaption b{font-family:var(--font-display);font-size:1.25rem}
-.vcard figcaption span{color:var(--mauve-deep);font-size:.85rem;font-weight:600;align-self:center}
-.vcard figcaption q{grid-column:1/-1;color:var(--muted);font-size:.95rem}
-@media (max-width:560px){.vtst{grid-template-columns:1fr}}
+.vtst{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);max-width:1120px;margin:clamp(40px,4.4vw,60px) auto clamp(48px,5vw,72px)}
+.vcard{margin:0;display:grid;grid-template-columns:minmax(0,248px) 1fr;gap:clamp(24px,2.6vw,38px);align-items:center}
+.vplay{position:relative;display:block;width:calc(100% - 20px);aspect-ratio:3/4;margin:10px;padding:0;border:0;border-radius:50%;background:var(--surface-2);cursor:pointer;color:var(--mauve-deep);outline:1px solid #C29A4A;outline-offset:9px}
+.vplay:focus-visible{outline:3px solid var(--mauve-deep)}
+.vplay img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:sepia(.1) saturate(.94)}
+.vplay span{position:absolute;left:50%;bottom:-9px;width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #C29A4A;box-shadow:0 0 0 6px var(--mauve-soft);transform:translate(-50%,50%);transition:background .3s,color .3s}
+.vplay:hover span{background:var(--mauve-deep);color:#fff}
+.vcard figcaption{display:block}
+.vcard figcaption q{display:block;quotes:none;font-family:var(--font-display);font-weight:500;font-size:clamp(1.45rem,2.1vw,1.85rem);line-height:1.35;color:var(--ink);text-wrap:balance}
+.vcard figcaption q::before{content:"”";display:block;height:.42em;font-size:4rem;line-height:1;color:#C29A4A}
+.vcard figcaption b{display:block;margin-top:1.1rem;padding-top:1rem;font-size:1.08rem;position:relative}
+.vcard figcaption b::before{content:"";position:absolute;top:0;right:0;width:44px;border-top:1px solid #C29A4A}
+.vcard figcaption small{display:block;margin-top:.15rem;font-size:.98rem;color:var(--muted)}
+.vdlg{width:min(94vw,calc(86vh*.8));max-width:none;max-height:none;padding:0;border:0;border-radius:28px;overflow:visible;background:var(--ink);outline:1px solid #C29A4A;outline-offset:9px}
+.vdlg::backdrop{background:rgba(var(--shade-rgb),.78)}
+.vdlg video{display:block;width:100%;aspect-ratio:4/5;border-radius:28px;background:var(--ink)}
+.vdlg button{position:absolute;z-index:2;top:14px;left:14px;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#3A2E2A;cursor:pointer}
+@media (max-width:1080px){.vcard{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start}.vplay{width:220px}.vcard figcaption{margin-top:26px}.vcard figcaption q::before{height:.5em}.vcard figcaption b::before{right:calc(50% - 22px)}}
+@media (max-width:620px){.vtst{grid-template-columns:1fr;gap:44px}}
+/* written reviews (26/12) */
+.tst .tst-score{outline:1px solid #C29A4A;outline-offset:7px;border-color:transparent}
+.tst .tst-score .stars,.tst .tst-card .stars{color:#C29A4A}
+.tst .tst-card{gap:0;border:0;border-radius:30px;padding:1.9rem 1.8rem 1.6rem;box-shadow:0 22px 40px -34px rgba(var(--shadow-rgb),.6)}
+.tst .tst-card:hover{transform:none}
+.tst .tst-card::before{content:"”";height:2.1rem;font-family:var(--font-display);font-size:4.4rem;line-height:1;color:#C29A4A}
+.tst .tst-card .stars{order:2;margin-top:auto;padding-top:1.1rem;font-size:1rem}
+.tst .tst-card .q{order:1;font-size:1.18rem;line-height:1.6;text-wrap:pretty}
+.tst .tst-head{order:3;margin-top:.8rem;padding-top:1.1rem;border-top:1px solid rgba(194,154,74,.45)}
+.tst .tst-ava{width:46px;height:46px;background:var(--mauve-soft);color:var(--mauve-deep);outline:1px solid #C29A4A;outline-offset:3px;margin:4px;font-size:1.2rem}
+.tst .tst-id .nm{font-size:1.05rem}.tst .tst-id .pr{font-size:.94rem}
+.tst .tst-dot{background:rgba(178,94,60,.28);transition:width .35s cubic-bezier(.22,.8,.24,1),background .3s}
+.tst .tst-dot.on{width:28px;border-radius:9px;transform:none;background:#C29A4A}
+@media (max-width:560px){.tst .tst-score .divider{display:none}.tst .tst-score{max-width:calc(100% - 16px)}.tst .tst-slider{--tst-gap:14px}.tst .tst-card{padding:1.6rem 1.4rem 1.4rem}}
 
 /* ===== why patients choose (26/12): four circles on a dashed line, fine scissors at its end ===== */
 #why{position:relative;isolation:isolate;overflow-x:clip}
@@ -1279,71 +1299,70 @@ html.a11y-still .hero-id{opacity:1!important}
         </div>
         <div class="vtst">
           <figure class="vcard rv">
-            <div class="vmedia"><img src="../media/tst-mika.jpg" alt="מיקה מספרת על ניתוח האף שלה" loading="lazy">
-              <button class="vplay" data-src="../media/tst-mika.mp4" aria-label="צפייה בסרטון של מיקה, עם קול"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
-            <figcaption><b>מיקה, 16</b><span>ניתוח אף</span><q>הכי מרוצה בעולם מהתוצאה.</q></figcaption>
+            <button class="vplay" type="button" data-src="../media/tst-mika.mp4" data-name="מיקה, ניתוח אף" aria-label="צפייה בסרטון של מיקה, עם קול"><img src="../media/tst-mika-oval.webp" width="522" height="696" alt="מיקה מחייכת ומספרת על ניתוח האף שלה" loading="lazy" decoding="async"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+            <figcaption><q>הכי מרוצה בעולם מהתוצאה.</q><b>מיקה, 16</b><small>ניתוח אף · סרטון של 1:26 דקות</small></figcaption>
           </figure>
           <figure class="vcard rv" style="animation-delay:.1s">
-            <div class="vmedia"><img src="../media/tst-polina.jpg" alt="פולינה מספרת על מתיחת הפנים שלה" loading="lazy">
-              <button class="vplay" data-src="../media/tst-polina.mp4" aria-label="צפייה בסרטון של פולינה, עם קול"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
-            <figcaption><b>פולינה, 69</b><span>מתיחת פנים</span><q>רציתי לא להשתנות, ואני נראית טבעי.</q></figcaption>
+            <button class="vplay" type="button" data-src="../media/tst-polina.mp4" data-name="פולינה, מתיחת פנים" aria-label="צפייה בסרטון של פולינה, עם קול"><img src="../media/tst-polina-oval.webp" width="522" height="696" alt="פולינה מחייכת ומספרת על מתיחת הפנים שלה" loading="lazy" decoding="async"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+            <figcaption><q>רציתי לא להשתנות, ואני נראית טבעי.</q><b>פולינה, 69</b><small>מתיחת פנים · סרטון של 1:45 דקות</small></figcaption>
           </figure>
         </div>
+        <dialog class="vdlg" id="vDlg"><button type="button" aria-label="סגירת הסרטון"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video controls playsinline preload="none"></video></dialog>
         <div class="tst-slider" id="tstSlider">
           <div class="tst-track" id="tstTrack">
             <article class="tst-card rv">
-              <div class="tst-head">
+              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
+              <p class="q">זה לא רק מנתח, זה אומן שיודע בדיוק מה הוא עושה. יחס וסבלנות לכל שאלה, ותמיד זמין. לא יכולתי לבחור טוב ממנו.</p>
+            <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av1)">א</span>
                 <span class="tst-id"><span class="nm">אורטל אדרי</span><span class="pr">מתיחת בטן ושאיבת שומן</span></span>
                 <svg class="g" aria-label="ביקורת Google"><use href="#gIcon"/></svg>
               </div>
-              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">“זה לא רק מנתח, זה אומן שיודע בדיוק מה הוא עושה. יחס וסבלנות לכל שאלה, ותמיד זמין. לא יכולתי לבחור טוב ממנו.”</p>
             </article>
             <article class="tst-card rv" style="animation-delay:.06s">
-              <div class="tst-head">
+              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
+              <p class="q">היום הורדתי את הגבס ואני לא יכולה לתאר כמה אני מאושרת. האף יצא עדין, טבעי ומדויק לפנים שלי, בדיוק כמו שדמיינתי.</p>
+            <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av2)">ל</span>
                 <span class="tst-id"><span class="nm">לי נחמני</span><span class="pr">ניתוח אף משולב</span></span>
                 <svg class="g" aria-label="ביקורת Google"><use href="#gIcon"/></svg>
               </div>
-              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">“היום הורדתי את הגבס ואני לא יכולה לתאר כמה אני מאושרת. האף יצא עדין, טבעי ומדויק לפנים שלי, בדיוק כמו שדמיינתי.”</p>
             </article>
             <article class="tst-card rv" style="animation-delay:.12s">
-              <div class="tst-head">
+              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
+              <p class="q">ההחלמה היתה סופר מהירה, מיום ליום הרגשתי טוב יותר, והתוצאה פשוט וואו. אני רק מצטערת שלא עשיתי את זה קודם.</p>
+            <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av3)">ק</span>
                 <span class="tst-id"><span class="nm">קסניה נווה</span><span class="pr">הרמה והגדלת חזה</span></span>
                 <svg class="g" aria-label="ביקורת Google"><use href="#gIcon"/></svg>
               </div>
-              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">“ההחלמה היתה סופר מהירה, מיום ליום הרגשתי טוב יותר, והתוצאה פשוט וואו. אני רק מצטערת שלא עשיתי את זה קודם.”</p>
             </article>
             <article class="tst-card rv" style="animation-delay:.18s">
-              <div class="tst-head">
+              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
+              <p class="q">ד״ר ביאדר טיפל בבתנו בת שבעה ימים בנועם ובאנושיות מדהימה. ההסברים והטיפול המעמיק העניקו לנו רוגע וביטחון בתקופה הרגישה שאחרי הלידה.</p>
+            <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av4)">ת</span>
                 <span class="tst-id"><span class="nm">תמיר פרוכט</span><span class="pr">טיפול בתינוקת</span></span>
                 <svg class="g" aria-label="ביקורת Google"><use href="#gIcon"/></svg>
               </div>
-              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">“ד״ר ביאדר טיפל בבתנו בת שבעה ימים בנועם ובאנושיות מדהימה. ההסברים והטיפול המעמיק העניקו לנו רוגע וביטחון בתקופה הרגישה שאחרי הלידה.”</p>
             </article>
             <article class="tst-card rv" style="animation-delay:.24s">
-              <div class="tst-head">
+              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
+              <p class="q">אדיב וסופר מקצועי, והקשיב בדיוק למה שביקשתי. ההחלמה היתה קצרה מאוד והתוצאה נראית מעולה, בדיוק כמו שרציתי.</p>
+            <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av5)">ו</span>
                 <span class="tst-id"><span class="nm">ורדה גיל</span><span class="pr">הקטנת חזה</span></span>
                 <svg class="g" aria-label="ביקורת Google"><use href="#gIcon"/></svg>
               </div>
-              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">“אדיב וסופר מקצועי, והקשיב בדיוק למה שביקשתי. ההחלמה היתה קצרה מאוד והתוצאה נראית מעולה, בדיוק כמו שרציתי.”</p>
             </article>
             <article class="tst-card rv" style="animation-delay:.3s">
-              <div class="tst-head">
+              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
+              <p class="q">הגעתי אחרי שנים של אכזבה מניתוח אף קודם, עם לא מעט חששות. כבר מהרגע הראשון הרגשתי שאני בידיים מקצועיות, עם רופא קשוב, סבלני ויסודי.</p>
+            <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av6)">ל</span>
                 <span class="tst-id"><span class="nm">לימור תייר</span><span class="pr">תיקון ניתוח אף</span></span>
                 <svg class="g" aria-label="ביקורת Google"><use href="#gIcon"/></svg>
               </div>
-              <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">“הגעתי אחרי שנים של אכזבה מניתוח אף קודם, עם לא מעט חששות. כבר מהרגע הראשון הרגשתי שאני בידיים מקצועיות, עם רופא קשוב, סבלני ויסודי.”</p>
             </article>
           </div>
         </div>
@@ -1688,14 +1707,16 @@ html.a11y-still .hero-id{opacity:1!important}
     },1000);
   })();
 
-  /* video testimonials play inline with sound */
-  document.querySelectorAll(".vplay").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      document.querySelectorAll(".vmedia video").forEach(function(v){v.pause();});
-      var v=document.createElement("video");v.src=btn.dataset.src;v.controls=true;v.autoplay=true;v.setAttribute("playsinline","");
-      v.poster=btn.parentNode.querySelector("img").src;btn.parentNode.appendChild(v);btn.remove();v.play().catch(function(){});
-    });
-  });
+  /* video testimonials open large, with sound */
+  (function(){
+    var d=document.getElementById("vDlg"),v=d.querySelector("video"),from=null;
+    document.querySelectorAll(".vplay").forEach(function(b){b.addEventListener("click",function(){
+      from=b;v.src=b.dataset.src;d.setAttribute("aria-label","סרטון המלצה: "+b.dataset.name);d.showModal();v.play().catch(function(){});
+    });});
+    d.querySelector("button").addEventListener("click",function(){d.close();});
+    d.addEventListener("click",function(e){if(e.target===d)d.close();});
+    d.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.load();if(from)from.focus({preventScroll:true});});
+  })();
 
   /* TESTIMONIALS AUTO SLIDER — single row, advances every 1.5s (RTL-aware) */
   (function(){
