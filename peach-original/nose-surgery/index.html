@@ -1106,6 +1106,28 @@ html.a11y-still .hero-id{opacity:1!important}
 .foot-map p{color:rgba(var(--foot-rgb),.82);font-size:.95rem;margin:0 0 .3rem}
 .foot-map a{display:inline-block;margin-inline-end:1.2rem;color:#D9B56A;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand,.foot-map{grid-column:1/-1}.foot-map iframe{height:240px}}
+/* before/after: big oval stage, faces choose the treatment (home + nose page) */
+.nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.nb-copy .lead{margin-top:.9rem;text-wrap:pretty;max-width:44ch}
+.nb-stage{width:min(100%,450px);margin-inline:auto}
+.nb-case{margin:0}.nb-case[hidden]{display:none}
+.nb-case .ba-stage{margin:12px;border-radius:50%;box-shadow:none;outline:1px solid #C29A4A;outline-offset:11px}
+.nb-case figcaption{direction:ltr;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.7rem;padding-inline:4%}
+.nb-case figcaption b{font-family:var(--font-display);font-size:1.4rem;line-height:1.2}.nb-case figcaption b:last-child{color:var(--mauve-deep)}
+.nb-case figcaption span{direction:rtl;text-align:center;font-size:1rem;color:var(--muted);text-wrap:balance}
+.nb-ths{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px);max-width:520px;margin-top:2rem}
+.nb-th{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--muted);text-align:center}
+.nb-th img{display:block;width:calc(100% - 12px);max-width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;margin:6px auto;border-radius:50%;outline:1px solid var(--line);outline-offset:5px;transition:outline-color .3s}
+.nb-th span{display:block;margin-top:.9rem;font-size:.95rem;line-height:1.35}.nb-th b{display:block;color:var(--ink)}
+.nb-th:hover img{outline-color:#C29A4A}.nb-th[aria-selected=true] img{outline:2px solid #C29A4A}.nb-th[aria-selected=true] b{color:var(--mauve-deep)}
+.nb-th:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:4px;border-radius:12px}
+.nb-note{margin-top:1.7rem;font-size:.95rem;line-height:1.65;color:var(--muted);max-width:56ch;text-wrap:pretty}
+.nb-head h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}.nb-head .eyebrow+h2{margin-top:.6rem}
+.nb-case:not([hidden]) .ba-stage{animation:nbIn .5s ease-out}@keyframes nbIn{from{opacity:.25}}
+#ba .nb-ths{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:1.3rem 0}#ba .nb-th{width:25%;padding:0 5px}
+@media (prefers-reduced-motion:reduce){.nb-case .ba-stage{animation:none!important}}
+@media (max-width:980px){.nb-grid{grid-template-columns:1fr}.nb-copy{display:contents}.nb-head{order:0}.nb-copy .lead{order:1;margin-top:-1rem}.nb-stage{order:2}.nb-ths{order:3;width:100%;margin:0 auto}.nb-note{order:4;margin:0 auto}#ba .nb-ths{justify-content:center}}
+@media (max-width:620px){.nb-stage{width:min(100%,360px)}.nb-th span{font-size:.88rem}}
 
 /* ===== treatment page ===== */
 .tp-hero{padding:clamp(20px,3vw,44px) 0 clamp(44px,5vw,72px)}
@@ -1216,21 +1238,6 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .nh-film{width:min(100%,500px);aspect-ratio:4/5;margin-inline:auto;margin-bottom:34px}
 .nm-film .ff{aspect-ratio:3/4;margin:12px}
 .nb{background:var(--surface)}
-.nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.nb .lead{margin-top:.9rem;text-wrap:pretty;max-width:44ch}
-.nb-stage{width:min(100%,450px);margin-inline:auto}
-.nb-case{margin:0}.nb-case[hidden]{display:none}
-.nb-case .ba-stage{margin:12px;border-radius:50%;box-shadow:none;outline:1px solid #C29A4A;outline-offset:11px}
-.nb-case figcaption{direction:ltr;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.7rem;padding-inline:4%}
-.nb-case figcaption b{font-family:var(--font-display);font-size:1.4rem;line-height:1.2}.nb-case figcaption b:last-child{color:var(--mauve-deep)}
-.nb-case figcaption span{direction:rtl;text-align:center;font-size:1rem;color:var(--muted);text-wrap:balance}
-.nb-ths{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px);max-width:520px;margin-top:2rem}
-.nb-th{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--muted);text-align:center}
-.nb-th img{display:block;width:calc(100% - 12px);max-width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;margin:6px auto;border-radius:50%;outline:1px solid var(--line);outline-offset:5px;transition:outline-color .3s}
-.nb-th span{display:block;margin-top:.9rem;font-size:.95rem;line-height:1.35}.nb-th b{display:block;color:var(--ink)}
-.nb-th:hover img{outline-color:#C29A4A}.nb-th[aria-selected=true] img{outline:2px solid #C29A4A}.nb-th[aria-selected=true] b{color:var(--mauve-deep)}
-.nb-th:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:4px;border-radius:12px}
-.nb-note{margin-top:1.7rem;font-size:.95rem;line-height:1.65;color:var(--muted);max-width:56ch;text-wrap:pretty}
 .nf{padding-top:clamp(48px,5vw,72px)}.nf dd{font-size:1.4rem}
 .np-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
 .np-fig{width:min(100%,380px);aspect-ratio:3/4;margin:12px auto;border-radius:50%;overflow:hidden;background:var(--surface);outline:1px solid #C29A4A;outline-offset:11px}
@@ -1253,14 +1260,12 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .nr figcaption{margin-top:auto;padding-top:1.2rem;color:var(--muted)}.nr figcaption b{color:var(--ink);margin-inline-end:.6rem}
 .nr{padding-bottom:0}
 @media (max-width:980px){
-  .nh .tp-hgrid,.nb-grid,.np-grid{grid-template-columns:1fr}
+  .nh .tp-hgrid,.np-grid{grid-template-columns:1fr}
   .nh-film{order:-1;width:min(76vw,380px);margin-top:14px;margin-bottom:56px}
-  .nb-copy{display:contents}.nb-copy h2{order:0}.nb .lead{order:1;margin-top:-1rem}.nb-stage{order:2}.nb-ths{order:3;width:100%;margin:0 auto}.nb-note{order:4;margin:0 auto}
   .nm-grid{grid-template-columns:1fr;gap:2.4rem}.nm-film{order:-1}.nm-film .ff{width:min(66vw,260px);margin-inline:auto}
   .np-fig{width:min(72vw,320px)}
 }
 @media (max-width:620px){
-  .nb-stage{width:min(100%,360px)}.nb-th span{font-size:.88rem}
   .np-list li{grid-template-columns:34px 1fr;row-gap:.15rem}.np-list span{grid-column:2}
   .nr-grid{grid-template-columns:1fr}
   .nf dd{font-size:1.2rem;white-space:normal}
@@ -1328,7 +1333,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
     </div></section>
 
     <section class="section nb" id="before-after"><div class="wrap nb-grid">
-      <div class="nb-copy"><h2>ניתוח אף, לפני ואחרי</h2><p class="lead">אפשר לגרור את הכפתור לצדדים ולראות את ההבדל. השינוי עדין, והפנים נשארות אותן פנים.</p>
+      <div class="nb-copy"><div class="nb-head"><h2>ניתוח אף, לפני ואחרי</h2></div><p class="lead">אפשר לגרור את הכפתור לצדדים ולראות את ההבדל. השינוי עדין, והפנים נשארות אותן פנים.</p>
         <div class="nb-ths" role="tablist" aria-label="בחירת זוג תמונות"><button type="button" class="nb-th" role="tab" id="nbt0" aria-controls="nbp0" aria-selected="true" tabindex="0"><img src="../../img/nose-w1-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מטופלת</b>מבט חזית</span></button><button type="button" class="nb-th" role="tab" id="nbt1" aria-controls="nbp1" aria-selected="false" tabindex="-1"><img src="../../img/nose-w1-side-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מטופלת</b>מבט צד</span></button><button type="button" class="nb-th" role="tab" id="nbt2" aria-controls="nbp2" aria-selected="false" tabindex="-1"><img src="../../img/nose-m1-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מטופל</b>מבט חזית</span></button><button type="button" class="nb-th" role="tab" id="nbt3" aria-controls="nbp3" aria-selected="false" tabindex="-1"><img src="../../img/nose-w2-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מטופלת</b>אף וסנטר</span></button></div>
         <p class="nb-note">תמונות של מטופלים של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותו קו עיניים, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p></div>
       <div class="nb-stage"><figure class="nb-case" role="tabpanel" id="nbp0" aria-labelledby="nbt0"><div class="ba-stage" data-ba>
@@ -1577,6 +1582,17 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
     });
   });
 
+  /* before/after: thumbnails choose which pair is on the big stage */
+  (function(){
+    var t=[].slice.call(document.querySelectorAll(".nb-th")),p=document.querySelectorAll(".nb-case");
+    function pick(i,f){t.forEach(function(b,n){var o=n===i;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;p[n].hidden=!o;});if(f)t[i].focus();}
+    /* fetch the hidden pairs shortly before the section is reached, so switching is instant */
+    if(t.length)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();document.querySelectorAll(".nb-case img").forEach(function(m){m.loading="eager";});}},{rootMargin:"600px"}).observe(document.querySelector(".nb-stage"));
+    t.forEach(function(b,i){
+      b.addEventListener("click",function(){pick(i);});
+      b.addEventListener("keydown",function(e){var k={ArrowLeft:1,ArrowRight:-1}[e.key];if(k){e.preventDefault();pick((i+k+t.length)%t.length,true);}});
+    });
+  })();
   /* FORM */
   document.getElementById("cform").addEventListener("submit",function(e){
     e.preventDefault();
@@ -1619,15 +1635,6 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
     });
   })();
 
-  /* before/after: thumbnails choose which pair is on the big stage */
-  (function(){
-    var t=[].slice.call(document.querySelectorAll(".nb-th")),p=document.querySelectorAll(".nb-case");
-    function pick(i,f){t.forEach(function(b,n){var o=n===i;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;p[n].hidden=!o;});if(f)t[i].focus();}
-    t.forEach(function(b,i){
-      b.addEventListener("click",function(){pick(i);});
-      b.addEventListener("keydown",function(e){var k={ArrowLeft:1,ArrowRight:-1}[e.key];if(k){e.preventDefault();pick((i+k+t.length)%t.length,true);}});
-    });
-  })();
 })();
 </script>
 <button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9a1 1 0 0 0-.5 1.9c1.8.5 3.6.8 5.5 1v3.2l-1.9 7a1 1 0 0 0 1.9.6l1.8-5.6h1.4l1.8 5.6a1 1 0 0 0 1.9-.6l-1.9-7v-3.2c1.9-.2 3.7-.5 5.5-1a1 1 0 0 0-.5-1.9z"/></svg></button>

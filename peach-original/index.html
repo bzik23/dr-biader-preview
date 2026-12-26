@@ -1106,6 +1106,28 @@ html.a11y-still .hero-id{opacity:1!important}
 .foot-map p{color:rgba(var(--foot-rgb),.82);font-size:.95rem;margin:0 0 .3rem}
 .foot-map a{display:inline-block;margin-inline-end:1.2rem;color:#D9B56A;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand,.foot-map{grid-column:1/-1}.foot-map iframe{height:240px}}
+/* before/after: big oval stage, faces choose the treatment (home + nose page) */
+.nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.nb-copy .lead{margin-top:.9rem;text-wrap:pretty;max-width:44ch}
+.nb-stage{width:min(100%,450px);margin-inline:auto}
+.nb-case{margin:0}.nb-case[hidden]{display:none}
+.nb-case .ba-stage{margin:12px;border-radius:50%;box-shadow:none;outline:1px solid #C29A4A;outline-offset:11px}
+.nb-case figcaption{direction:ltr;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.7rem;padding-inline:4%}
+.nb-case figcaption b{font-family:var(--font-display);font-size:1.4rem;line-height:1.2}.nb-case figcaption b:last-child{color:var(--mauve-deep)}
+.nb-case figcaption span{direction:rtl;text-align:center;font-size:1rem;color:var(--muted);text-wrap:balance}
+.nb-ths{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px);max-width:520px;margin-top:2rem}
+.nb-th{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--muted);text-align:center}
+.nb-th img{display:block;width:calc(100% - 12px);max-width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;margin:6px auto;border-radius:50%;outline:1px solid var(--line);outline-offset:5px;transition:outline-color .3s}
+.nb-th span{display:block;margin-top:.9rem;font-size:.95rem;line-height:1.35}.nb-th b{display:block;color:var(--ink)}
+.nb-th:hover img{outline-color:#C29A4A}.nb-th[aria-selected=true] img{outline:2px solid #C29A4A}.nb-th[aria-selected=true] b{color:var(--mauve-deep)}
+.nb-th:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:4px;border-radius:12px}
+.nb-note{margin-top:1.7rem;font-size:.95rem;line-height:1.65;color:var(--muted);max-width:56ch;text-wrap:pretty}
+.nb-head h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}.nb-head .eyebrow+h2{margin-top:.6rem}
+.nb-case:not([hidden]) .ba-stage{animation:nbIn .5s ease-out}@keyframes nbIn{from{opacity:.25}}
+#ba .nb-ths{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:1.3rem 0}#ba .nb-th{width:25%;padding:0 5px}
+@media (prefers-reduced-motion:reduce){.nb-case .ba-stage{animation:none!important}}
+@media (max-width:980px){.nb-grid{grid-template-columns:1fr}.nb-copy{display:contents}.nb-head{order:0}.nb-copy .lead{order:1;margin-top:-1rem}.nb-stage{order:2}.nb-ths{order:3;width:100%;margin:0 auto}.nb-note{order:4;margin:0 auto}#ba .nb-ths{justify-content:center}}
+@media (max-width:620px){.nb-stage{width:min(100%,360px)}.nb-th span{font-size:.88rem}}
 </style>
 
 <div id="app">
@@ -1412,45 +1434,85 @@ html.a11y-still .hero-id{opacity:1!important}
 
     <!-- BEFORE / AFTER -->
     <section class="ba section" id="ba">
-      <div class="wrap ba-grid">
-        <div class="rv">
-          <span class="eyebrow">תוצאות אמיתיות</span>
-          <h2 style="font-size:var(--fs-h2);margin:.6rem 0 1rem">לראות את ההבדל, בזמן אמת</h2>
-          <p class="lead">לחצו על הכפתור וגררו אותו לצדדים כדי להשוות בין המצב לפני הניתוח לבין התוצאה. ניתוח אף בגישה של ד״ר ביאדר: עדין, מדויק, וטבעי לפנים.</p>
-          <div class="ba-note">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-            תמונות אמיתיות של מטופלת ד״ר ביאדר, מוצגות בהסכמה.
+      <div class="wrap nb-grid">
+        <div class="nb-copy">
+          <div class="nb-head"><span class="eyebrow">תוצאות אמיתיות</span><h2>לראות את ההבדל, בזמן אמת</h2></div>
+          <p class="lead">בחירה בתמונה מציגה טיפול אחר. גרירת הכפתור מראה את המצב לפני ואחרי.</p>
+          <div class="nb-ths" role="tablist" aria-label="בחירת טיפול">
+            <button type="button" class="nb-th" role="tab" id="nbt0" aria-controls="nbp0" aria-selected="true" tabindex="0"><img src="../img/nose-w1-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>ניתוח אף</b>מבט חזית</span></button>
+            <button type="button" class="nb-th" role="tab" id="nbt1" aria-controls="nbp1" aria-selected="false" tabindex="-1"><img src="../img/res-facelift-side-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מתיחת פנים</b>מבט צד</span></button>
+            <button type="button" class="nb-th" role="tab" id="nbt2" aria-controls="nbp2" aria-selected="false" tabindex="-1"><img src="../img/nose-w2-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>הרמת סנטר</b>עם ניתוח אף</span></button>
+            <button type="button" class="nb-th" role="tab" id="nbt3" aria-controls="nbp3" aria-selected="false" tabindex="-1"><img src="../img/res-chest-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>חזה גברי</b>מבט חזית</span></button>
+            <button type="button" class="nb-th" role="tab" id="nbt4" aria-controls="nbp4" aria-selected="false" tabindex="-1"><img src="../img/nose-m1-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>ניתוח אף</b>אצל גבר</span></button>
+            <button type="button" class="nb-th" role="tab" id="nbt5" aria-controls="nbp5" aria-selected="false" tabindex="-1"><img src="../img/res-facelift-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מתיחת פנים</b>מבט חזית</span></button>
+            <button type="button" class="nb-th" role="tab" id="nbt6" aria-controls="nbp6" aria-selected="false" tabindex="-1"><img src="../img/nose-w1-side-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>ניתוח אף</b>מבט צד</span></button>
           </div>
+          <p class="nb-note">תמונות של מטופלים של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותה זווית, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p>
         </div>
-        <div>
-          <div class="ba-stages">
-            <figure class="ba-item rv">
+        <div class="nb-stage">
+            <figure class="nb-case" role="tabpanel" id="nbp0" aria-labelledby="nbt0">
               <div class="ba-stage" data-ba>
-                <img class="ba-before" src="../img/ba-front-before.jpg" alt="מטופלת לפני ניתוח אף, מבט חזית" loading="lazy" decoding="async" draggable="false">
-                <img class="ba-after" src="../img/ba-front-after.jpg" alt="אותה מטופלת אחרי ניתוח אף אצל ד״ר ביאדר, מבט חזית" loading="lazy" decoding="async" draggable="false">
-                <span class="ba-tag before">לפני</span>
-                <span class="ba-tag after">אחרי</span>
+                <img class="ba-before" src="../img/nose-w1-front-before.webp" width="780" height="1040" alt="מטופלת לפני ניתוח אף, מבט חזית" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/nose-w1-front-after.webp" width="780" height="1040" alt="אותה מטופלת אחרי ניתוח אף, מבט חזית, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
                 <div class="ba-handle"></div>
-                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, מבט חזית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>
-                </div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, ניתוח אף, מבט חזית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
               </div>
-              <figcaption class="ba-cap">מבט חזית</figcaption>
+              <figcaption><b>לפני</b><span>ניתוח אף, מבט חזית</span><b>אחרי</b></figcaption>
             </figure>
-            <figure class="ba-item rv" style="animation-delay:.1s">
+            <figure class="nb-case" role="tabpanel" id="nbp1" aria-labelledby="nbt1" hidden>
               <div class="ba-stage" data-ba>
-                <img class="ba-before" src="../img/ba-profile-before.jpg" alt="מטופלת לפני ניתוח אף, מבט צד" loading="lazy" decoding="async" draggable="false">
-                <img class="ba-after" src="../img/ba-profile-after.jpg" alt="אותה מטופלת אחרי ניתוח אף אצל ד״ר ביאדר, מבט צד" loading="lazy" decoding="async" draggable="false">
-                <span class="ba-tag before">לפני</span>
-                <span class="ba-tag after">אחרי</span>
+                <img class="ba-before" src="../img/res-facelift-side-before.webp" width="780" height="1040" alt="מטופלת לפני מתיחת פנים וצוואר, מבט צד" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/res-facelift-side-after.webp" width="780" height="1040" alt="אותה מטופלת אחרי מתיחת פנים וצוואר, מבט צד, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
                 <div class="ba-handle"></div>
-                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, מבט צד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>
-                </div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, מתיחת פנים וצוואר, מבט צד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
               </div>
-              <figcaption class="ba-cap">מבט צד</figcaption>
+              <figcaption><b>לפני</b><span>מתיחת פנים וצוואר, מבט צד</span><b>אחרי</b></figcaption>
             </figure>
-          </div>
+            <figure class="nb-case" role="tabpanel" id="nbp2" aria-labelledby="nbt2" hidden>
+              <div class="ba-stage" data-ba>
+                <img class="ba-before" src="../img/nose-w2-front-before.webp" width="780" height="1040" alt="מטופלת לפני הרמת סנטר וניתוח אף, מבט חזית" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/nose-w2-front-after.webp" width="780" height="1040" alt="אותה מטופלת אחרי הרמת סנטר וניתוח אף, מבט חזית, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
+                <div class="ba-handle"></div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, הרמת סנטר וניתוח אף, מבט חזית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+              </div>
+              <figcaption><b>לפני</b><span>הרמת סנטר וניתוח אף, מבט חזית</span><b>אחרי</b></figcaption>
+            </figure>
+            <figure class="nb-case" role="tabpanel" id="nbp3" aria-labelledby="nbt3" hidden>
+              <div class="ba-stage" data-ba>
+                <img class="ba-before" src="../img/res-chest-front-before.webp" width="780" height="1040" alt="מטופל לפני ניתוח חזה גברי, מבט חזית" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/res-chest-front-after.webp" width="780" height="1040" alt="אותו מטופל אחרי ניתוח חזה גברי, מבט חזית, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
+                <div class="ba-handle"></div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, ניתוח חזה גברי, מבט חזית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+              </div>
+              <figcaption><b>לפני</b><span>ניתוח חזה גברי, מבט חזית</span><b>אחרי</b></figcaption>
+            </figure>
+            <figure class="nb-case" role="tabpanel" id="nbp4" aria-labelledby="nbt4" hidden>
+              <div class="ba-stage" data-ba>
+                <img class="ba-before" src="../img/nose-m1-front-before.webp" width="780" height="1040" alt="מטופל לפני ניתוח אף, מבט חזית" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/nose-m1-front-after.webp" width="780" height="1040" alt="אותו מטופל אחרי ניתוח אף, מבט חזית, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
+                <div class="ba-handle"></div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, ניתוח אף, מבט חזית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+              </div>
+              <figcaption><b>לפני</b><span>ניתוח אף, מבט חזית</span><b>אחרי</b></figcaption>
+            </figure>
+            <figure class="nb-case" role="tabpanel" id="nbp5" aria-labelledby="nbt5" hidden>
+              <div class="ba-stage" data-ba>
+                <img class="ba-before" src="../img/res-facelift-front-before.webp" width="780" height="1040" alt="מטופלת לפני מתיחת פנים וצוואר, מבט חזית" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/res-facelift-front-after.webp" width="780" height="1040" alt="אותה מטופלת אחרי מתיחת פנים וצוואר, מבט חזית, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
+                <div class="ba-handle"></div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, מתיחת פנים וצוואר, מבט חזית" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+              </div>
+              <figcaption><b>לפני</b><span>מתיחת פנים וצוואר, מבט חזית</span><b>אחרי</b></figcaption>
+            </figure>
+            <figure class="nb-case" role="tabpanel" id="nbp6" aria-labelledby="nbt6" hidden>
+              <div class="ba-stage" data-ba data-start="76">
+                <img class="ba-before" src="../img/nose-w1-side-before.webp" width="780" height="1040" alt="מטופלת לפני ניתוח אף, מבט צד" loading="lazy" decoding="async" draggable="false">
+                <img class="ba-after" src="../img/nose-w1-side-after.webp" width="780" height="1040" alt="אותה מטופלת אחרי ניתוח אף, מבט צד, אצל ד״ר ביאדר" loading="lazy" decoding="async" draggable="false">
+                <div class="ba-handle"></div>
+                <div class="ba-knob" role="slider" aria-label="השוואת לפני ואחרי, ניתוח אף, מבט צד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+              </div>
+              <figcaption><b>לפני</b><span>ניתוח אף, מבט צד</span><b>אחרי</b></figcaption>
+            </figure>
         </div>
       </div>
     </section>
@@ -1708,7 +1770,7 @@ html.a11y-still .hero-id{opacity:1!important}
       stage.style.setProperty("--split",pct+"%");
       if(knob)knob.setAttribute("aria-valuenow",Math.round(pct));
     }
-    setSplit(50);
+    setSplit(+stage.dataset.start||50);
     function fromX(clientX){
       var r=stage.getBoundingClientRect();
       setSplit((clientX-r.left)/r.width*100);
@@ -1730,6 +1792,17 @@ html.a11y-still .hero-id{opacity:1!important}
     });
   });
 
+  /* before/after: thumbnails choose which pair is on the big stage */
+  (function(){
+    var t=[].slice.call(document.querySelectorAll(".nb-th")),p=document.querySelectorAll(".nb-case");
+    function pick(i,f){t.forEach(function(b,n){var o=n===i;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;p[n].hidden=!o;});if(f)t[i].focus();}
+    /* fetch the hidden pairs shortly before the section is reached, so switching is instant */
+    if(t.length)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();document.querySelectorAll(".nb-case img").forEach(function(m){m.loading="eager";});}},{rootMargin:"600px"}).observe(document.querySelector(".nb-stage"));
+    t.forEach(function(b,i){
+      b.addEventListener("click",function(){pick(i);});
+      b.addEventListener("keydown",function(e){var k={ArrowLeft:1,ArrowRight:-1}[e.key];if(k){e.preventDefault();pick((i+k+t.length)%t.length,true);}});
+    });
+  })();
   /* FORM */
   document.getElementById("cform").addEventListener("submit",function(e){
     e.preventDefault();

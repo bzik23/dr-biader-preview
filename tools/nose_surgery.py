@@ -21,7 +21,6 @@ foot=ab(cut(H,'  <footer>','<script>\n(function(){\n  "use strict"'))
 js=H[H.index('<script>\n(function(){\n  "use strict"'):]
 j=js[:js.index('  /* COVERFLOW */')]+cut(js,'  /* BEFORE / AFTER','  /* HERO: keep blurred')
 j=rep(j,'כדי שנחזור אליכם','ונחזור אליך בהקדם'); j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד ניתוח אף באתר ואשמח לתאם פגישת ייעוץ')
-j=rep(j,'setSplit(50);','setSplit(+stage.dataset.start||50);')
 j+='''
   /* films play inside their own frame. The hero one starts by itself, muted (browsers allow only that); its sound button restarts it with sound */
   (function(){
@@ -52,15 +51,6 @@ j+='''
     });
   })();
 
-  /* before/after: thumbnails choose which pair is on the big stage */
-  (function(){
-    var t=[].slice.call(document.querySelectorAll(".nb-th")),p=document.querySelectorAll(".nb-case");
-    function pick(i,f){t.forEach(function(b,n){var o=n===i;b.setAttribute("aria-selected",o);b.tabIndex=o?0:-1;p[n].hidden=!o;});if(f)t[i].focus();}
-    t.forEach(function(b,i){
-      b.addEventListener("click",function(){pick(i);});
-      b.addEventListener("keydown",function(e){var k={ArrowLeft:1,ArrowRight:-1}[e.key];if(k){e.preventDefault();pick((i+k+t.length)%t.length,true);}});
-    });
-  })();
 })();
 </script>
 '''
@@ -123,7 +113,7 @@ main=f'''<main id="top">
     </div></section>
 
     <section class="section nb" id="before-after"><div class="wrap nb-grid">
-      <div class="nb-copy"><h2>ניתוח אף, לפני ואחרי</h2><p class="lead">אפשר לגרור את הכפתור לצדדים ולראות את ההבדל. השינוי עדין, והפנים נשארות אותן פנים.</p>
+      <div class="nb-copy"><div class="nb-head"><h2>ניתוח אף, לפני ואחרי</h2></div><p class="lead">אפשר לגרור את הכפתור לצדדים ולראות את ההבדל. השינוי עדין, והפנים נשארות אותן פנים.</p>
         <div class="nb-ths" role="tablist" aria-label="בחירת זוג תמונות">{thumbs}</div>
         <p class="nb-note">תמונות של מטופלים של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותו קו עיניים, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p></div>
       <div class="nb-stage">{''.join(stage(*c,i) for i,c in enumerate(cases))}</div>
@@ -195,21 +185,6 @@ css=base_css+'''
 .nh-film{width:min(100%,500px);aspect-ratio:4/5;margin-inline:auto;margin-bottom:34px}
 .nm-film .ff{aspect-ratio:3/4;margin:12px}
 .nb{background:var(--surface)}
-.nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.nb .lead{margin-top:.9rem;text-wrap:pretty;max-width:44ch}
-.nb-stage{width:min(100%,450px);margin-inline:auto}
-.nb-case{margin:0}.nb-case[hidden]{display:none}
-.nb-case .ba-stage{margin:12px;border-radius:50%;box-shadow:none;outline:1px solid #C29A4A;outline-offset:11px}
-.nb-case figcaption{direction:ltr;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.7rem;padding-inline:4%}
-.nb-case figcaption b{font-family:var(--font-display);font-size:1.4rem;line-height:1.2}.nb-case figcaption b:last-child{color:var(--mauve-deep)}
-.nb-case figcaption span{direction:rtl;text-align:center;font-size:1rem;color:var(--muted);text-wrap:balance}
-.nb-ths{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px);max-width:520px;margin-top:2rem}
-.nb-th{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--muted);text-align:center}
-.nb-th img{display:block;width:calc(100% - 12px);max-width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;margin:6px auto;border-radius:50%;outline:1px solid var(--line);outline-offset:5px;transition:outline-color .3s}
-.nb-th span{display:block;margin-top:.9rem;font-size:.95rem;line-height:1.35}.nb-th b{display:block;color:var(--ink)}
-.nb-th:hover img{outline-color:#C29A4A}.nb-th[aria-selected=true] img{outline:2px solid #C29A4A}.nb-th[aria-selected=true] b{color:var(--mauve-deep)}
-.nb-th:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:4px;border-radius:12px}
-.nb-note{margin-top:1.7rem;font-size:.95rem;line-height:1.65;color:var(--muted);max-width:56ch;text-wrap:pretty}
 .nf{padding-top:clamp(48px,5vw,72px)}.nf dd{font-size:1.4rem}
 .np-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
 .np-fig{width:min(100%,380px);aspect-ratio:3/4;margin:12px auto;border-radius:50%;overflow:hidden;background:var(--surface);outline:1px solid #C29A4A;outline-offset:11px}
@@ -232,14 +207,12 @@ css=base_css+'''
 .nr figcaption{margin-top:auto;padding-top:1.2rem;color:var(--muted)}.nr figcaption b{color:var(--ink);margin-inline-end:.6rem}
 .nr{padding-bottom:0}
 @media (max-width:980px){
-  .nh .tp-hgrid,.nb-grid,.np-grid{grid-template-columns:1fr}
+  .nh .tp-hgrid,.np-grid{grid-template-columns:1fr}
   .nh-film{order:-1;width:min(76vw,380px);margin-top:14px;margin-bottom:56px}
-  .nb-copy{display:contents}.nb-copy h2{order:0}.nb .lead{order:1;margin-top:-1rem}.nb-stage{order:2}.nb-ths{order:3;width:100%;margin:0 auto}.nb-note{order:4;margin:0 auto}
   .nm-grid{grid-template-columns:1fr;gap:2.4rem}.nm-film{order:-1}.nm-film .ff{width:min(66vw,260px);margin-inline:auto}
   .np-fig{width:min(72vw,320px)}
 }
 @media (max-width:620px){
-  .nb-stage{width:min(100%,360px)}.nb-th span{font-size:.88rem}
   .np-list li{grid-template-columns:34px 1fr;row-gap:.15rem}.np-list span{grid-column:2}
   .nr-grid{grid-template-columns:1fr}
   .nf dd{font-size:1.2rem;white-space:normal}
