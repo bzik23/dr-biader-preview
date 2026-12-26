@@ -949,6 +949,21 @@ html.a11y-still .hero-id{opacity:1!important}
 /* ===== about moved up under the trust strip (25/12), doctor in his clinic ===== */
 #about{padding-top:clamp(40px,5vw,80px)}
 #about .about-media img{object-position:64% 50%}
+/* about text (26/12): one even block, no lone last word */
+#about .ab-txt{max-width:600px;text-align:justify;text-wrap:pretty}
+#about .nb{white-space:nowrap}
+#about .cred{display:grid;grid-template-columns:1fr 1fr;max-width:600px}
+/* credentials (26/12): a soft gold light passes from pill to pill */
+#about .cred span{position:relative;overflow:hidden;text-align:center;animation:credEdge 8s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#about .cred span::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(194,154,74,.34) 50%,transparent 68%);transform:translateX(110%);animation:credLight 8s ease-in-out infinite}
+#about .cred span:nth-child(2),#about .cred span:nth-child(2)::after{animation-delay:.7s}
+#about .cred span:nth-child(3),#about .cred span:nth-child(3)::after{animation-delay:1.4s}
+#about .cred span:nth-child(4),#about .cred span:nth-child(4)::after{animation-delay:2.1s}
+@keyframes credLight{0%{transform:translateX(110%)}20%,100%{transform:translateX(-110%)}}
+@keyframes credEdge{0%,26%,100%{border-color:var(--line)}11%{border-color:#C29A4A}}
+@media (hover:hover){#about .cred span:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #C29A4A,var(--shadow-sm)}}
+@media (prefers-reduced-motion:reduce){#about .cred span,#about .cred span::after{animation:none}}
+@media (max-width:480px){#about .cred{gap:.5rem;grid-template-columns:auto auto}#about .cred span{font-size:.74rem;padding-inline:.4rem;white-space:nowrap}}
 
 /* ===== kids tile open state (25/12): boy sits left, clear of the menu ===== */
 @media (hover:hover) and (min-width:981px){
@@ -1110,8 +1125,8 @@ html.a11y-still .hero-id{opacity:1!important}
           <span class="eyebrow">ד״ר ביאדר בלאל</span>
           <h2>רופא, אומן, ואדם שמקשיב</h2>
           <blockquote class="vision">“אני מאמין שכל אדם זכאי להרגיש שלם ובטוח בגופו. כשאנחנו שלמים, אנחנו מקרינים את זה לעולם.”</blockquote>
-          <p>מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית, עם למעלה מ-12 שנות ניסיון. יצא לעצמאות לאחר שנים של עבודה כמנתח עצמאי במרפאת ד״ר וינקלר הנחשבת, וצבר ידע וניסיון רב בדיוק האסתטי של הפנים והגוף.</p>
-          <p>לצד הפעילות האסתטית, ד״ר ביאדר מתמחה בניתוחי שפה וחך שסוע ומומים מולדים, תת-התמחות נדירה שרכש בטאיוואן. הראייה הכירורגית-אנטומית הזו היא מה שהופך כל טיפול שלו למדויק וטבעי יותר.</p>
+          <p class="ab-txt">מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית, עם למעלה <span class="nb">מ-12 שנות</span> ניסיון. יצא לעצמאות לאחר שנים של עבודה כמנתח עצמאי במרפאת ד״ר וינקלר הנחשבת, וצבר ידע וניסיון רב בדיוק האסתטי של הפנים&nbsp;והגוף.</p>
+          <p class="ab-txt">לצד הפעילות האסתטית, ד״ר ביאדר מתמחה בניתוחי שפה וחך שסוע ומומים מולדים, תת-התמחות נדירה שרכש בטאיוואן. הראייה הכירורגית-אנטומית הזו היא מה שהופך כל טיפול&nbsp;שלו&nbsp;למדויק&nbsp;וטבעי&nbsp;יותר.</p>
           <div class="cred">
             <span>MD · האוניברסיטה העברית</span>
             <span>מומחה פלסטיקה · שיבא תל השומר</span>
