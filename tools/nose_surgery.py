@@ -22,35 +22,6 @@ js=H[H.index('<script>\n(function(){\n  "use strict"'):]
 j=js[:js.index('  /* COVERFLOW */')]+cut(js,'  /* BEFORE / AFTER','  /* HERO: keep blurred')
 j=rep(j,'כדי שנחזור אליכם','ונחזור אליך בהקדם'); j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד ניתוח אף באתר ואשמח לתאם פגישת ייעוץ')
 j+='''
-  /* films play inside their own frame. The hero one starts by itself, muted (browsers allow only that); its sound button restarts it with sound */
-  (function(){
-    var still=matchMedia("(prefers-reduced-motion:reduce)").matches,all=[];
-    [].forEach.call(document.querySelectorAll(".ff"),function(f){
-      var v=f.querySelector("video"),pb=f.querySelector(".ff-p"),sb=f.querySelector(".ff-s"),auto=f.hasAttribute("data-auto"),away=false,heard=!auto;
-      function ui(){
-        f.classList.toggle("on",!v.paused);f.classList.toggle("snd",!v.muted);
-        pb.setAttribute("aria-label",v.paused?"הפעלת הסרטון":"עצירת הסרטון");
-        sb.querySelector("em").textContent=v.muted?"להפעלת קול":"להשתקה";
-      }
-      function solo(){all.forEach(function(o){if(o!==v&&!o.muted)o.pause();});}
-      function play(){f.classList.add("st");if(!v.muted)solo();var r=v.play();if(r)r.catch(function(){});}
-      all.push(v);
-      function flip(){away=false;v.paused?play():v.pause();}
-      pb.addEventListener("click",flip);v.addEventListener("click",flip);
-      sb.addEventListener("click",function(){
-        v.muted=!v.muted;
-        if(!v.muted){if(!heard){heard=true;v.currentTime=0;}play();}
-      });
-      ["play","pause","volumechange"].forEach(function(e){v.addEventListener(e,ui);});
-      new IntersectionObserver(function(en){
-        if(!en[en.length-1].isIntersecting){if(!v.paused){away=true;v.pause();}}
-        else if(away){away=false;play();}
-      }).observe(v);
-      if(auto&&!still)play();
-      ui();
-    });
-  })();
-
 })();
 </script>
 '''
@@ -106,7 +77,6 @@ main=f'''<main id="top">
         <h1>ניתוח אף</h1>
         <p class="tp-sub">אף שמתאים לפנים שלך, במראה עדין וטבעי.</p>
         <p class="tp-lead">האף נמצא במרכז הפנים, ולכן גם שינוי קטן בו מורגש. אצל נשים וגברים כאחד, ד״ר ביאדר מתכנן את הניתוח לפי תווי הפנים, הנשימה ומה שחשוב לך לשמור.</p>
-        <div class="tp-cta"><a class="btn btn-primary" href="#contact">לתיאום פגישת ייעוץ</a><a class="tp-wa" href="#wa" data-wa>{wa}שאלה בוואטסאפ</a></div>
         <p class="tp-sign"><b>ד״ר ביאדר בלאל</b> מומחה בכירורגיה פלסטית · דירוג 5.0 לפי 222 חוות דעת</p>
       </div>
       <div class="ff nh-film" data-auto><video autoplay muted loop playsinline preload="auto" poster="../../media/nose-film-poster.webp" width="720" height="900" aria-label="ד״ר ביאדר מסביר למטופל על ניתוח אף, מתכונן ומנתח"><source src="../../media/nose-film.mp4" type="video/mp4"></video>{CTL}</div>
@@ -174,14 +144,6 @@ main=f'''<main id="top">
 css=base_css+'''
 /* ===== nose page ===== */
 .nh .tp-hgrid{grid-template-columns:1.08fr .92fr}
-.ff{position:relative}
-.ff video{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;outline:1px solid #C29A4A;outline-offset:12px;background:var(--mauve-soft);cursor:pointer}
-.ff-c{position:absolute;left:50%;bottom:0;transform:translate(-50%,60%);display:flex;gap:.7rem}
-.ff-c button{display:flex;align-items:center;justify-content:center;gap:.55rem;height:52px;min-width:52px;padding:0;border:1px solid #C29A4A;border-radius:99px;background:#fff;color:var(--mauve-deep);box-shadow:0 0 0 5px var(--mauve-soft);cursor:pointer;transition:background .3s,color .3s}
-.ff-c .ff-s{padding:0 1.1rem;font:600 1rem var(--font-body);white-space:nowrap}.ff-s em{font-style:normal}
-.ff-c button:hover{background:var(--mauve-deep);color:#fff}.ff-c button:focus-visible{outline:3px solid var(--mauve-deep);outline-offset:6px}
-.ff .ps,.ff.on .pl,.ff .w,.ff.snd .x{display:none}.ff.on .ps,.ff.snd .w{display:inline}
-.ff:not([data-auto]):not(.st) .ff-s{display:none}
 .nh-film{width:min(100%,500px);aspect-ratio:4/5;margin-inline:auto;margin-bottom:34px}
 .nm-film .ff{aspect-ratio:3/4;margin:12px}
 .nb{background:var(--surface)}

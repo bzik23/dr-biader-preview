@@ -57,7 +57,6 @@ main=f'''<main id="top">
         <h1>הרמת חזה</h1>
         <p class="tp-sub">חזה מורם ומעוצב, במראה טבעי שמתאים בדיוק לגוף שלך.</p>
         <p class="tp-lead">היריון, הנקה, ירידה במשקל או פשוט השנים משנים את החזה. ניתוח הרמת חזה מסיר עודפי עור, מעצב מחדש את הרקמה וממקם את הפטמה גבוה יותר.</p>
-        <div class="tp-cta"><a class="btn btn-primary" href="#contact">לתיאום פגישת ייעוץ</a><a class="tp-wa" href="#wa" data-wa>{wa}שאלה בוואטסאפ</a></div>
         <p class="tp-sign"><b>ד״ר ביאדר בלאל</b> מומחה בכירורגיה פלסטית · דירוג 5.0 לפי 222 חוות דעת</p>
       </div>
       <div class="tp-pic"><img src="../../img/lift-hero.webp" width="900" height="1200" alt="אישה בגוזייה לבנה, תמונה להמחשה של ניתוח הרמת חזה" fetchpriority="high"></div>
@@ -117,7 +116,7 @@ css='''
 .tp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin:1.9rem 0 1.7rem}
 .tp-cta .btn{min-height:52px;font-size:1.05rem}
 .tp-wa{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;color:var(--olive-deep)}.tp-wa:hover{text-decoration:underline;text-underline-offset:5px}
-.tp-sign{font-size:.98rem;color:var(--muted)}.tp-sign b{color:var(--ink);font-family:var(--font-display);font-size:1.08rem;margin-inline-end:.4rem}
+.tp-sign{margin-top:1.7rem;font-size:.98rem;color:var(--muted)}.tp-sign b{color:var(--ink);font-family:var(--font-display);font-size:1.08rem;margin-inline-end:.4rem}
 .tp-pic{position:relative;width:min(100%,410px);aspect-ratio:3/4;margin-inline:auto;border-radius:50%;outline:1px solid #C29A4A;outline-offset:12px}
 .tp-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:grayscale(.22) sepia(.14) saturate(1.05)}
 .tp-facts{padding:14px 0 clamp(10px,2vw,26px)}
