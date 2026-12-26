@@ -970,6 +970,27 @@ html.a11y-still .hero-id{opacity:1!important}
 .vcard figcaption span{color:var(--mauve-deep);font-size:.85rem;font-weight:600;align-self:center}
 .vcard figcaption q{grid-column:1/-1;color:var(--muted);font-size:.95rem}
 @media (max-width:560px){.vtst{grid-template-columns:1fr}}
+
+/* ===== why patients choose (26/12): four circles on a dashed line, fine scissors at its end ===== */
+#why{position:relative;isolation:isolate;overflow-x:clip}
+#why .lead{text-wrap:balance}
+.why-line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,34px);padding-left:186px}
+.why-line::before{content:"";position:absolute;z-index:-1;top:91px;right:-50vw;left:170px;border-top:1.5px dashed rgba(194,154,74,.75)}
+.wl-item{text-align:center}
+.wl-pic{position:relative;width:184px;height:184px;margin:0 auto 1.4rem;border-radius:50%;overflow:hidden;background:var(--mauve-soft);box-shadow:0 0 0 9px var(--bg)}
+.wl-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wl-item h3{font-size:1.4rem;line-height:1.25;margin:0 0 .5rem;text-wrap:balance}
+.wl-item p{color:var(--muted);font-size:1.02rem;line-height:1.62;text-wrap:pretty}
+.wl-scissors{position:absolute;left:14px;top:29px;width:134px;height:auto;transform:rotate(-114deg);pointer-events:none}
+@media (min-width:981px) and (max-width:1240px){.why-line{padding-left:150px}.why-line::before{left:134px;top:74px}.wl-pic{width:150px;height:150px}.wl-scissors{width:104px;top:27px;left:14px}}
+@media (max-width:980px){
+  .why-line{grid-template-columns:1fr;row-gap:1.8rem;padding-left:0;max-width:560px;margin-inline:auto}
+  .why-line::before{top:56px;bottom:92px;left:auto;right:55px;border-top:0;border-right:1.5px dashed rgba(194,154,74,.75)}
+  .wl-item{display:grid;grid-template-columns:112px 1fr;gap:1.3rem;align-items:center;text-align:start}
+  .wl-pic{width:112px;height:112px;margin:0;box-shadow:0 0 0 7px var(--bg)}
+  .wl-item h3{font-size:1.2rem}
+  .wl-scissors{position:static;width:86px;margin-right:13px;transform:rotate(156deg)}
+}
 </style>
 
 <div id="app">
@@ -1096,44 +1117,29 @@ html.a11y-still .hero-id{opacity:1!important}
 
     <section class="section" id="why" style="padding-top:clamp(32px,4vw,56px)">
       <div class="wrap">
-        <div class="sec-head rv">
+        <div class="sec-head center rv">
           <span class="eyebrow">הגישה</span>
           <h2>למה מטופלים בוחרים בד״ר ביאדר</h2>
           <p class="lead">מגע עדין, ראייה אסתטית אנושית, ותהליך שמכבד את מי שאתם, לא רק את מה שתרצו לשנות.</p>
         </div>
-        <div class="why-grid">
-          <article class="why-card rv">
-            <div class="why-body">
-              <div class="why-num">01</div>
-              <h3>תוצאה טבעית, לא מנותחת</h3>
-              <p>התמחות בניתוחים עדינים עם מראה טבעי וחיוני. שינוי קטן במראה שמחזיר ביטחון גדול, בלי לאבד את הזהות האישית שלכם.</p>
-            </div>
-            <div class="why-media"><img src="../img/natural-cutout-soft.png" alt="מטופלת של ד״ר ביאדר, תוצאה טבעית ומראה רענן, ללא רקע" loading="lazy" decoding="async" style="object-fit:contain;object-position:center bottom;padding:5% 5% 0"></div>
+        <div class="why-line">
+          <article class="wl-item rv" style="animation-delay:0.00s">
+            <div class="wl-pic"><img src="../img/natural-cutout-soft.png" alt="מטופלת של ד״ר ביאדר, תוצאה טבעית ומראה רענן, ללא רקע" loading="lazy" decoding="async" style="object-position:50% 0"></div>
+            <div class="wl-txt"><h3>תוצאה טבעית, לא מנותחת</h3><p>התמחות בניתוחים עדינים עם מראה טבעי וחיוני. שינוי קטן במראה שמחזיר ביטחון גדול, בלי לאבד את הזהות האישית שלכם.</p></div>
           </article>
-          <article class="why-card rv" style="animation-delay:.08s">
-            <div class="why-body">
-              <div class="why-num">02</div>
-              <h3>העין של כירורג, גם בהזרקות</h3>
-              <p>בוטוקס וחומצה היאלורונית בידיים של מנתח פלסטי עם הבנה אנטומית עמוקה של שרירי ומבנה הפנים. ערך מוסף לפני ואחרי ניתוח.</p>
-            </div>
-            <div class="why-media"><img src="../img/aesthetic.jpg" alt="ד״ר ביאדר מבצע טיפול הזרקה בפנים בעין של כירורג, היד נוגעת במטופלת" loading="lazy" decoding="async" style="object-position:center top"></div>
+          <article class="wl-item rv" style="animation-delay:0.08s">
+            <div class="wl-pic"><img src="../img/aesthetic.jpg" alt="ד״ר ביאדר מבצע טיפול הזרקה בפנים בעין של כירורג, היד נוגעת במטופלת" loading="lazy" decoding="async" style="object-position:48% 8%"></div>
+            <div class="wl-txt"><h3>העין של כירורג, גם בהזרקות</h3><p>בוטוקס וחומצה היאלורונית בידיים של מנתח פלסטי עם הבנה אנטומית עמוקה של שרירי ומבנה הפנים. ערך מוסף לפני ואחרי ניתוח.</p></div>
           </article>
-          <article class="why-card rv" style="animation-delay:.16s">
-            <div class="why-body">
-              <div class="why-num">03</div>
-              <h3>ייעוץ כן, בלי לחץ</h3>
-              <p>פגישת ייעוץ פתוחה שבה מאבחנים ומסבירים לעומק, בלי „לדחוף” טיפולים. פגישת הייעוץ מקוזזת כאשר נסגר ניתוח או טיפול.</p>
-            </div>
-            <div class="why-media"><img src="../img/consult.jpg" alt="ד״ר ביאדר בפגישת ייעוץ אישית, יושב מקשיב ומסביר ללא לחץ" loading="lazy" decoding="async" style="object-position:center 55%"></div>
+          <article class="wl-item rv" style="animation-delay:0.16s">
+            <div class="wl-pic"><img src="../img/consult.jpg" alt="ד״ר ביאדר בפגישת ייעוץ אישית, יושב מקשיב ומסביר ללא לחץ" loading="lazy" decoding="async" style="object-position:62% 72%"></div>
+            <div class="wl-txt"><h3>ייעוץ כן, בלי לחץ</h3><p>פגישת ייעוץ פתוחה שבה מאבחנים ומסבירים לעומק, בלי „לדחוף” טיפולים. פגישת הייעוץ מקוזזת כאשר נסגר ניתוח או טיפול.</p></div>
           </article>
-          <article class="why-card rv" style="animation-delay:.24s">
-            <div class="why-body">
-              <div class="why-num">04</div>
-              <h3>שורשים במצוינות</h3>
-              <p>שנים של עבודה עצמאית במרפאת ד״ר וינקלר הנחשבת, לצד תת-התמחות נדירה בכירורגיה קרניופציאלית ומומים מולדים.</p>
-            </div>
-            <div class="why-media"><img src="../img/surgery.jpg" alt="ד״ר ביאדר בחדר הניתוח, שורשים של מצוינות כירורגית" loading="lazy" decoding="async" style="object-position:center 50%"></div>
+          <article class="wl-item rv" style="animation-delay:0.24s">
+            <div class="wl-pic"><img src="../img/surgery.jpg" alt="ד״ר ביאדר בחדר הניתוח, שורשים של מצוינות כירורגית" loading="lazy" decoding="async" style="object-position:40% 50%"></div>
+            <div class="wl-txt"><h3>שורשים במצוינות</h3><p>שנים של עבודה עצמאית במרפאת ד״ר וינקלר הנחשבת, לצד תת-התמחות נדירה בכירורגיה קרניופציאלית ומומים מולדים.</p></div>
           </article>
+          <img class="wl-scissors" src="../img/scissors-gold-fine.webp" alt="" aria-hidden="true" width="640" height="662" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
