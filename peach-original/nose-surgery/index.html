@@ -1283,6 +1283,10 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .nm article h3{font-size:1.75rem;line-height:1.2}.nm article>p{margin-top:.6rem;font-size:1.1rem;line-height:1.65;color:var(--muted);text-wrap:pretty}
 .nm ul{list-style:none;margin:1.1rem 0 0;padding:0}.nm li{padding:.75rem 0;border-top:1px solid rgba(194,154,74,.5);font-size:1.06rem;line-height:1.5}
 .nm-film{margin:0;text-align:center}.nm-film figcaption{margin-top:3.3rem}.nm-film figcaption b{display:block;font-family:var(--font-display);font-size:1.2rem;line-height:1.35;text-wrap:balance}.nm-film small{display:block;margin-top:.3rem;font-size:.95rem;color:var(--muted)}
+/* straight line between the steps, a warm light travels along it (right to left; top to bottom on mobile) */
+.tp-way .tp-steps::before{top:83px;height:24px;background:radial-gradient(closest-side,#FFF3DC 0,#F6B163 16%,rgba(240,150,84,.5) 42%,rgba(240,150,84,0) 100%) calc(100% + 240px) 50%/240px 24px no-repeat,linear-gradient(rgba(194,154,74,.6),rgba(194,154,74,.6)) 0 50%/100% 2px no-repeat;animation:npLight 4.2s cubic-bezier(.45,.1,.55,.9) infinite}
+@keyframes npLight{from{background-position:calc(100% + 240px) 50%,0 50%}to{background-position:-240px 50%,0 50%}}
+@keyframes npLightV{from{background-position:50% -200px,50% 0}to{background-position:50% calc(100% + 200px),50% 0}}
 .nx{background:none;padding-top:0}
 .nr-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:1.6rem}
 .nr figure{margin:0;display:flex;flex-direction:column}.nr figure::before{content:"”";height:2.4rem;font-family:var(--font-display);font-size:5rem;line-height:1;color:#C29A4A}
@@ -1293,6 +1297,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
   .nh .tp-hgrid,.np-grid{grid-template-columns:1fr}
   .nh-film{order:-1;width:min(76vw,380px);margin-top:14px;margin-bottom:56px}
   .nm-grid{grid-template-columns:1fr;gap:2.4rem}.nm-film{order:-1}.nm-film .ff{width:min(66vw,260px);margin-inline:auto}
+  .tp-way .tp-steps::before{top:64px;height:auto;right:52px;width:24px;background:radial-gradient(closest-side,#FFF3DC 0,#F6B163 16%,rgba(240,150,84,.5) 42%,rgba(240,150,84,0) 100%) 50% -200px/24px 200px no-repeat,linear-gradient(rgba(194,154,74,.6),rgba(194,154,74,.6)) 50% 0/2px 100% no-repeat;animation-name:npLightV}
   .np-fig{width:min(72vw,320px)}
 }
 @media (max-width:620px){
