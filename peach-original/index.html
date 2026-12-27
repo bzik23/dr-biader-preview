@@ -1055,6 +1055,8 @@ html.a11y-still .hero-id{opacity:1!important}
 .mg-cats{display:flex;flex-direction:column}
 .mg-cat{display:flex;align-items:center;gap:1rem;width:100%;min-height:52px;padding:0;background:none;border:0;cursor:pointer;text-align:start;font-family:var(--font-display);font-weight:500;font-size:1.5rem;line-height:1.2;color:var(--ink);transition:color .25s}
 .nav-links a.mg-cat{padding:0;font-family:var(--font-display);font-weight:500;font-size:1.5rem;color:var(--ink)}.nav-links a.mg-cat.on{font-weight:700;color:var(--mauve-deep)}.nav-links a.mg-cat::after{position:static;inset:auto;width:auto;height:1px;background:#C29A4A;transform:scaleX(0)}.nav-links a.mg-cat.on::after{transform:none}
+.mg-h,.m-h{font-family:var(--font-body);font-size:.95rem;font-weight:700;line-height:1.3;color:#94691F}
+.mg-h{padding-bottom:.35rem;margin-bottom:.2rem;border-bottom:1px solid var(--line)}.mg-cat+.mg-h{margin-top:1.1rem}.m-h{padding:.9rem 0 .3rem}
 .mg-cat span{white-space:nowrap;transition:transform .35s cubic-bezier(.22,.8,.24,1)}
 .mg-cat::after{content:"";flex:1;height:1px;background:#C29A4A;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
 .mg-cat.on{color:var(--mauve-deep);font-weight:700}.mg-cat.on::after{transform:none}
@@ -1178,7 +1180,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
       </a>
       <nav class="nav-links" aria-label="ניווט ראשי">
         <a href="#about">אודות הרופא</a>
-        <div class="has-mega" id="megaWrap"><a href="#treatments">הטיפולים</a><button type="button" class="mg-btn" aria-expanded="false" aria-controls="mega" aria-label="פתיחת רשימת הטיפולים"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="mega" id="mega"><div class="mega-in"><div class="wrap mg-grid"><div class="mg-cats"><button type="button" class="mg-cat on" data-mg="0" aria-controls="mgp0"><span>ניתוחי חזה</span></button><a class="mg-cat" data-mg="1" href="nose-surgery/"><span>ניתוחי אף</span></a><button type="button" class="mg-cat" data-mg="2" aria-controls="mgp2"><span>עיצוב הגוף</span></button><button type="button" class="mg-cat" data-mg="3" aria-controls="mgp3"><span>ניתוחי פנים וצוואר</span></button><button type="button" class="mg-cat" data-mg="4" aria-controls="mgp4"><span>ילדים</span></button><button type="button" class="mg-cat" data-mg="5" aria-controls="mgp5"><span>אסתטיקה</span></button></div><div class="mg-panes"><div class="mg-pane on" id="mgp0"><p>הרמה, הגדלה והקטנה, בהתאמה לגוף שלך.</p><div class="mg-list"><a href="#t-breast">הגדלת חזה</a><a href="#t-breast">הקטנת חזה</a><a href="breast-lift/">הרמת חזה</a><a href="#t-breast">החלפת שתלים</a><a href="#t-breast">גניקומסטיה</a></div><a class="mg-all" href="#t-breast">עוד על ניתוחי חזה</a></div><div class="mg-pane" id="mgp1"><p>פרופיל מאוזן, שמתאים לפנים שלך</p><div class="mg-list"><span class="mg-txt">ניתוח אף, גישה סגורה ופתוחה</span></div><a class="mg-all" href="nose-surgery/">לעמוד ניתוח אף</a></div><div class="mg-pane" id="mgp2"><p>קו מדויק יותר, בפרופורציה הנכונה לך.</p><div class="mg-list two"><a href="#t-body">מתיחת בטן</a><a href="#t-body">שאיבת שומן</a><a href="#t-body">עיצוב והרמת ישבן</a><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="#t-body">מאמי מייקאובר</a><a href="#t-body">פלג גוף עליון/תחתון</a><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></div><a class="mg-all" href="#t-body">עוד על עיצוב הגוף</a></div><div class="mg-pane" id="mgp3"><p>מראה רענן, שעדיין נראה כמוך.</p><div class="mg-list two"><a href="#t-face">מתיחת פנים</a><a href="#t-face">הרמת מצח</a><a href="#t-face">עפעפיים עליונים / תחתונים</a><a href="#t-face">מתיחת פנים וצוואר</a><a href="#t-face">הרמת גבות</a><a href="#t-face">הרמת סנטר</a><a href="#t-face">הצמדת אוזניים</a></div><a class="mg-all" href="#t-face">עוד על ניתוחי פנים וצוואר</a></div><div class="mg-pane" id="mgp4"><p>ליווי רגיש, לילדים ולהורים.</p><div class="mg-list"><a href="#t-kids">תיקון שפה שסועה</a><a href="#t-kids">תיקון חך שסוע</a><a href="#t-kids">הצמדת אוזניים לילדים</a><a href="#t-kids">מומים מולדים</a></div><a class="mg-all" href="#t-kids">עוד על ניתוחי ילדים</a></div><div class="mg-pane" id="mgp5"><p>טיפולים עדינים, בלי ניתוח.</p><div class="mg-list"><a href="#t-aesthetic">בוטוקס אסתטי</a><a href="#t-aesthetic">בוטוקס להזעת יתר</a></div><a class="mg-all" href="#t-aesthetic">עוד על אסתטיקה</a></div></div><div class="mg-pic" aria-hidden="true"><img class="on" src="../img/cat-breast.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../img/cat-nose-man.jpg" style="object-position:14% 50%" alt="" decoding="async"><img class="" src="../img/cat-body.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../img/cat-face.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../img/cat-kids-boy-warm.jpg" style="object-position:22% 40%" alt="" decoding="async"><img class="" src="../img/cat-aesthetic.jpg" style="object-position:14% 40%" alt="" decoding="async"></div></div><div class="wrap mg-foot"><span>רוצה להתייעץ לפני שבוחרים?</span><a href="#contact">לתיאום פגישת ייעוץ</a></div></div></div></div>
+        <div class="has-mega" id="megaWrap"><a href="#treatments">הטיפולים</a><button type="button" class="mg-btn" aria-expanded="false" aria-controls="mega" aria-label="פתיחת רשימת הטיפולים"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="mega" id="mega"><div class="mega-in"><div class="wrap mg-grid"><div class="mg-cats"><p class="mg-h">ניתוחים פלסטיים</p><button type="button" class="mg-cat on" data-mg="0" aria-controls="mgp0"><span>ניתוחי חזה</span></button><a class="mg-cat" data-mg="1" href="nose-surgery/"><span>ניתוחי אף</span></a><button type="button" class="mg-cat" data-mg="2" aria-controls="mgp2"><span>עיצוב הגוף</span></button><button type="button" class="mg-cat" data-mg="3" aria-controls="mgp3"><span>ניתוחי פנים וצוואר</span></button><button type="button" class="mg-cat" data-mg="4" aria-controls="mgp4"><span>ילדים</span></button><p class="mg-h">טיפולים אסתטיים</p><button type="button" class="mg-cat" data-mg="5" aria-controls="mgp5"><span>חומרי מילוי ובוטוקס</span></button></div><div class="mg-panes"><div class="mg-pane on" id="mgp0"><p>הרמה, הגדלה והקטנה, בהתאמה לגוף שלכם.</p><div class="mg-list"><a href="#t-breast">הגדלת חזה</a><a href="#t-breast">הקטנת חזה</a><a href="breast-lift/">הרמת חזה</a><a href="#t-breast">החלפת שתלים</a><a href="#t-breast">גניקומסטיה</a></div><a class="mg-all" href="#t-breast">עוד על ניתוחי חזה</a></div><div class="mg-pane" id="mgp1"><p>פרופיל מאוזן, שמתאים לפנים שלכם</p><div class="mg-list"><span class="mg-txt">ניתוח אף, גישה סגורה ופתוחה</span></div><a class="mg-all" href="nose-surgery/">לעמוד ניתוח אף</a></div><div class="mg-pane" id="mgp2"><p>קו מדויק יותר, בפרופורציה הנכונה לכם.</p><div class="mg-list two"><a href="#t-body">מתיחת בטן</a><a href="#t-body">שאיבת שומן</a><a href="#t-body">עיצוב והרמת ישבן</a><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="#t-body">מאמי מייקאובר</a><a href="#t-body">פלג גוף עליון/תחתון</a><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></div><a class="mg-all" href="#t-body">עוד על עיצוב הגוף</a></div><div class="mg-pane" id="mgp3"><p>מראה רענן, שעדיין נראה כמוכם.</p><div class="mg-list two"><a href="#t-face">מתיחת פנים</a><a href="#t-face">הרמת מצח</a><a href="#t-face">עפעפיים עליונים / תחתונים</a><a href="#t-face">מתיחת פנים וצוואר</a><a href="#t-face">הרמת גבות</a><a href="#t-face">הרמת סנטר</a><a href="#t-face">הצמדת אוזניים</a></div><a class="mg-all" href="#t-face">עוד על ניתוחי פנים וצוואר</a></div><div class="mg-pane" id="mgp4"><p>ליווי רגיש, לילדים ולהורים.</p><div class="mg-list"><a href="#t-kids">תיקון שפה שסועה</a><a href="#t-kids">תיקון חך שסוע</a><a href="#t-kids">הצמדת אוזניים לילדים</a><a href="#t-kids">מומים מולדים</a></div><a class="mg-all" href="#t-kids">עוד על ניתוחי ילדים</a></div><div class="mg-pane" id="mgp5"><p>טיפולים עדינים, בלי ניתוח.</p><div class="mg-list"><a href="botox/">בוטוקס למצח, גבות וצידי עיניים</a><a href="#t-aesthetic">חומרי מילוי</a><a href="#t-aesthetic">בוטוקס להזעת יתר</a></div><a class="mg-all" href="#t-aesthetic">עוד על אסתטיקה</a></div></div><div class="mg-pic" aria-hidden="true"><img class="on" src="../img/cat-breast.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../img/cat-nose-man.jpg" style="object-position:14% 50%" alt="" decoding="async"><img class="" src="../img/cat-body.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../img/cat-face.jpg" style="object-position:50% 50%" alt="" decoding="async"><img class="" src="../img/cat-kids-boy-warm.jpg" style="object-position:22% 40%" alt="" decoding="async"><img class="" src="../img/cat-aesthetic.jpg" style="object-position:14% 40%" alt="" decoding="async"></div></div><div class="wrap mg-foot"><span>רוצים.ות להתייעץ לפני שבוחרים.ות?</span><a href="#contact">לתיאום פגישת ייעוץ</a></div></div></div></div>
         <a href="#ba">לפני ואחרי</a>
         <a href="#testimonials">המלצות</a>
         <a href="#contact">צור קשר</a>
@@ -1206,7 +1208,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
       <button class="icon-btn" id="mclose" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <a href="#about">אודות הרופא</a>
-    <details class="m-tr"><summary>הטיפולים<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="m-list"><details class="m-cat" name="mcat"><summary><img src="../img/cat-breast.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי חזה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-breast">הגדלת חזה</a><a href="#t-breast">הקטנת חזה</a><a href="breast-lift/">הרמת חזה</a><a href="#t-breast">החלפת שתלים</a><a href="#t-breast">גניקומסטיה</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-nose-man.jpg" style="object-position:14% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי אף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="nose-surgery/">ניתוח אף</a><a href="nose-surgery/#methods">גישה סגורה ופתוחה</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-body.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>עיצוב הגוף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-body">מתיחת בטן</a><a href="#t-body">שאיבת שומן</a><a href="#t-body">עיצוב והרמת ישבן</a><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="#t-body">מאמי מייקאובר</a><a href="#t-body">פלג גוף עליון/תחתון</a><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-face.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי פנים וצוואר</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-face">מתיחת פנים</a><a href="#t-face">הרמת מצח</a><a href="#t-face">עפעפיים עליונים / תחתונים</a><a href="#t-face">מתיחת פנים וצוואר</a><a href="#t-face">הרמת גבות</a><a href="#t-face">הרמת סנטר</a><a href="#t-face">הצמדת אוזניים</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-kids-boy-warm.jpg" style="object-position:22% 40%" alt="" loading="lazy" decoding="async"><span>ילדים</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-kids">תיקון שפה שסועה</a><a href="#t-kids">תיקון חך שסוע</a><a href="#t-kids">הצמדת אוזניים לילדים</a><a href="#t-kids">מומים מולדים</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-aesthetic.jpg" style="object-position:14% 40%" alt="" loading="lazy" decoding="async"><span>אסתטיקה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-aesthetic">בוטוקס אסתטי</a><a href="#t-aesthetic">בוטוקס להזעת יתר</a></div></details></div></details>
+    <details class="m-tr"><summary>הטיפולים<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="m-list"><p class="m-h">ניתוחים פלסטיים</p><details class="m-cat" name="mcat"><summary><img src="../img/cat-breast.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי חזה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-breast">הגדלת חזה</a><a href="#t-breast">הקטנת חזה</a><a href="breast-lift/">הרמת חזה</a><a href="#t-breast">החלפת שתלים</a><a href="#t-breast">גניקומסטיה</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-nose-man.jpg" style="object-position:14% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי אף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="nose-surgery/">ניתוח אף</a><a href="nose-surgery/#methods">גישה סגורה ופתוחה</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-body.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>עיצוב הגוף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-body">מתיחת בטן</a><a href="#t-body">שאיבת שומן</a><a href="#t-body">עיצוב והרמת ישבן</a><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a><a href="#t-body">מאמי מייקאובר</a><a href="#t-body">פלג גוף עליון/תחתון</a><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-face.jpg" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span>ניתוחי פנים וצוואר</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-face">מתיחת פנים</a><a href="#t-face">הרמת מצח</a><a href="#t-face">עפעפיים עליונים / תחתונים</a><a href="#t-face">מתיחת פנים וצוואר</a><a href="#t-face">הרמת גבות</a><a href="#t-face">הרמת סנטר</a><a href="#t-face">הצמדת אוזניים</a></div></details><details class="m-cat" name="mcat"><summary><img src="../img/cat-kids-boy-warm.jpg" style="object-position:22% 40%" alt="" loading="lazy" decoding="async"><span>ילדים</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="#t-kids">תיקון שפה שסועה</a><a href="#t-kids">תיקון חך שסוע</a><a href="#t-kids">הצמדת אוזניים לילדים</a><a href="#t-kids">מומים מולדים</a></div></details><p class="m-h">טיפולים אסתטיים</p><details class="m-cat" name="mcat"><summary><img src="../img/cat-aesthetic.jpg" style="object-position:14% 40%" alt="" loading="lazy" decoding="async"><span>חומרי מילוי ובוטוקס</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><a href="botox/">בוטוקס למצח, גבות וצידי עיניים</a><a href="#t-aesthetic">חומרי מילוי</a><a href="#t-aesthetic">בוטוקס להזעת יתר</a></div></details></div></details>
     <a href="#ba">לפני ואחרי</a>
     <a href="#testimonials">המלצות</a>
     <a href="#contact">צור קשר</a>
@@ -1229,7 +1231,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
           <blockquote class="hero-quote">
             “בחרתי בכירורגיה פלסטית מאחר וזה התחום היחידי שבו אתה בוחר להינתח, ולא מאין ברירה.”
           </blockquote>
-          <div class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 222 חוות דעת מטופלים</div>
+          <div class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 222 חוות דעת של מטופלים.ות</div>
         </div>
       </div>
       <div class="hero-cue" aria-hidden="true">
@@ -1245,11 +1247,11 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
         <div class="trust-row">
           <div class="trust-cell">
             <div class="trust-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="5"/><path d="M8.3 12.5 7 22l5-2.8 5 2.8-1.3-9.5"/></svg></div>
-            <b>בורד</b><span>מומחה בכירורגיה פלסטית ומשחזרת · שיבא תל השומר</span>
+            <b>מומחיות</b><span>כירורגיה פלסטית ומשחזרת<br>שיבא תל השומר</span>
           </div>
           <div class="trust-cell">
             <div class="trust-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.2 2"/></svg></div>
-            <b>+12</b><span>שנות ניסיון כירורגי<br>בפנים ובגוף</span>
+            <b>+13</b><span>שנות ניסיון<br>בפנים ובגוף</span>
           </div>
           <div class="trust-cell">
             <div class="trust-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg></div>
@@ -1261,7 +1263,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
           </div>
           <div class="trust-cell">
             <div class="trust-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-            <b>פגישת ייעוץ</b><span>אבחון כן ופתוח<br>מקוזז בטיפול</span>
+            <b>פגישת ייעוץ</b><span>אבחון כן ופתוח<br>בהתאמה אישית</span>
           </div>
         </div>
       </div>
@@ -1277,9 +1279,9 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
         </div>
         <div class="rv" style="animation-delay:.1s">
           <span class="eyebrow">ד״ר ביאדר בלאל</span>
-          <h2>רופא, אומן, ואדם שמקשיב</h2>
+          <h2>רופא מומחה, ואדם שמקשיב</h2>
           <blockquote class="vision">“אני מאמין שכל אדם זכאי להרגיש שלם ובטוח בגופו. כשאנחנו שלמים, אנחנו מקרינים את זה לעולם.”</blockquote>
-          <p class="ab-txt">ד״ר ביאדר הוא מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית, עם למעלה <span class="nb">מ-12 שנות</span> ניסיון. הוא מאמין במראה טבעי, בריא וחיוני, ובייעוץ כן ופתוח: קודם להקשיב, אחר כך להסביר את האפשרויות, ולהמליץ רק על מה&nbsp;שבאמת&nbsp;מתאים&nbsp;לך.</p>
+          <p class="ab-txt">ד״ר ביאדר הוא מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית, עם למעלה <span class="nb">מ-13 שנות</span> ניסיון. הוא מאמין במראה טבעי, בריא וחיוני, ובייעוץ כן ופתוח: קודם להקשיב, אחר כך להסביר את האפשרויות, ולהמליץ רק על מה&nbsp;שבאמת&nbsp;מתאים&nbsp;לכם.</p>
           <p class="ab-txt">את ההבנה העמוקה במבנה הפנים והגוף רכש בהתמחות בשיבא תל השומר, ובתת-התמחות נדירה בטאיוואן בניתוחי שפה וחך שסוע ומומים מולדים. את אותם דיוק ועדינות הוא מביא היום לכל ניתוח ולכל&nbsp;טיפול&nbsp;אסתטי.</p>
           <div class="cred">
             <span><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.500"/></svg>MD · האוניברסיטה העברית</span>
@@ -1296,9 +1298,8 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
     <section class="section" id="treatments" style="padding-top:0">
       <div class="wrap">
         <div class="sec-head center rv">
-          <span class="eyebrow">תחומי הטיפול</span>
-          <h2>מגוון מלא, מניתוח ועד אסתטיקה</h2>
-          <p class="lead">שישה תחומים תחת קורת גג אחת: חמישה כירורגיים, ולצידם אסתטיקה לא-ניתוחית בעין של מנתח.</p>
+          <h2>תחומי הטיפול</h2>
+          <p class="lead" style="text-wrap:balance">ניתוחים פלסטיים לפנים ולגוף, לנשים, לגברים ולילדים. לצידם, טיפולים אסתטיים במראה טבעי והרמוני.</p>
         </div>
       </div>
       <div class="treat-gallery">
@@ -1322,7 +1323,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
           <img src="../img/cat-kids-boy-warm.jpg" alt="ילד לאחר ניתוח כירורגיה פלסטית, תמונה להמחשה בלבד">
           <div class="tcat-label"><h3>ילדים</h3><span class="tcat-sub">שפה שסועה · אוזניים · כירורגיה לילדים</span><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">שפה וחך שסועים</li><li>תיקון שפה שסועה</li><li>תיקון חך שסוע</li><li>ניתוחי השלמה לאף ולשפה</li><li class="tcat-group">אוזניים</li><li>הצמדת אוזניים לילדים</li><li class="tcat-group">כירורגיה פלסטית לילדים</li><li>מומים מולדים</li></ul></div><span class="t-arrow">←</span></div>
         </a>
-        <a id="t-aesthetic" class="tcat rv" href="#contact" aria-label="טיפולים אסתטיים לא ניתוחיים">
+        <a id="t-aesthetic" class="tcat rv" href="botox/" aria-label="אסתטיקה: חומרי מילוי ובוטוקס">
           <img src="../img/cat-aesthetic.jpg" alt="טיפולים אסתטיים, חומרי מילוי ובוטוקס">
           <div class="tcat-label"><h3>אסתטיקה: <em style="font-style:normal;display:inline-block">חומרי מילוי ובוטוקס</em></h3><div class="tcat-list"><ul class="tcat-list-in"><li class="tcat-group">חומרי מילוי</li><li>לחיים, סנטר וקו הלסת</li><li>עיבוי שפתיים</li><li>קפלים וקמטוטים</li><li>Skin Booster לאיכות העור</li><li class="tcat-group">בוטוקס אסתטי</li><li>מצח, גבות וצידי עיניים</li><li>אזורים נוספים</li><li class="tcat-group">רפואי ופונקציונלי</li><li>הזעת יתר</li></ul></div><span class="t-arrow">←</span></div>
         </a>
@@ -1333,7 +1334,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
       <div class="wrap">
         <div class="sec-head center rv">
           <span class="eyebrow">הגישה</span>
-          <h2>למה מטופלים בוחרים בד״ר ביאדר</h2>
+          <h2>למה מטופלים.ות בוחרים.ות בד״ר ביאדר</h2>
           <p class="lead">מגע עדין, ראייה אסתטית אנושית, ותהליך שמכבד את מי שאתם, לא רק את מה שתרצו לשנות.</p>
         </div>
         <div class="why-line">
@@ -1346,8 +1347,8 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
             <div class="wl-txt"><h3>אסתטיקה במראה טבעי והרמוני</h3><p>חומרי מילוי ובוטוקס בהתאמה אישית למבנה הפנים, במינון נכון ובדיוק, כדי לרענן את המראה ולשמור על הבעות טבעיות.</p></div>
           </article>
           <article class="wl-item rv" style="animation-delay:0.16s">
-            <div class="wl-pic"><img src="../img/consult.jpg" alt="ד״ר ביאדר בפגישת ייעוץ אישית, יושב מקשיב ומסביר ללא לחץ" loading="lazy" decoding="async" style="object-position:62% 72%"></div>
-            <div class="wl-txt"><h3>ייעוץ כן, בלי לחץ</h3><p>פגישת ייעוץ פתוחה שבה מאבחנים ומסבירים לעומק, בלי „לדחוף” טיפולים. פגישת הייעוץ מקוזזת כאשר נסגר ניתוח או טיפול.</p></div>
+            <div class="wl-pic"><img src="../img/consult.jpg" alt="ד״ר ביאדר בפגישת ייעוץ אישית, מקשיב ומסביר" loading="lazy" decoding="async" style="object-position:62% 72%"></div>
+            <div class="wl-txt"><h3>ייעוץ אישי, כן ופתוח</h3><p>פגישה שבה מקשיבים, מאבחנים ומסבירים לעומק, ובוחרים יחד את הטיפול שמתאים לכם.</p></div>
           </article>
           <article class="wl-item rv" style="animation-delay:0.24s">
             <div class="wl-pic"><img src="../img/surgery.jpg" alt="ד״ר ביאדר בחדר הניתוח, שורשים של מצוינות כירורגית" loading="lazy" decoding="async" style="object-position:40% 50%"></div>
@@ -1362,7 +1363,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
     <section class="tst section" id="testimonials" style="padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(28px,3.5vw,48px)">
       <div class="wrap">
         <div class="sec-head center rv">
-          <span class="eyebrow">מטופלים מספרים</span>
+          <span class="eyebrow">מטופלים.ות מספרים.ות</span>
           <h2>האמון שנבנה, פגישה אחר פגישה</h2>
         </div>
         <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="gIcon" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.5 0 24 0 14.6 0 6.4 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.3h12.4c-.5 2.9-2.2 5.3-4.7 7l7.6 5.9c4.4-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.4c-.5-1.4-.8-2.9-.8-4.4s.3-3 .8-4.4l-7.9-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.6l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.8 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.4 42.6 14.6 48 24 48z"/></symbol></svg>
@@ -1388,7 +1389,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
           <div class="tst-track" id="tstTrack">
             <article class="tst-card rv">
               <span class="stars" aria-label="חמישה כוכבים">★★★★★</span>
-              <p class="q">זה לא רק מנתח, זה אומן שיודע בדיוק מה הוא עושה. יחס וסבלנות לכל שאלה, ותמיד זמין. לא יכולתי לבחור טוב ממנו.</p>
+              <p class="q">יחס וסבלנות לכל שאלה, ותמיד זמין. לא יכולתי לבחור טוב ממנו.</p>
             <div class="tst-head">
                 <span class="tst-ava" style="--av:var(--av1)">א</span>
                 <span class="tst-id"><span class="nm">א.&nbsp;אדרי</span><span class="pr">מתיחת בטן ושאיבת שומן</span></span>
@@ -1442,7 +1443,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
             </article>
           </div>
         </div>
-        <p class="tst-foot">דירוג ממוצע של <b>5.0</b> מתוך 222 חוות דעת מאומתות של מטופלים</p>
+        <p class="tst-foot">דירוג ממוצע של <b>5.0</b> מתוך 222 חוות דעת מאומתות של מטופלים.ות</p>
       </div>
     </section>
 
@@ -1457,7 +1458,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
       <div class="flow-wrap">
         <div class="flow" id="flow">
           <figure class="slide"><img src="../img/flow-doctor.webp" alt="ד״ר ביאדר בלאל מחייך במרפאה שלו בתל אביב"><figcaption><b>ד״ר ביאדר</b><span>במרפאה שלו בתל אביב</span></figcaption></figure>
-          <figure class="slide"><img src="../img/consult.jpg" alt="פגישת ייעוץ אישית במרפאה"><figcaption><b>הייעוץ</b><span>אבחון כן ופתוח, בלי לחץ</span></figcaption></figure>
+          <figure class="slide"><img src="../img/consult.jpg" alt="פגישת ייעוץ אישית במרפאה"><figcaption><b>הייעוץ</b><span>הקשבה, ואבחון כן ופתוח</span></figcaption></figure>
           <figure class="slide"><img src="../img/flow-office.webp" alt="ד״ר ביאדר ליד השולחן בחדר הייעוץ שלו"><figcaption><b>חדר הייעוץ</b><span>כאן מתחילה כל תוכנית טיפול</span></figcaption></figure>
           <figure class="slide"><img src="../img/nose.jpg" alt="סימון טרום-ניתוחי מדויק של אזור הטיפול"><figcaption><b>התכנון</b><span>סימון מדויק לפני כל ניתוח</span></figcaption></figure>
           <figure class="slide"><img src="../img/flow-logo.webp" alt="ד״ר ביאדר מחייך ליד לוגו המרפאה"><figcaption><b>האדם</b><span>מאחורי כל טיפול</span></figcaption></figure>
@@ -1485,7 +1486,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
             <button type="button" class="nb-th" role="tab" id="nbt5" aria-controls="nbp5" aria-selected="false" tabindex="-1"><img src="../img/res-facelift-front-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>מתיחת פנים</b>מבט חזית</span></button>
             <button type="button" class="nb-th" role="tab" id="nbt6" aria-controls="nbp6" aria-selected="false" tabindex="-1"><img src="../img/nose-w1-side-after.webp" width="780" height="1040" alt="" loading="lazy" decoding="async"><span><b>ניתוח אף</b>מבט צד</span></button>
           </div>
-          <p class="nb-note">תמונות של מטופלים של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותה זווית, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p>
+          <p class="nb-note">תמונות של מטופלים.ות של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותה זווית, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p>
         </div>
         <div class="nb-stage">
             <figure class="nb-case" role="tabpanel" id="nbp0" aria-labelledby="nbt0">
@@ -1591,7 +1592,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
         <form id="cform" novalidate>
           <div>
             <label for="f-name">שם מלא</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="השם שלך">
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="שם פרטי ושם משפחה">
           </div>
           <div>
             <label for="f-phone">טלפון</label>
@@ -1609,7 +1610,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
             <textarea id="f-msg" name="msg" rows="3" placeholder="מה תרצו לשתף לפני הפגישה?"></textarea>
           </div>
           <button class="btn btn-primary" type="submit" style="justify-content:center">שליחה לתיאום ייעוץ</button>
-          <p class="form-priv">הפרטים נמסרים מרצון ומשמשים לחזרה אליך ולתיאום הייעוץ. אין צורך לפרט כאן מידע רפואי. <a href="privacy/">מדיניות הפרטיות</a></p>
+          <p class="form-priv">הפרטים נמסרים מרצון ומשמשים לחזרה אליכם ולתיאום הייעוץ. אין צורך לפרט כאן מידע רפואי. <a href="privacy/">מדיניות הפרטיות</a></p>
           <p class="form-msg" id="fmsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -1630,7 +1631,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
             <div><div class="ft-cat"><h4><a href="#t-breast">ניתוחי חזה</a></h4><ul><li><a href="#t-breast">הגדלת חזה</a></li><li><a href="#t-breast">הקטנת חזה</a></li><li><a href="breast-lift/">הרמת חזה</a></li><li><a href="#t-breast">החלפת שתלים</a></li><li><a href="#t-breast">גניקומסטיה</a></li></ul></div><div class="ft-cat"><h4><a href="nose-surgery/">ניתוחי אף</a></h4><ul><li><a href="nose-surgery/">ניתוח אף</a></li><li><a href="nose-surgery/#methods">גישה סגורה ופתוחה</a></li></ul></div></div>
             <div><div class="ft-cat"><h4><a href="#t-body">עיצוב הגוף</a></h4><ul><li><a href="#t-body">מתיחת בטן</a></li><li><a href="#t-body">שאיבת שומן</a></li><li><a href="#t-body">עיצוב והרמת ישבן</a></li><li><a href="#t-body">מתיחת ירכיים וליפטינג גוף היקפי</a></li><li><a href="#t-body">מאמי מייקאובר</a></li><li><a href="#t-body">פלג גוף עליון/תחתון</a></li><li><a href="#t-body">הסרת עודפי עור לאחר הרזיה</a></li><li><a href="#t-body">מתיחת בטן היקפית (Body Lift)</a></li></ul></div></div>
             <div><div class="ft-cat"><h4><a href="#t-face">ניתוחי פנים וצוואר</a></h4><ul><li><a href="#t-face">מתיחת פנים</a></li><li><a href="#t-face">הרמת מצח</a></li><li><a href="#t-face">עפעפיים עליונים / תחתונים</a></li><li><a href="#t-face">מתיחת פנים וצוואר</a></li><li><a href="#t-face">הרמת גבות</a></li><li><a href="#t-face">הרמת סנטר</a></li><li><a href="#t-face">הצמדת אוזניים</a></li></ul></div></div>
-            <div><div class="ft-cat"><h4><a href="#t-kids">ילדים</a></h4><ul><li><a href="#t-kids">תיקון שפה שסועה</a></li><li><a href="#t-kids">תיקון חך שסוע</a></li><li><a href="#t-kids">הצמדת אוזניים לילדים</a></li><li><a href="#t-kids">מומים מולדים</a></li></ul></div><div class="ft-cat"><h4><a href="#t-aesthetic">אסתטיקה</a></h4><ul><li><a href="#t-aesthetic">בוטוקס אסתטי</a></li><li><a href="#t-aesthetic">בוטוקס להזעת יתר</a></li></ul></div></div>
+            <div><div class="ft-cat"><h4><a href="#t-kids">ילדים</a></h4><ul><li><a href="#t-kids">תיקון שפה שסועה</a></li><li><a href="#t-kids">תיקון חך שסוע</a></li><li><a href="#t-kids">הצמדת אוזניים לילדים</a></li><li><a href="#t-kids">מומים מולדים</a></li></ul></div><div class="ft-cat"><h4><a href="botox/">טיפולים אסתטיים</a></h4><ul><li><a href="botox/">בוטוקס למצח, גבות וצידי עיניים</a></li><li><a href="#t-aesthetic">חומרי מילוי</a></li><li><a href="#t-aesthetic">בוטוקס להזעת יתר</a></li></ul></div></div>
           </div>
         </div>
         <div class="foot-map">

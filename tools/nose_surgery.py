@@ -4,7 +4,7 @@ H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 SRC=open('tools/breast_lift.py',encoding='utf-8').read()
 base_css=re.search(r"\ncss='''(.*?)'''",SRC,re.S).group(1)
 def ab(x):
-    x=x.replace('href="breast-lift/','href="../breast-lift/').replace('href="nose-surgery/"','href="./"').replace('href="nose-surgery/#','href="#')
+    x=x.replace('href="botox/','href="../botox/').replace('href="breast-lift/','href="../breast-lift/').replace('href="nose-surgery/"','href="./"').replace('href="nose-surgery/#','href="#')
     x=x.replace('../img/','../../img/').replace('../media/','../../media/')
     return re.sub(r'href="#(?!contact|wa|methods)([\w-]*)"',r'href="../#\1"',x)
 def cut(s,a,b): i=s.index(a); return s[i:s.index(b,i)]
@@ -15,12 +15,12 @@ head=re.sub(r'<title>.*?</title>',f'<title>{T}</title>\n<meta name="description"
 shell=ab(H[k+8:H.index('<main id="top">')])
 contact=cut(H,'<section class="section" id="contact"','</section>')+'</section>'
 def rep(s,a,b): assert a in s,a; return s.replace(a,b)
-contact=rep(contact,'פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק את האף ואת הנשימה, נבין מה חשוב לך, ונסביר בפשטות מה אפשר להשיג. בלי התחייבות ובלי לחץ. עלות הפגישה מקוזזת אם נסגר ניתוח.')
-contact=rep(contact,'מה תרצו לשתף','מה חשוב לך לשתף'); contact=rep(contact,'<option>ניתוח אף</option>','<option selected>ניתוח אף</option>')
+contact=rep(contact,'פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק את האף ואת הנשימה, נבין מה חשוב לכם, ונסביר בפשטות מה אפשר להשיג.')
+contact=rep(contact,'מה תרצו לשתף','מה חשוב לכם לשתף'); contact=rep(contact,'<option>ניתוח אף</option>','<option selected>ניתוח אף</option>')
 foot=ab(cut(H,'  <footer>','<script>\n(function(){\n  "use strict"'))
 js=H[H.index('<script>\n(function(){\n  "use strict"'):]
 j=js[:js.index('  /* COVERFLOW */')]+cut(js,'  /* BEFORE / AFTER','  /* HERO: keep blurred')
-j=rep(j,'כדי שנחזור אליכם','ונחזור אליך בהקדם'); j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד ניתוח אף באתר ואשמח לתאם פגישת ייעוץ')
+j=rep(j,'כדי שנחזור אליכם','ונחזור אליכם בהקדם'); j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד ניתוח אף באתר ואשמח לתאם פגישת ייעוץ')
 j+='''
 })();
 </script>
@@ -58,13 +58,13 @@ steps=[('nose-step-consult.webp','50% 50%','פגישת ייעוץ','מקשיבי
 rec=[('בימים הראשונים','תחושת גודש, נפיחות וסימנים כחולים סביב העיניים. נחים עם ראש מורם.'),('אחרי כשבוע','מסירים את הסד. הרבה אנשים חוזרים אז לעבודה וללימודים.'),('אחרי כחודש','חזרה הדרגתית לספורט, באישור הרופא. רוב הנפיחות כבר ירדה.'),('עד שנה','הקצה ממשיך להתעדן והתוצאה הסופית מתייצבת.')]
 faq=[('מה ההבדל בין ניתוח אף סגור לפתוח?','בניתוח סגור כל החתכים נמצאים בתוך הנחיריים. בניתוח פתוח מוסיפים חתך קטן בעור שבין הנחיריים, שמאפשר לראות את מבנה האף במלואו. הבחירה תלויה במה שצריך לתקן, ולא בשאלה איזו שיטה טובה יותר.'),
 ('מאיזה גיל אפשר לעבור ניתוח אף?','אחרי שהאף סיים לגדול, בדרך כלל לקראת סוף גיל ההתבגרות. הגיל המדויק משתנה מאדם לאדם ונקבע בבדיקה. מתחת לגיל 18 נדרשת הסכמת הורים.'),
-('האם ניתוח אף כואב?','רוב המנותחים מתארים לחץ וגודש יותר מאשר כאב. בימים הראשונים נעזרים במשככי כאבים, לפי הנחיית הרופא.'),
+('האם ניתוח אף כואב?','רוב המנותחים.ות מתארים.ות לחץ וגודש יותר מאשר כאב. בימים הראשונים נעזרים במשככי כאבים, לפי הנחיית הרופא.'),
 ('מתי רואים את התוצאה הסופית?','שינוי רואים כבר כשמסירים את הסד, אבל האף עדיין נפוח. רוב הנפיחות יורדת בחודשים הראשונים, והקצה ממשיך להתעדן עד שנה, ולעיתים מעט יותר.'),
 ('אפשר לשפר גם את הנשימה באותו ניתוח?','לעיתים כן. אם הבדיקה מראה סטייה של מחיצת האף או היצרות, אפשר לשלב את התיקון בתוכנית הניתוח. לפעמים נדרשת גם בדיקה של רופא אף אוזן גרון.'),
 ('עברתי כבר ניתוח אף ואני לא שלם עם התוצאה. מה עושים?','בדרך כלל ממתינים כשנה מהניתוח הקודם, עד שהרקמות מתייצבות. לאחר מכן בודקים מה השתנה, כמה סחוס נשאר, ומה אפשר לשפר באופן ריאלי.'),
 ('מתי אפשר לחזור להרכיב משקפיים?','משקפיים לוחצים על גשר האף, ולכן בשבועות הראשונים צריך להימנע מכך או להיעזר בפתרון זמני. ההנחיה המדויקת ניתנת בביקורת. עדשות מגע הן לרוב חלופה נוחה.'),
 ('מה הסיכונים בניתוח אף?','כמו בכל ניתוח, ייתכנו דימום, זיהום, תגובה להרדמה, אסימטריה, קושי בנשימה, שינוי בתחושה או צורך בתיקון נוסף. בפגישה עוברים על הכול בפתיחות, לפני שמחליטים.'),
-('כמה עולה ניתוח אף?','המחיר נקבע לפי מורכבות הניתוח, הגישה, משך הניתוח והמקום שבו הוא מתבצע, ולפי השאלה אם מדובר בניתוח ראשון או חוזר. אחרי הבדיקה מקבלים הצעה מסודרת. עלות פגישת הייעוץ מקוזזת אם נסגר ניתוח.')]
+('כמה עולה ניתוח אף?','המחיר נקבע לפי מורכבות הניתוח, הגישה, משך הניתוח והמקום שבו הוא מתבצע, ולפי השאלה אם מדובר בניתוח ראשון או חוזר. אחרי הבדיקה תקבלו הצעה מסודרת.')]
 faq[5]=('עברתי ניתוח אף בעבר והתוצאה מאכזבת. מה עושים?',faq[5][1])
 rev=[('היום הורדתי את הגבס ואני לא יכולה לתאר כמה אני מאושרת. האף יצא עדין, טבעי ומדויק לפנים שלי, בדיוק כמו שדמיינתי.','ל.&nbsp;נחמני','ניתוח אף משולב'),
 ('הגעתי אחרי שנים של אכזבה מניתוח אף קודם, עם לא מעט חששות. כבר מהרגע הראשון הרגשתי שאני בידיים מקצועיות, עם רופא קשוב, סבלני ויסודי.','ל.&nbsp;תייר','תיקון ניתוח אף')]
@@ -75,8 +75,8 @@ main=f'''<main id="top">
       <div class="tp-copy">
         <nav class="tp-crumb" aria-label="מיקום באתר"><a href="../">דף הבית</a><span aria-hidden="true">/</span><a href="../#treatments">הטיפולים</a><span aria-hidden="true">/</span><span aria-current="page">ניתוח אף</span></nav>
         <h1>ניתוח אף</h1>
-        <p class="tp-sub">אף שמתאים לפנים שלך, במראה עדין וטבעי.</p>
-        <p class="tp-lead">האף נמצא במרכז הפנים, ולכן גם שינוי קטן בו מורגש. אצל נשים וגברים כאחד, ד״ר ביאדר מתכנן את הניתוח לפי תווי הפנים, הנשימה ומה שחשוב לך לשמור.</p>
+        <p class="tp-sub">אף שמתאים לפנים שלכם, במראה עדין וטבעי.</p>
+        <p class="tp-lead">האף נמצא במרכז הפנים, ולכן גם שינוי קטן בו מורגש. אצל נשים וגברים כאחד, ד״ר ביאדר מתכנן את הניתוח לפי תווי הפנים, הנשימה ומה שחשוב לכם לשמור.</p>
         <p class="tp-sign"><b>ד״ר ביאדר בלאל</b> מומחה בכירורגיה פלסטית · דירוג 5.0 לפי 222 חוות דעת</p>
       </div>
       <div class="ff nh-film" data-auto><video autoplay muted loop playsinline preload="auto" poster="../../media/nose-film-poster.webp" width="720" height="900" aria-label="ד״ר ביאדר מסביר למטופל על ניתוח אף, מתכונן ומנתח"><source src="../../media/nose-film.mp4" type="video/mp4"></video>{CTL}</div>
@@ -85,7 +85,7 @@ main=f'''<main id="top">
     <section class="section nb" id="before-after"><div class="wrap nb-grid">
       <div class="nb-copy"><div class="nb-head"><h2>ניתוח אף, לפני ואחרי</h2></div><p class="lead">אפשר לגרור את הכפתור לצדדים ולראות את ההבדל. השינוי עדין, והפנים נשארות אותן פנים.</p>
         <div class="nb-ths" role="tablist" aria-label="בחירת זוג תמונות">{thumbs}</div>
-        <p class="nb-note">תמונות של מטופלים של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותו קו עיניים, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p></div>
+        <p class="nb-note">תמונות של מטופלים.ות של ד״ר ביאדר. התמונות יושרו לאותו גודל ולאותו קו עיניים, כדי שההשוואה תהיה הוגנת. התוצאה משתנה מאדם לאדם.</p></div>
       <div class="nb-stage">{''.join(stage(*c,i) for i,c in enumerate(cases))}</div>
     </div></section>
 
@@ -93,12 +93,12 @@ main=f'''<main id="top">
 
     <section class="section np"><div class="wrap np-grid">
       <div class="np-fig">{prof}</div>
-      <div><h2>מה אפשר לשנות בניתוח אף?</h2><p class="lead">ניתוח אף, או רינופלסטיקה, מעצב את העצם ואת הסחוס. לא מחפשים אף מושלם, אלא אף ששייך לפנים שלך.</p>
+      <div><h2>מה אפשר לשנות בניתוח אף?</h2><p class="lead">ניתוח אף, או רינופלסטיקה, מעצב את העצם ואת הסחוס. לא מחפשים אף מושלם, אלא אף ששייך לפנים שלכם.</p>
         <ol class="np-list">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for _,_,a,b in pts)}</ol></div>
     </div></section>
 
     <section class="section nm" id="methods"><div class="wrap">
-      <div class="sec-head center"><h2>ניתוח אף סגור או פתוח?</h2><p class="lead">שתי הגישות טובות. ההבדל הוא במקום החתכים, והבחירה נעשית לפי האף שלך.</p></div>
+      <div class="sec-head center"><h2>ניתוח אף סגור או פתוח?</h2><p class="lead">שתי הגישות טובות. ההבדל הוא במקום החתכים, והבחירה נעשית לפי האף שלכם.</p></div>
       <div class="nm-grid">
         <article><h3>גישה סגורה</h3><p>כל החתכים נמצאים בתוך האף, בלי צלקת חיצונית בין הנחיריים.</p><ul><li>מתאימה להסרת גבנון ולעידון הקצה</li><li>ההחלמה לרוב מהירה יותר</li><li>דורשת מיומנות, כי שדה הראייה מצומצם</li></ul></article>
         <figure class="nm-film"><div class="ff"><video playsinline preload="none" poster="../../img/nose-closed-poster.webp" width="630" height="840" aria-label="ד״ר ביאדר מסביר על ניתוח אף סגור"><source src="../../media/nose-closed.mp4" type="video/mp4"></video>{CTL}</div>
@@ -109,7 +109,7 @@ main=f'''<main id="top">
 
     <section class="section tp-fit"><div class="wrap tp-two">
       <div><h2>למי מתאים ניתוח אף?</h2><p class="lead">לנשים ולגברים שמשהו באף מפריע להם לאורך זמן, במראה, בנשימה או בשניהם.</p></div>
-      <div class="tp-lists"><div><h3>כדאי לשקול ניתוח אם</h3><ul class="yes"><li>גבנון, קצה צנוח או אף רחב מפריעים לך</li><li>יש אסימטריה, מלידה או אחרי חבלה</li><li>הנשימה דרך האף לא נוחה</li><li>ניתוח קודם לא הביא לתוצאה הרצויה</li></ul></div>
+      <div class="tp-lists"><div><h3>כדאי לשקול ניתוח אם</h3><ul class="yes"><li>גבנון, קצה צנוח או אף רחב מפריעים לכם</li><li>יש אסימטריה, מלידה או אחרי חבלה</li><li>הנשימה דרך האף לא נוחה</li><li>ניתוח קודם לא הביא לתוצאה הרצויה</li></ul></div>
       <div><h3>עדיף להמתין אם</h3><ul class="no"><li>האף עדיין גדל</li><li>עברה פחות משנה מניתוח אף קודם</li><li>יש דלקת פעילה או בעיה רפואית לא מאוזנת</li><li>ההחלטה מגיעה מלחץ של מישהו אחר</li></ul></div></div>
     </div></section>
 
@@ -128,12 +128,12 @@ main=f'''<main id="top">
 
     <section class="tp-doc"><div class="wrap tp-dgrid">
       <div class="tp-dimg"><img src="../../img/lift-or.webp" width="1400" height="933" alt="ד״ר ביאדר בלאל בזמן ניתוח" loading="lazy" decoding="async"></div>
-      <div><blockquote>“צריך לעשות את זה בצורה חכמה ומעודנת.”</blockquote><p>כך ד״ר ביאדר מסביר את הגישה שלו תוך כדי ניתוח: להסיר רק מה שצריך, לשמור על התמיכה של האף ועל הנשימה, ולהימנע ממראה מלאכותי. הוא מומחה בכירורגיה פלסטית, עם למעלה מ-12 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית, התחום שעוסק במבנה הפנים.</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div>
+      <div><blockquote>“צריך לעשות את זה בצורה חכמה ומעודנת.”</blockquote><p>כך ד״ר ביאדר מסביר את הגישה שלו תוך כדי ניתוח: להסיר רק מה שצריך, לשמור על התמיכה של האף ועל הנשימה, ולהימנע ממראה מלאכותי. הוא מומחה בכירורגיה פלסטית, עם למעלה מ-13 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית, התחום שעוסק במבנה הפנים.</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div>
     </div></section>
 
-    <section class="section nr"><div class="wrap"><h2>מה מספרים המטופלים</h2><div class="nr-grid">{''.join(f'<figure><blockquote>{q}</blockquote><figcaption><b>{n}</b>{t}</figcaption></figure>' for q,n,t in rev)}</div></div></section>
+    <section class="section nr"><div class="wrap"><h2>מטופלים.ות מספרים.ות</h2><div class="nr-grid">{''.join(f'<figure><blockquote>{q}</blockquote><figcaption><b>{n}</b>{t}</figcaption></figure>' for q,n,t in rev)}</div></div></section>
 
-    <section class="section tp-faq"><div class="wrap tp-two"><div><h2>שאלות נפוצות על ניתוח אף</h2><p class="lead">יש לך שאלה אחרת? <a href="#wa" data-wa>אפשר לכתוב לנו בוואטסאפ</a>.</p></div>
+    <section class="section tp-faq"><div class="wrap tp-two"><div><h2>שאלות נפוצות על ניתוח אף</h2><p class="lead">יש לכם שאלה אחרת? <a href="#wa" data-wa>אפשר לכתוב לנו בוואטסאפ</a>.</p></div>
       <div>{''.join(f'<details{" open" if n==0 else ""}><summary>{q}</summary><p>{x}</p></details>' for n,(q,x) in enumerate(faq))}</div></div></section>
 
     {contact}

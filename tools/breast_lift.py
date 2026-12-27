@@ -10,7 +10,7 @@ if a in H:
     assert H.count(a)==1; H=H.replace(a,'<a href="breast-lift/">הרמת חזה</a>'); open('peach-original/index.html','w',encoding='utf-8',newline='\n' ).write(H)
 home=H.replace('href="breast-lift/"','href="./"')
 def ab(x): 
-    x=x.replace('href="nose-surgery/','href="../nose-surgery/').replace('../img/','../../img/').replace('../media/','../../media/')
+    x=x.replace('href="botox/','href="../botox/').replace('href="nose-surgery/','href="../nose-surgery/').replace('../img/','../../img/').replace('../media/','../../media/')
     return re.sub(r'href="#(?!contact|wa)([\w-]*)"',r'href="../#\1"',x)
 k=home.index('</style>',home.index('LAYOUT CONCEPT')); head=home[:k]
 head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',head)
@@ -19,11 +19,11 @@ assert len(T)<=60 and len(D)<=120,(len(T),len(D))
 head=re.sub(r'<title>.*?</title>',f'<title>{T}</title>\n<meta name="description" content="{D}">',head)
 j=home.index('<main id="top">'); shell=ab(home[k+8:j])
 contact=home[home.index('<section class="section" id="contact"'):]; contact=contact[:contact.index('</section>')+10]
-contact=contact.replace('<h2>נתחיל בשיחה</h2>','<h2>נתחיל בשיחה</h2>').replace('פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק מה מתאים לך, נענה על כל שאלה, ותצאי עם תמונה ברורה. בלי התחייבות ובלי לחץ. עלות הפגישה מקוזזת אם נסגר ניתוח.').replace('מה תרצו לשתף','מה חשוב לך לשתף').replace('<option>ניתוח אף</option>','<option selected>הרמת חזה</option><option>ניתוח אף</option>')
+contact=contact.replace('<h2>נתחיל בשיחה</h2>','<h2>נתחיל בשיחה</h2>').replace('פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק מה מתאים לכם, נענה על כל שאלה, ותצאו עם תמונה ברורה.').replace('מה תרצו לשתף','מה חשוב לכם לשתף').replace('<option>ניתוח אף</option>','<option selected>הרמת חזה</option><option>ניתוח אף</option>')
 foot=ab(home[home.index('  <footer>'):home.index('<script>\n(function(){\n  "use strict"')])
 js=home[home.index('<script>\n(function(){\n  "use strict"'):]
 js1=js[:js.index('  /* COVERFLOW */')]+js[js.index('  /* FORM */'):js.index('  /* HERO: keep blurred')]+'})();\n</script>\n'
-js1=js1.replace('שנחזור אליכם','שנחזור אלייך')
+js1=js1.replace('שנחזור אליכם','שנחזור אליכם')
 js1=js1.replace('היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד הרמת חזה באתר ואשמח לתאם פגישת ייעוץ')
 tail=ab(home[home.index('<button class="a11y-btn"'):])
 
@@ -32,14 +32,14 @@ faq=[('האם הרמת חזה מחייבת שתל?','לא. כשיש מספיק �
 ('אפשר להיניק אחרי הניתוח?','לעיתים קרובות כן, אבל אי אפשר להבטיח. הניתוח עלול לפגוע בחלק מצינוריות החלב. אם מתוכנן היריון בקרוב, לרוב כדאי להמתין עם הניתוח.'),
 ('כמה זמן התוצאה נשמרת?','לאורך שנים, אבל הגוף ממשיך להשתנות. היריון, שינויי משקל וגיל משפיעים גם אחרי ניתוח. משקל יציב וחזייה תומכת עוזרים לשמור על התוצאה.'),
 ('מה הסיכונים בניתוח?','כמו בכל ניתוח, ייתכנו דימום, זיהום, ריפוי איטי של החתכים, שינוי בתחושה בפטמה, אסימטריה או צורך בתיקון. כשמשלבים שתל נוספים גם סיכונים הקשורים אליו. בפגישה עוברים על הכול בפתיחות, לפני שמחליטים.'),
-('כמה עולה ניתוח הרמת חזה?','המחיר נקבע לפי סוג הניתוח, השימוש בשתל, משך הניתוח והמקום שבו הוא מתבצע. אחרי הבדיקה תקבלי הצעה מסודרת. עלות פגישת הייעוץ מקוזזת אם נסגר ניתוח.'),
+('כמה עולה ניתוח הרמת חזה?','המחיר נקבע לפי סוג הניתוח, השימוש בשתל, משך הניתוח והמקום שבו הוא מתבצע. אחרי הבדיקה תקבלו הצעה מסודרת.'),
 ('ומה לגבי גברים?','אצל גברים, חזה בולט או רפוי מטופל לרוב בניתוח אחר, גניקומסטיה. גם כאן מתחילים בבדיקה ובשיחה דיסקרטית.')]
 base='<path d="M22 14C10 78 44 116 80 116s70-38 58-102" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="80" cy="66" r="4" fill="currentColor" opacity=".45"/>'
 g='fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"'
 svg=lambda x:f'<svg viewBox="0 0 160 128" aria-hidden="true">{base}{x}</svg>'
 c=f'<circle cx="80" cy="66" r="17" {g}/>'; l=f'<path d="M80 85V114" {g}/>'; f=f'<path d="M40 97Q80 135 120 97" {g}/>'
 cuts=[('סביב העטרה','לצניחה קלה, במקרים מתאימים.',svg(c)),('סביב העטרה וקו אנכי','לצניחה קלה עד בינונית.',svg(c+l)),('בתוספת קו בקפל התחתון','לצניחה משמעותית או לעודף עור גדול.',svg(c+l+f))]
-steps=[('consult.jpg','62% 72%','פגישת ייעוץ','מקשיבים למה שמפריע לך, בודקים ומתאמים ציפיות.','ד״ר ביאדר בפגישת ייעוץ במרפאה'),
+steps=[('consult.jpg','62% 72%','פגישת ייעוץ','מקשיבים למה שמפריע לכם, בודקים ומתאמים ציפיות.','ד״ר ביאדר בפגישת ייעוץ במרפאה'),
 ('clinic-office.jpg','62% 52%','תכנון אישי','בוחרים יחד שיטה, מיקום חתכים, ושתל רק אם צריך.','ד״ר ביאדר בחדר הייעוץ שלו'),
 ('or-surgeon.jpg','60% 18%','הניתוח','בהרדמה כללית, בדרך כלל כשעתיים.','ד״ר ביאדר בחדר הניתוח'),
 ('portrait.jpg','50% 12%','ליווי והחלמה','ביקורות מסודרות והנחיות ברורות עד ההחלמה.','ד״ר ביאדר מטפל במרפאה')]
@@ -55,7 +55,7 @@ main=f'''<main id="top">
       <div class="tp-copy">
         <nav class="tp-crumb" aria-label="מיקום באתר"><a href="../">דף הבית</a><span aria-hidden="true">/</span><a href="../#t-breast">ניתוחי חזה</a><span aria-hidden="true">/</span><span aria-current="page">הרמת חזה</span></nav>
         <h1>הרמת חזה</h1>
-        <p class="tp-sub">חזה מורם ומעוצב, במראה טבעי שמתאים בדיוק לגוף שלך.</p>
+        <p class="tp-sub">חזה מורם ומעוצב, במראה טבעי שמתאים בדיוק לגוף שלכם.</p>
         <p class="tp-lead">היריון, הנקה, ירידה במשקל או פשוט השנים משנים את החזה. ניתוח הרמת חזה מסיר עודפי עור, מעצב מחדש את הרקמה וממקם את הפטמה גבוה יותר.</p>
         <p class="tp-sign"><b>ד״ר ביאדר בלאל</b> מומחה בכירורגיה פלסטית · דירוג 5.0 לפי 222 חוות דעת</p>
       </div>
@@ -69,20 +69,20 @@ main=f'''<main id="top">
     <section class="section tp-fit"><div class="wrap tp-two">
       <div><h2>למי מתאים ניתוח הרמת חזה?</h2><p class="lead">לא כל שינוי בחזה מצריך ניתוח. אלה הסימנים שכדאי לבדוק יחד.</p></div>
       <div class="tp-lists"><div><h3>כדאי לשקול ניתוח אם</h3><ul class="yes"><li>החזה צנח או איבד מהצורה שלו</li><li>הפטמה פונה כלפי מטה</li><li>יש עודף עור אחרי היריון, הנקה או ירידה במשקל</li><li>המשקל יציב ומצב הבריאות טוב</li></ul></div>
-      <div><h3>עדיף להמתין אם</h3><ul class="no"><li>מתוכנן היריון בקרוב</li><li>ההנקה הסתיימה רק לאחרונה</li><li>את באמצע תהליך ירידה במשקל</li><li>קשה כרגע להפסיק לעשן לקראת הניתוח</li></ul></div></div>
+      <div><h3>עדיף להמתין אם</h3><ul class="no"><li>מתוכנן היריון בקרוב</li><li>ההנקה הסתיימה רק לאחרונה</li><li>תהליך ירידה במשקל עדיין נמשך</li><li>קשה כרגע להפסיק לעשן לקראת הניתוח</li></ul></div></div>
     </div></section>
 
     <section class="section tp-opt"><div class="wrap">
-      <div class="sec-head center"><h2>הרמת חזה עם שתל או בלי?</h2><p class="lead">זו השאלה הנפוצה ביותר. התשובה תלויה בכמות הרקמה הקיימת ובמראה שחשוב לך.</p></div>
+      <div class="sec-head center"><h2>הרמת חזה עם שתל או בלי?</h2><p class="lead">זו השאלה הנפוצה ביותר. התשובה תלויה בכמות הרקמה הקיימת ובמראה שחשוב לכם.</p></div>
       <div class="tp-o3"><article><h3>הרמה ללא שתל</h3><p>כשיש מספיק נפח והחזה רק צנח. מעצבים את הרקמה הקיימת, והמראה נשאר טבעי. הגודל עשוי לקטון מעט.</p></article>
       <article><h3>הרמה עם שתל</h3><p>כשהחזה גם צנח וגם התרוקן. ההרמה מחזירה צורה, והשתל מוסיף מלאות, במידה שמתאימה למבנה הגוף.</p></article>
-      <article><h3>הוצאת שתלים והרמה</h3><p>למי שכבר עברה הגדלה ורוצה להיפרד מהשתלים. מוציאים אותם ומעצבים מחדש את החזה באותו ניתוח, כשהדבר מתאים.</p></article></div>
-      <div class="tp-cuts"><div class="tp-cuth"><h3>איפה יעברו החתכים?</h3><p>ככל שהצניחה קלה יותר, אפשר להסתפק בחתך קטן יותר. בפגישה נראה לך בדיוק מה מתאים.</p></div>{"".join(f'<figure>{s}<figcaption><b>{h}</b>{t}</figcaption></figure>' for h,t,s in cuts)}</div>
+      <article><h3>הוצאת שתלים והרמה</h3><p>למי שעברו הגדלה ורוצים.ות להיפרד מהשתלים. מוציאים אותם ומעצבים מחדש את החזה באותו ניתוח, כשהדבר מתאים.</p></article></div>
+      <div class="tp-cuts"><div class="tp-cuth"><h3>איפה יעברו החתכים?</h3><p>ככל שהצניחה קלה יותר, אפשר להסתפק בחתך קטן יותר. בפגישה נראה לכם בדיוק מה מתאים.</p></div>{"".join(f'<figure>{s}<figcaption><b>{h}</b>{t}</figcaption></figure>' for h,t,s in cuts)}</div>
     </div></section>
 
     <section class="section tp-ba" id="before-after"><div class="wrap tp-bagrid">
       <div><h2>לפני ואחרי הרמת חזה</h2><p class="lead">בהרמה החזה והפטמה עולים אל מעל קו הקפל התחתון, והחלק התחתון מתהדק. הנפח נשאר כמעט אותו דבר, אבל הצורה משתנה.</p>
-      <p class="tp-bat">כל גוף שונה, וגם התוצאה. בפגישת הייעוץ אפשר לבקש לראות דוגמאות, ולהבין מה ריאלי לצפות במקרה שלך.</p><a class="tp-link" href="#contact">לתיאום פגישת ייעוץ</a></div>
+      <p class="tp-bat">כל גוף שונה, וגם התוצאה. בפגישת הייעוץ אפשר לבקש לראות דוגמאות, ולהבין מה ריאלי לצפות במקרה שלכם.</p><a class="tp-link" href="#contact">לתיאום פגישת ייעוץ</a></div>
       <div class="tp-pair"><figure><div class="tp-ov">{before}</div><figcaption>לפני</figcaption></figure><figure><div class="tp-ov">{after}</div><figcaption>אחרי</figcaption></figure><p><i aria-hidden="true"></i>קו הקפל התחתון. איור להמחשה בלבד.</p></div>
     </div></section>
 
@@ -94,7 +94,7 @@ main=f'''<main id="top">
 
     <section class="tp-doc"><div class="wrap tp-dgrid">
       <div class="tp-dimg"><img src="../../img/lift-or.webp" width="1400" height="933" alt="ד״ר ביאדר בלאל בזמן ניתוח" loading="lazy" decoding="async"></div>
-      <div><blockquote>“אין טיפול אחד שמתאים לכולם.”</blockquote><p>ד״ר ביאדר בלאל הוא מומחה בכירורגיה פלסטית, עם למעלה מ-12 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית. לפני שמדברים על ניתוח, הוא רוצה להבין אותך: מה מפריע, מה חשוב לשמור, ועם מה יהיה לך נוח.</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div>
+      <div><blockquote>“אין טיפול אחד שמתאים לכולם.”</blockquote><p>ד״ר ביאדר בלאל הוא מומחה בכירורגיה פלסטית, עם למעלה מ-13 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית. לפני שמדברים על ניתוח, הוא רוצה להבין אתכם: מה מפריע, מה חשוב לשמור, ועם מה יהיה לכם נוח.</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div>
     </div></section>
 
     <section class="section tp-faq"><div class="wrap tp-two"><div><h2>שאלות נפוצות על הרמת חזה</h2><p class="lead">לא מצאת תשובה? <a href="#wa" data-wa>אפשר לכתוב לנו בוואטסאפ</a>.</p></div>
