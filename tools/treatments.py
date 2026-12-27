@@ -175,7 +175,7 @@ P.append(dict(slug='eyelid-surgery',h1='ניתוח עפעפיים והרמת ג�
   way('ההחלמה מניתוח עפעפיים',[('consult','פגישת ייעוץ','מקשיבים, בודקים את העפעפיים, את הגבות ואת בריאות העיניים.'),('mark','סימון ומדידה','מסמנים בישיבה, ומודדים כל צד בנפרד.'),('or','הניתוח','לרוב בהרדמה מקומית, וחוזרים הביתה באותו היום.'),('care','ליווי והחלמה','הוצאת תפרים, ביקורות ומענה לשאלות לאורך הדרך.')],[('בימים הראשונים','נפיחות וסימנים כחולים. קירור עדין וראש מורם עוזרים.'),('אחרי כשבוע','מוציאים את התפרים, כשהם אינם נספגים.'),('אחרי כשבועיים','רוב הנפיחות יורדת, וחוזרים בהדרגה לפעילות מאומצת, באישור הרופא.'),('בחודשים הבאים','הצלקת ממשיכה להתבהר והמבט מתייצב.')]),
   doc('surgery.jpg',1050,700,'50% 50%','ד״ר ביאדר בזמן ניתוח בחדר הניתוח','מחליטים כמה עודפי עור להוציא ובאיזו כיווניות, כדי שזה ייצא אסתטי ויפה.',f'כך ד״ר ביאדר מסביר בסרטון את שלב המדידה. קודם קובעים לאן הגבה צריכה להגיע, ורק אז כמה עור להסיר מהעפעף. ד״ר ביאדר הוא {EXP} ותת-התמחות בכירורגיה קרניופציאלית, התחום שעוסק במבנה הפנים.')],
  fn='ניתוח עפעפיים',faq=[('איך יודעים אם צריך הרמת גבות או ניתוח עפעפיים?','בודקים את גובה הגבה מול עודף העור בעפעף. אם הגבה ירדה, הסרת עור בלבד עלולה לא להספיק. לעיתים משלבים את שני הניתוחים, כמו בסרטון שבעמוד.'),('רואים את הצלקת?','בעפעף העליון החתך עובר בקפל הטבעי, ולכן הוא נוטה להיטמע עם הזמן. בהרמת גבות מיקום החתך תלוי בשיטה, ומסבירים אותו מראש.'),('האם הניתוח כואב?','רוב המטופלים.ות מתארים.ות מתיחות, רגישות ויובש, יותר מאשר כאב. בימים הראשונים נעזרים בטיפות ובמשככי כאבים, לפי ההנחיות.'),('מתי אפשר להרכיב עדשות מגע ולהתאפר?','ממתינים עד שהחתכים מחלימים ומקבלים אישור בביקורת. עד אז משקפיים הם הפתרון הנוח.'),('כמה זמן התוצאה נשמרת?','לרוב לאורך שנים. הפנים ממשיכות להשתנות עם הגיל, ולכן גם העור והגבות יכולים להשתנות בהמשך.'),('קופת החולים משתתפת בעלות?','לפעמים, כשעודף העור מגביל את שדה הראייה. הזכאות תלויה בבדיקות ובאישור הקופה, וכדאי לברר מולה מראש.'),RISK('בניתוח עפעפיים ייתכנו גם יובש בעיניים וקושי זמני בעצימתן, ובמקרים נדירים מאוד פגיעה בראייה.'),PRICE('ניתוח עפעפיים','האזורים המטופלים, השילוב עם הרמת גבות')],
- more=['nose-surgery','ear-pinning','botox']))
+ more=['forehead-lift','facelift','botox']))
 
 # ---------- 2. ears ----------
 P.append(dict(slug='ear-pinning',h1='הצמדת אוזניים',crumb='הצמדת אוזניים',cat=('t-face','פנים וצוואר'),opt='הצמדת אוזניים',
@@ -278,6 +278,8 @@ P.append(dict(slug='liposuction',h1='שאיבת שומן',crumb='שאיבת שו
  fn='שאיבת שומן',faq=[('כמה משקל יורדים בשאיבת שומן?','זו לא שיטה לירידה במשקל. השינוי נראה בצורה ובהיקפים, הרבה יותר מאשר על המשקל.'),('השומן יכול לחזור?','תאי השומן שהוסרו לא חוזרים. אם עולים במשקל, התאים שנשארו יכולים לגדול, גם באזורים אחרים. משקל יציב שומר על התוצאה.'),('מה קורה לעור אחרי השאיבה?','כשהעור אלסטי, הוא מתכווץ אל הצורה החדשה. כשיש עודף עור גדול, שאיבה לבדה עלולה להדגיש אותו, ואז שוקלים גם הסרת עור.'),('אפשר לעשות שאיבת שומן בסנטר?','כן. זה אחד האזורים הנפוצים, אצל נשים וגברים. בודקים קודם אם מדובר בשומן, בעור רפוי או במבנה הסנטר.'),('שאיבת שומן מעלימה צלוליט?','לא. צלוליט קשור למבנה של העור ושל רקמת החיבור, ושאיבת שומן לא נועדה לטפל בו.'),('נשארות צלקות?','הפתחים קטנים, ולרוב ממוקמים במקומות מוצנעים. הסימנים מתבהרים עם הזמן.'),RISK('ייתכנו גם אי-סדירות במשטח העור, הצטברות נוזל, שינוי בתחושה, ובמקרים נדירים קרישי דם או תסחיף שומן.'),PRICE('שאיבת שומן','מספר האזורים, השיטה')],
  more=['tummy-tuck','breast-reduction']))
 
+exec(open('tools/more_treatments.py',encoding='utf-8').read())
+
 # ---------- build ----------
 for p in P:
     s=p['slug']; assert len(p['T'])<=60 and len(p['D'])<=120,(s,len(p['T']),len(p['D']))
@@ -287,6 +289,13 @@ for p in P:
     c=rep(c,'מה תרצו לשתף','מה חשוב לכם לשתף'); c=rep(c,f'<option>{p["opt"]}</option>',f'<option selected>{p["opt"]}</option>')
     j=rep(JS0,'כדי שנחזור אליכם','ונחזור אליכם בהקדם'); j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ',f'היי, הגעתי מעמוד {p["crumb"]} באתר ואשמח לתאם פגישת ייעוץ')
     tall=p.get('tall'); play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>'
+    if p.get('film'):
+        chap=f'''<div class="tc" role="group" aria-label="קפיצה לנושא בסרטון"><p>{p['ftitle']}</p>{''.join(f'<button type="button" data-t="{t}">{play}<span>{l}</span><time>{mmss(t)}</time></button>' for t,l in p['ch'])}</div>'''
+        hero=film(p['film'][0],p['film'][1],True,tall,640 if tall else 720,960,p.get('vtt'))
+    else:
+        chap='<nav class="hz-n" aria-label="בעמוד הזה">'+''.join(f'<a href="{u}">{l}</a>' for u,l in p['nav'])+'</nav>'
+        hero=f'''<div class="hz"><div class="hz-o">{p['hero']}</div><div class="hz-d"><img src="../../img/hero-doctor.webp" width="360" height="360" alt="ד״ר ביאדר בלאל"></div></div>'''
+    facts='' if not p['facts'] else f'''<section class="tp-facts" aria-label="{p.get('fl','הניתוח בקצרה')}"><div class="wrap"><dl>{''.join(f'<div>{i}<dt>{a}</dt><dd>{b}</dd></div>' for i,a,b in p['facts'])}</dl><p>הזמנים משוערים ומשתנים מאדם לאדם.</p></div></section>'''
     main=f'''<main id="top">
     <section class="tp-hero nh"><div class="wrap tp-hgrid">
       <div class="tp-copy">
@@ -294,13 +303,13 @@ for p in P:
         <h1>{p['h1']}</h1>
         <p class="tp-sub">{p['sub']}</p>
         <p class="tp-lead">{p['lead']}</p>
-        <div class="tc" role="group" aria-label="קפיצה לנושא בסרטון"><p>{p['ftitle']}</p>{''.join(f'<button type="button" data-t="{t}">{play}<span>{l}</span><time>{mmss(t)}</time></button>' for t,l in p['ch'])}</div>
+        {chap}
         <p class="tp-sign"><b>ד״ר ביאדר בלאל</b> מומחה בכירורגיה פלסטית · דירוג 5.0 לפי 222 חוות דעת</p>
       </div>
-      {film(p['film'][0],p['film'][1],True,tall,640 if tall else 720,960,p.get('vtt'))}
+      {hero}
     </div></section>
 
-    <section class="tp-facts" aria-label="הניתוח בקצרה"><div class="wrap"><dl>{''.join(f'<div>{i}<dt>{a}</dt><dd>{b}</dd></div>' for i,a,b in p['facts'])}</dl><p>הזמנים משוערים ומשתנים מאדם לאדם.</p></div></section>
+    {facts}
 
     '''+'\n\n    '.join(p['body'])+f'''
 
@@ -313,11 +322,12 @@ for p in P:
 
 '''
     plain=lambda x:re.sub(r'<[^>]+>','',x)
-    ld=[{"@context":"https://schema.org","@type":"MedicalProcedure","name":p['h1'],"alternateName":p['en'],"procedureType":"https://schema.org/SurgicalProcedure","bodyLocation":p['loc'],"description":p['D']},
+    ld=[{"@context":"https://schema.org","@type":"MedicalProcedure","name":p['h1'],"alternateName":p['en'],"procedureType":"https://schema.org/"+p.get("proc","SurgicalProcedure"),"bodyLocation":p['loc'],"description":p['D']},
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":plain(x)}} for q,x in p['faq']]}]
     o=ab(hd)+CSS+'</style>\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'+ab(SHELL)+main+ab(FOOT)+j+ab(TAIL)
     d='peach-original/'+s; os.makedirs(d,exist_ok=True); open(d+'/index.html','w',encoding='utf-8',newline='\n').write(o)
     miss=[u for u in set(re.findall(r'(?:src|poster)="(\.\./[^"]+)"',o)) if not os.path.exists(os.path.join(d,u))]
     imgs=re.findall(r'<img src="([^"]+)"',main); dup={u for u in imgs if imgs.count(u)>1}
     links=[u for u in set(re.findall(r'href="(\.\./[\w-]+/)',o)) if not os.path.exists(os.path.join(d,u,'index.html'))]
-    print(s,'words',len(plain(main).split()),'missing',miss,'dup',dup,'badlinks',links,'emdash','—' in main)
+    dead=[a for a in set(re.findall(r'href="#([\w-]+)"',main)) if a!='wa' and f'id="{a}"' not in o]
+    print(s,'dead',dead,'words',len(plain(main).split()),'missing',miss,'dup',dup,'badlinks',links,'emdash','—' in main)

@@ -1,6 +1,6 @@
 # every page folder under peach-original/. Add a new page here and all the generators link to it correctly.
 import re
-PAGES=('breast-lift','breast-augmentation','breast-reduction','nose-surgery','eyelid-surgery','ear-pinning','tummy-tuck','liposuction','botox','privacy')
+PAGES=('breast-lift','breast-augmentation','breast-reduction','nose-surgery','eyelid-surgery','ear-pinning','tummy-tuck','liposuction','facelift','forehead-lift','chin-surgery','buttock-lift','thigh-lift','mommy-makeover','post-weight-loss','cleft-lip-palate','congenital','hyperhidrosis','botox','privacy')
 def rel(x,me,keep=()):
     """home-page markup -> markup for the page in folder `me`; `keep` = ids that exist on that page"""
     x=x.replace(f'href="{me}/"','href="./"').replace(f'href="{me}/#','href="#@')
