@@ -1,3 +1,4 @@
+from links import rel
 import re,json,os,sys
 from PIL import Image
 # run from the repo root: python -X utf8 tools/breast_lift.py [scratch dir with source photos]
@@ -9,9 +10,7 @@ a='<a href="#t-breast">הרמת חזה</a>'
 if a in H:
     assert H.count(a)==1; H=H.replace(a,'<a href="breast-lift/">הרמת חזה</a>'); open('peach-original/index.html','w',encoding='utf-8',newline='\n' ).write(H)
 home=H.replace('href="breast-lift/"','href="./"')
-def ab(x): 
-    x=x.replace('href="botox/','href="../botox/').replace('href="nose-surgery/','href="../nose-surgery/').replace('../img/','../../img/').replace('../media/','../../media/')
-    return re.sub(r'href="#(?!contact|wa)([\w-]*)"',r'href="../#\1"',x)
+def ab(x): return rel(x,'breast-lift',())
 k=home.index('</style>',home.index('LAYOUT CONCEPT')); head=home[:k]
 head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',head)
 T='ניתוח הרמת חזה | ד״ר ביאדר בלאל, כירורג פלסטי'; D='ניתוח הרמת חזה אצל ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית בתל אביב: עם שתל או בלי, צלקות, החלמה ומחיר.'
@@ -22,7 +21,7 @@ contact=home[home.index('<section class="section" id="contact"'):]; contact=cont
 contact=contact.replace('<h2>נתחיל בשיחה</h2>','<h2>נתחיל בשיחה</h2>').replace('פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק מה מתאים לכם, נענה על כל שאלה, ותצאו עם תמונה ברורה.').replace('מה תרצו לשתף','מה חשוב לכם לשתף').replace('<option>ניתוח אף</option>','<option selected>הרמת חזה</option><option>ניתוח אף</option>')
 foot=ab(home[home.index('  <footer>'):home.index('<script>\n(function(){\n  "use strict"')])
 js=home[home.index('<script>\n(function(){\n  "use strict"'):]
-js1=js[:js.index('  /* COVERFLOW */')]+js[js.index('  /* FORM */'):js.index('  /* HERO: keep blurred')]+'})();\n</script>\n'
+js1=js[:js.index('  /* COVERFLOW */')]+js[js.index('  /* films play inside'):js.index('  /* HERO: keep blurred')]+'})();\n</script>\n'
 js1=js1.replace('שנחזור אליכם','שנחזור אליכם')
 js1=js1.replace('היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד הרמת חזה באתר ואשמח לתאם פגישת ייעוץ')
 tail=ab(home[home.index('<button class="a11y-btn"'):])
@@ -34,6 +33,7 @@ faq=[('האם הרמת חזה מחייבת שתל?','לא. כשיש מספיק �
 ('מה הסיכונים בניתוח?','כמו בכל ניתוח, ייתכנו דימום, זיהום, ריפוי איטי של החתכים, שינוי בתחושה בפטמה, אסימטריה או צורך בתיקון. כשמשלבים שתל נוספים גם סיכונים הקשורים אליו. בפגישה עוברים על הכול בפתיחות, לפני שמחליטים.'),
 ('כמה עולה ניתוח הרמת חזה?','המחיר נקבע לפי סוג הניתוח, השימוש בשתל, משך הניתוח והמקום שבו הוא מתבצע. אחרי הבדיקה תקבלו הצעה מסודרת.'),
 ('ומה לגבי גברים?','אצל גברים, חזה בולט או רפוי מטופל לרוב בניתוח אחר, גניקומסטיה. גם כאן מתחילים בבדיקה ובשיחה דיסקרטית.')]
+CTL=re.search(r"\nCTL='(.*?)'\n",open('tools/nose_surgery.py',encoding='utf-8').read()).group(1)
 base='<path d="M22 14C10 78 44 116 80 116s70-38 58-102" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="80" cy="66" r="4" fill="currentColor" opacity=".45"/>'
 g='fill="none" stroke="#B98A34" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"'
 svg=lambda x:f'<svg viewBox="0 0 160 128" aria-hidden="true">{base}{x}</svg>'
@@ -79,6 +79,10 @@ main=f'''<main id="top">
       <article><h3>הוצאת שתלים והרמה</h3><p>למי שעברו הגדלה ורוצים.ות להיפרד מהשתלים. מוציאים אותם ומעצבים מחדש את החזה באותו ניתוח, כשהדבר מתאים.</p></article></div>
       <div class="tp-cuts"><div class="tp-cuth"><h3>איפה יעברו החתכים?</h3><p>ככל שהצניחה קלה יותר, אפשר להסתפק בחתך קטן יותר. בפגישה נראה לכם בדיוק מה מתאים.</p></div>{"".join(f'<figure>{s}<figcaption><b>{h}</b>{t}</figcaption></figure>' for h,t,s in cuts)}</div>
     </div></section>
+
+    <section class="section tv" id="film"><div class="wrap tp-bagrid"><div><h2>ד״ר ביאדר מסביר: הרמה, שתל או שניהם</h2><p class="lead">בסרטון קצר, ד״ר ביאדר מתאר שלושה מצבים ואת הניתוח שמתאים לכל אחד.</p>
+      <ul><li><b>החזה צנח, והנפח מספיק.</b> הרמה לבדה יכולה לתת תוצאה יפה.</li><li><b>החזה צנח והתרוקן.</b> משלבים הרמה עם שתל.</li><li><b>החזה קטן ולא צנח.</b> כאן מדובר ב<a class="tp-link" style="margin:0;padding:0" href="../breast-augmentation/">הגדלת חזה</a>.</li></ul></div>
+      <div class="ff"><video playsinline preload="none" poster="../../media/dr-breast.webp" width="720" height="960" aria-label="ד״ר ביאדר מסביר מתי מתאימה הרמת חזה ומתי משלבים שתל"><source src="../../media/dr-breast.mp4" type="video/mp4"><track kind="captions" srclang="he" label="עברית" src="../../media/dr-breast.vtt" default></video>{CTL}</div></div></section>
 
     <section class="section tp-ba" id="before-after"><div class="wrap tp-bagrid">
       <div><h2>לפני ואחרי הרמת חזה</h2><p class="lead">בהרמה החזה והפטמה עולים אל מעל קו הקפל התחתון, והחלק התחתון מתהדק. הנפח נשאר כמעט אותו דבר, אבל הצורה משתנה.</p>
@@ -143,7 +147,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .tp-cuts figure{margin:0;text-align:center}.tp-cuts svg{width:150px;max-width:100%;color:var(--mauve-deep)}
 .tp-cuts figcaption{font-size:.98rem;line-height:1.45;color:var(--muted)}.tp-cuts figcaption b{display:block;color:var(--ink)}
 .tp-steps{position:relative;isolation:isolate;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,38px);text-align:center}
-.tp-ba{background:var(--surface)}
+.tp-ba{background:var(--surface);padding-top:0}
 .tp-bagrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
 .tp-ba .lead{margin-top:.9rem;text-wrap:pretty}.tp-bat{margin-top:.9rem;color:var(--muted);font-size:1.06rem;line-height:1.7;max-width:50ch;text-wrap:pretty}
 .tp-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem clamp(30px,4vw,60px);max-width:540px;width:100%;margin-inline:auto}
@@ -202,9 +206,16 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
   .tp-cta .btn{width:100%;justify-content:center}.tp-cta{justify-content:center}
 }
 '''
+FCSS='''
+/* the doctor's film */
+.tv{background:var(--surface)}.tv .ff{width:min(100%,340px);aspect-ratio:3/4;margin:12px auto 44px}
+.tv ul{list-style:none;margin:1.3rem 0 0;padding:0}.tv li{padding:.8rem 0;border-top:1px solid var(--line);font-size:1.06rem;line-height:1.55;color:var(--muted)}.tv li b{color:var(--ink)}.tv .lead{margin-top:.9rem}
+.ff video::cue{font:600 1rem/1.4 var(--font-body);color:#fff;background:rgba(43,28,20,.72)}
+@media (max-width:980px){.tv .ff{width:min(72vw,320px)}}
+'''
 ld=[{"@context":"https://schema.org","@type":"MedicalProcedure","name":"ניתוח הרמת חזה","alternateName":"Mastopexy","procedureType":"https://schema.org/SurgicalProcedure","bodyLocation":"חזה","description":D},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":x}} for q,x in faq]}]
-o=ab(head)+css+'</style>\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'+shell+main+foot+js1+tail
+o=ab(head)+css+FCSS+'</style>\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'+shell+main+foot+js1+tail
 if S: Image.open(S+'/comp/or2.jpg').convert('RGB').resize((1400,933),Image.LANCZOS).save('img/lift-or.webp',quality=84,method=6)
 o=o.replace('href="privacy/"','href="../privacy/"')
 os.makedirs('peach-original/breast-lift',exist_ok=True); open('peach-original/breast-lift/index.html','w',encoding='utf-8',newline='\n').write(o)

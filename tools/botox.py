@@ -1,14 +1,11 @@
 # run from the repo root: python -X utf8 tools/botox.py   (rerun after any change to the home header/menu/footer/CSS)
+from links import rel
 import re,json,os
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 base_css=re.search(r"\ncss='''(.*?)'''",open('tools/breast_lift.py',encoding='utf-8').read(),re.S).group(1)
 step_css='\n'.join(l for l in open('tools/nose_surgery.py',encoding='utf-8').read().split('\n') if l.startswith(('.tp-way .tp-steps::before','@keyframes npLight')))
 step_mob=next(l for l in open('tools/nose_surgery.py',encoding='utf-8').read().split('\n') if l.startswith('  .tp-way .tp-steps::before'))
-def ab(x):
-    x=x.replace('href="botox/"','href="./"').replace('href="botox/#','href="#')
-    for p in('breast-lift','nose-surgery','privacy'): x=x.replace(f'href="{p}/',f'href="../{p}/')
-    x=x.replace('../img/','../../img/').replace('../media/','../../media/')
-    return re.sub(r'href="#(?!contact|wa|fillers|plan|areas)([\w-]*)"',r'href="../#\1"',x)
+def ab(x): return rel(x,'botox',('fillers', 'plan', 'areas'))
 def cut(s,a,b): i=s.index(a); return s[i:s.index(b,i)]
 def rep(s,a,b): assert a in s,a; return s.replace(a,b)
 T='בוטוקס במצח ובצידי העיניים וחומרי מילוי | ד״ר ביאדר'; D='בוטוקס במצח, בין הגבות ובצידי העיניים וחומרי מילוי לפנים, אצל ד״ר ביאדר, מומחה בכירורגיה פלסטית בתל אביב.'
@@ -22,10 +19,11 @@ contact=rep(contact,'פגישת ייעוץ היא הצעד הראשון. נכי�
 contact=rep(contact,'<option>אסתטיקה והזרקות</option>','<option selected>אסתטיקה והזרקות</option>')
 foot=ab(cut(H,'  <footer>','<script>\n(function(){\n  "use strict"'))
 js=H[H.index('<script>\n(function(){\n  "use strict"'):]
-j=js[:js.index('  /* COVERFLOW */')]+cut(js,'  /* FORM */','  /* HERO: keep blurred')+'})();\n</script>\n'
+j=js[:js.index('  /* COVERFLOW */')]+cut(js,'  /* films play inside','  /* HERO: keep blurred')+'})();\n</script>\n'
 j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ','היי, הגעתי מעמוד הבוטוקס באתר ואשמח לתאם פגישת ייעוץ')
 tail=ab(H[H.index('<button class="a11y-btn"'):])
 
+CTL=re.search(r"\nCTL='(.*?)'\n",open('tools/nose_surgery.py',encoding='utf-8').read()).group(1)
 ic=lambda p:f'<svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
 facts=[(ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>'),'משך הטיפול','10 עד 20 דקות'),
 (ic('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.300 16.300l2.1 2.1M5.6 18.400l2.1-2.1M16.300 7.700l2.1-2.1"/><circle cx="12" cy="12" r="3.200"/>'),'תחילת השפעה','3 עד 7 ימים'),
@@ -99,6 +97,8 @@ main=f'''<main id="top">
         <div><h2>חומרי מילוי, נפח במראה טבעי</h2><p class="lead">חומרי מילוי משחזרים נפח, מטשטשים קפלים ומעניקים לעור מראה רענן. הם גמישים וסופחים נוזלים, ולכן אפשר לעצב איתם את הפנים בעדינות.</p>
           <p class="bx-p">הנפוצים שבהם מבוססים על חומצה היאלורונית. לאזורים עמוקים מתאים לפעמים חומר סמיך יותר, קלציום הידרוקסיאפטיט. במרפאה של ד״ר ביאדר משתמשים רק בחומרים מאושרים, של חברות מובילות בארץ ובעולם.</p></div>
       </div>
+      <div class="bx-film"><div class="ff"><video playsinline preload="none" poster="../../media/dr-fillers.webp" width="640" height="960" aria-label="ד״ר ביאדר מסביר על סוגי חומרי המילוי ועל האזור שמתאים לכל אחד"><source src="../../media/dr-fillers.mp4" type="video/mp4"></video>{CTL}</div>
+        <div><h3>ד״ר ביאדר פותח את המגירה</h3><p class="bx-p">פחות משתי דקות, והסבר פשוט: איזה חומר מתאים לכל אזור, ולמה.</p><ul><li><b>לחיים וקו הלסת.</b> חומר סמיך, בעומק ובכמות קטנה, להרמה עדינה.</li><li><b>קפלים ליד הפה.</b> חומר רך יותר, שמתאים לאזורים שזזים.</li><li><b>מתחת לעיניים.</b> טיפות עדינות, במטרה להימנע מנפיחות.</li><li><b>איכות העור.</b> נקודות קטנות ושטחיות, לזוהר ולמרקם.</li></ul></div></div>
       <h3 class="bx-h">העומק קובע את התוצאה</h3>
       <div class="bx-depth">{''.join(f'<article>{depth(y,ry)}<h4>{h}</h4><p>{t}</p></article>' for h,t,y,ry in depths)}</div>
       <h3 class="bx-h">באילו אזורים מטפלים?</h3>
@@ -136,6 +136,9 @@ main=f'''<main id="top">
 '''
 css=base_css+step_css+'''
 /* ===== botox page ===== */
+.bx-film{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:center;margin-top:clamp(56px,7vw,96px)}.bx-film .ff{width:min(100%,320px);aspect-ratio:2/3;margin:12px auto 40px}.bx-film h3{font-size:clamp(1.6rem,2.4vw,2rem);line-height:1.2}
+.bx-film ul{list-style:none;margin:1.2rem 0 0;padding:0}.bx-film li{padding:.75rem 0;border-top:1px solid var(--line);font-size:1.06rem;line-height:1.55;color:var(--muted)}.bx-film li b{color:var(--ink)}
+@media (max-width:980px){.bx-film{grid-template-columns:1fr}.bx-film .ff{width:min(66vw,280px)}}
 .bx-hero .tp-copy h1{font-size:clamp(2.3rem,4.7vw,4rem);line-height:1.08;text-wrap:balance}
 .bx-hero .tp-sub{max-width:32ch}
 .bx-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:center}

@@ -1,12 +1,10 @@
 # run from the repo root: python -X utf8 tools/nose_surgery.py   (rerun after any change to the home header/menu/CSS)
+from links import rel
 import re,json,os
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 SRC=open('tools/breast_lift.py',encoding='utf-8').read()
 base_css=re.search(r"\ncss='''(.*?)'''",SRC,re.S).group(1)
-def ab(x):
-    x=x.replace('href="botox/','href="../botox/').replace('href="breast-lift/','href="../breast-lift/').replace('href="nose-surgery/"','href="./"').replace('href="nose-surgery/#','href="#')
-    x=x.replace('../img/','../../img/').replace('../media/','../../media/')
-    return re.sub(r'href="#(?!contact|wa|methods)([\w-]*)"',r'href="../#\1"',x)
+def ab(x): return rel(x,'nose-surgery',('methods',))
 def cut(s,a,b): i=s.index(a); return s[i:s.index(b,i)]
 k=H.index('</style>',H.index('LAYOUT CONCEPT')); head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',H[:k])
 T='ניתוח אף בתל אביב | ד״ר ביאדר בלאל, כירורג פלסטי'; D='ניתוח אף אצל ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית: לפני ואחרי, גישה סגורה ופתוחה, החלמה ותיקון ניתוח קודם.'

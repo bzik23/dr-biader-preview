@@ -1,11 +1,9 @@
+from links import rel
 # run from the repo root: python -X utf8 tools/privacy.py   (rerun after any change to the home header/menu/footer/CSS)
 import re,os
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 base_css=re.search(r"\ncss='''(.*?)'''",open('tools/breast_lift.py',encoding='utf-8').read(),re.S).group(1)
-def ab(x):
-    x=x.replace('href="botox/','href="../botox/').replace('href="breast-lift/','href="../breast-lift/').replace('href="nose-surgery/','href="../nose-surgery/').replace('href="privacy/"','href="./"')
-    x=x.replace('../img/','../../img/').replace('../media/','../../media/')
-    return re.sub(r'href="#(?!wa|")([\w-]+)"',r'href="../#\1"',x)
+def ab(x): return rel(x,'privacy',())
 def cut(s,a,b): i=s.index(a); return s[i:s.index(b,i)]
 T='מדיניות פרטיות | ד״ר ביאדר בלאל, כירורג פלסטי'; D='איזה מידע נאסף באתר של ד״ר ביאדר בלאל, למה הוא משמש, למי הוא עשוי לעבור ואיך אפשר לעיין בו או לתקן אותו.'
 assert len(T)<=60 and len(D)<=120,(len(T),len(D))
