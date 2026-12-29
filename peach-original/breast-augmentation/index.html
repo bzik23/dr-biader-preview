@@ -1123,6 +1123,36 @@ html.a11y-still .hero-logo img{opacity:1!important}
 @media (hover:none),(max-width:980px){.tcat--x::after{background:linear-gradient(to top,rgba(43,28,20,.9),rgba(43,28,20,.62) 45%,rgba(43,28,20,0) 85%)}.tcat--x .tcat-sub{display:none}.tcat--x .tcat-list{grid-template-rows:1fr;opacity:1;width:100%}.tcat--x .tcat-list-in{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.3rem}.tcat--x .tcat-list li{display:none}.tcat--x .tcat-list li:has(a){display:block;border:0;padding:0;opacity:1;transform:none}.tcat--x .tcat-list a{display:flex;align-items:center;min-height:44px;font-size:1rem}}
 @media (hover:none),(max-width:980px){#t-body{aspect-ratio:16/12}#t-body::after{background:linear-gradient(to top,rgba(43,28,20,.9),rgba(43,28,20,.68) 55%,rgba(43,28,20,.5) 82%,rgba(43,28,20,.12))}}
 .tcat{scroll-margin-top:110px}
+/* ===== mobile treatment cards (29/12): clean picture with the field name; a tap opens the list below the picture ===== */
+.tc-tog{display:none}
+@media (max-width:760px){
+  .treat-gallery{grid-template-columns:1fr;gap:12px;padding-inline:14px}
+  .treat-gallery .tcat:hover>img{transform:none}
+  #treatments{padding-bottom:36px}
+  .treat-gallery .tcat,.treat-gallery #t-body{display:grid;grid-template-columns:100%;aspect-ratio:auto;background:var(--surface);border-radius:18px;transform:none}
+  .treat-gallery .tcat>img{position:relative;inset:auto;grid-area:1/1;height:auto;aspect-ratio:16/10}
+  .treat-gallery .tcat::after,.treat-gallery #t-body::after{position:relative;inset:auto;grid-area:1/1;background:linear-gradient(to top,rgba(43,28,20,.74),rgba(43,28,20,.42) 20%,rgba(43,28,20,.14) 38%,rgba(43,28,20,0) 56%)}
+  .treat-gallery .tcat-label{display:contents}
+  .treat-gallery .tcat-label h3{grid-area:1/1;align-self:end;z-index:2;margin:0;padding:0 1.2rem 1.25rem 4.8rem;text-align:start;color:#fff;font-size:1.5rem;line-height:1.2;pointer-events:none}
+  .treat-gallery .tcat .tcat-sub{display:none}
+  .treat-gallery .tc-tog,.treat-gallery #t-nose .t-arrow{display:grid;grid-area:1/1;z-index:3;margin:0;opacity:1}
+  .treat-gallery .tc-tog{width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;place-items:end;-webkit-tap-highlight-color:transparent}
+  .treat-gallery .tc-ic,.treat-gallery #t-nose .t-arrow{place-items:center;align-self:end;justify-self:end;width:40px;height:40px;margin:0 0 .95rem 1.1rem;border-radius:50%;background:rgba(255,250,245,.92);color:var(--mauve-deep);font-size:1.1rem;transform:none}
+  .treat-gallery .tc-ic{display:grid;transition:background .3s,color .3s}
+  .tc-ic svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .tcat.open .tc-ic{background:var(--mauve-deep);color:#fff}
+  .tcat.open .tc-ic svg{transform:rotate(180deg)}
+  .tc-tog:focus-visible{outline:3px solid #C29A4A;outline-offset:-5px;border-radius:18px}
+  .treat-gallery .tcat--x .tcat-list{grid-area:2/1;grid-template-rows:0fr;opacity:1;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+  .treat-gallery .tcat--x.open .tcat-list{grid-template-rows:1fr;visibility:visible}
+  .treat-gallery .tcat--x .tcat-list-in{display:block;padding:0 1.2rem}
+  .treat-gallery .tcat--x .tcat-list li:has(a){border-top:1px solid var(--line)}
+  .treat-gallery .tcat--x .tcat-list li:first-child,.treat-gallery .tcat--x .tcat-list .tcat-group+li{border-top:0}
+  .treat-gallery .tcat--x .tcat-list .tcat-group{display:block;opacity:1;transform:none;padding:1rem 0 .1rem;color:#8A6A24;font-size:.84rem;letter-spacing:.04em;text-align:start}
+  .treat-gallery .tcat--x .tcat-list a{justify-content:space-between;gap:1rem;min-height:50px;color:var(--ink);font-size:1.06rem;text-align:start;text-decoration:none}
+  .treat-gallery .tcat--x .tcat-list a::after{content:"←";color:#C29A4A;flex:0 0 auto}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.treat-gallery .tcat--x .tcat-list,.tc-ic svg{transition:none}}
 .tcat:target{outline:3px solid #C29A4A;outline-offset:-3px}
 .m-tr{border-bottom:1px solid var(--line)}
 .m-tr>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-family:var(--font-display);font-size:1.7rem;font-weight:700;padding:.5rem 0}
@@ -1690,6 +1720,20 @@ main [id]{scroll-margin-top:80px}
     msg.textContent="תודה "+name+", הפנייה נקלטה. ניצור קשר בהקדם לתיאום פגישת הייעוץ.";
     this.reset();
   });
+
+  /* mobile treatment cards: one open at a time; a link to #t-... opens its card */
+  (function(){
+    var cards=document.querySelectorAll(".tcat--x");if(!cards.length)return;
+    function set(c,on){c.classList.toggle("open",on);c.querySelector(".tc-tog").setAttribute("aria-expanded",on);}
+    function only(c){cards.forEach(function(o){if(o!==c)set(o,false);});}
+    cards.forEach(function(c){c.querySelector(".tc-tog").addEventListener("click",function(){
+      var on=!c.classList.contains("open"),y=c.getBoundingClientRect().top;only(c);set(c,on);
+      /* a taller card closing above must not pull the tapped one off screen */
+      var t0=performance.now();(function keep(){var d=c.getBoundingClientRect().top-y;if(Math.abs(d)>.5)window.scrollBy({top:d,behavior:"instant"});if(performance.now()-t0<450)requestAnimationFrame(keep);})();
+    });});
+    function hash(){var c=/^#t-\w+$/.test(location.hash)&&document.querySelector(location.hash);if(c&&c.classList.contains("tcat--x")){only(c);set(c,true);}}
+    addEventListener("hashchange",hash);hash();
+  })();
 
   /* mobile hero: header logo appears once the large logo has scrolled away */
   (function(){
