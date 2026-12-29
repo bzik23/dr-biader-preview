@@ -940,10 +940,13 @@ html.a11y-still .hero-id{opacity:1!important}
   #hero{display:block;min-height:0;padding-bottom:0}
   #hero .hero-panels{inset:0 0 auto;height:100vh;height:100svh}
   #hero .hero-panels::after{background:
-    radial-gradient(75% 38% at 50% 47%,rgba(var(--scrim-rgb),.66) 0%,rgba(var(--scrim-rgb),.38) 55%,rgba(var(--scrim-rgb),0) 100%),
+    radial-gradient(75% 38% at 50% 54%,rgba(var(--scrim-rgb),.66) 0%,rgba(var(--scrim-rgb),.38) 55%,rgba(var(--scrim-rgb),0) 100%),
     linear-gradient(to bottom,rgba(var(--scrim-rgb),.42),rgba(var(--scrim-rgb),.3) 60%,rgba(var(--scrim-rgb),.55) 100%)}
-  .hero-logo{position:relative;z-index:2;display:grid;place-items:center;height:100vh;height:100svh;padding-bottom:6svh}
+  .hero-logo{position:relative;z-index:2;display:grid;place-items:center;height:100vh;height:100svh;padding-top:8svh}
   .hero-logo img{width:min(62vw,300px);height:auto;filter:drop-shadow(0 0 10px rgba(var(--scrim-rgb),.9));opacity:0;animation:sgFade 1.4s cubic-bezier(.22,.8,.24,1) .2s forwards}
+  .hero-logo img{grid-area:1/1}
+  /* second copy shows only the PLASTIC SURGEON line, a touch deeper and thicker */
+  .hero-logo .hl-sub{clip-path:inset(93% -2px -2px -2px);filter:brightness(.8) drop-shadow(.35px 0 0 #94722F)}
   #hero .hero-cue{top:0;bottom:auto;height:calc(100svh - 18px);align-items:flex-end;color:var(--ink)}
   #hero .hero-quote{border:0;padding:0}
   #hero .hero-inner{padding-block:3.4rem 3.2rem;background:var(--bg)}
