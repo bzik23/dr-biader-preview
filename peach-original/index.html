@@ -931,6 +931,28 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.hero-id{opacity:1;animation:none}}
 html.a11y-still .hero-id{opacity:1!important}
 
+/* ===== mobile hero (29/12): the logo alone over the film; name, headline, quote and rating follow right below it ===== */
+.hero-logo{display:none}
+@media (max-width:980px){
+  #hero{display:block;min-height:0;padding-bottom:0}
+  #hero .hero-panels{inset:0 0 auto;height:100vh;height:100svh}
+  #hero .hero-panels::after{background:
+    radial-gradient(75% 38% at 50% 47%,rgba(var(--scrim-rgb),.66) 0%,rgba(var(--scrim-rgb),.38) 55%,rgba(var(--scrim-rgb),0) 100%),
+    linear-gradient(to bottom,rgba(var(--scrim-rgb),.42),rgba(var(--scrim-rgb),.3) 60%,rgba(var(--scrim-rgb),.55) 100%)}
+  .hero-logo{position:relative;z-index:2;display:grid;place-items:center;height:100vh;height:100svh;padding-bottom:6svh}
+  .hero-logo img{width:min(62vw,300px);height:auto;filter:drop-shadow(0 0 10px rgba(var(--scrim-rgb),.9));opacity:0;animation:sgFade 1.4s cubic-bezier(.22,.8,.24,1) .2s forwards}
+  #hero .hero-cue{top:0;bottom:auto;height:calc(100svh - 18px);align-items:flex-end;color:var(--ink)}
+  #hero .hero-quote{border:0;padding:0}
+  #hero .hero-inner{padding-block:3.4rem 3.2rem;background:var(--bg)}
+  /* the header logo steps aside while the large one is on screen */
+  #hdr .brand{transition:opacity .35s,visibility .35s}
+  body:has(#hero) #hdr.at-hero .brand{opacity:0;visibility:hidden}
+  body:has(#hero) #hdr.at-hero{background:transparent;border-color:transparent;backdrop-filter:none}
+  body:has(#hero) #hdr.at-hero .icon-btn{background:rgba(var(--scrim-rgb),.6)}
+}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){.hero-logo img{opacity:1;animation:none}}
+html.a11y-still .hero-logo img{opacity:1!important}
+
 /* ===== header actions (25/12): larger, one family of 48px pills ===== */
 #hdr .nav-right{gap:.8rem}
 #hdr .hdr-phone{height:48px;padding:0 .5rem 0 1.15rem;gap:.65rem;border:1px solid var(--line);border-radius:99px;
@@ -1179,7 +1201,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
 <div id="app">
   <!-- HEADER -->
   <div class="pal-toast" id="palToast" role="status" aria-live="polite"></div>
-  <header id="hdr">
+  <header id="hdr" class="at-hero">
     <div class="wrap nav">
       <a href="#top" class="brand" aria-label="ד״ר ביאדר בלאל, דף הבית">
         <img class="brand-logo" src="../img/logo-h.png" alt="Dr. Biader, Plastic Surgeon - ד״ר ביאדר בלאל" width="543" height="120">
@@ -1232,6 +1254,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
           <video class="hero-fg" autoplay muted loop playsinline preload="auto" poster="../media/panel-poster.jpg" tabindex="-1"><source src="../media/panel-mid.mp4" type="video/mp4"></video>
         </div>
       </div>
+      <div class="hero-logo"><img src="../img/logo-stacked.png" alt="Dr. Biader, Plastic Surgeon" width="473" height="400"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div class="hero-id"><span class="hero-name">ד״ר ביאדר בלאל</span><span class="hero-spec"><span class="hs-sr">מומחה בכירורגיה פלסטית, משחזרת וקרניופציאלית</span><span aria-hidden="true"><span class="wv"><i style="--i:0">מ</i><i style="--i:1">ו</i><i style="--i:2">מ</i><i style="--i:3">ח</i><i style="--i:4">ה</i></span> <span class="wv"><i style="--i:6">ב</i><i style="--i:7">כ</i><i style="--i:8">י</i><i style="--i:9">ר</i><i style="--i:10">ו</i><i style="--i:11">ר</i><i style="--i:12">ג</i><i style="--i:13">י</i><i style="--i:14">ה</i></span> <span class="wv"><i style="--i:16">פ</i><i style="--i:17">ל</i><i style="--i:18">ס</i><i style="--i:19">ט</i><i style="--i:20">י</i><i style="--i:21">ת</i><i style="--i:22">,</i></span> <span class="wv"><i style="--i:24">מ</i><i style="--i:25">ש</i><i style="--i:26">ח</i><i style="--i:27">ז</i><i style="--i:28">ר</i><i style="--i:29">ת</i></span> <span class="wv"><i style="--i:31">ו</i><i style="--i:32">ק</i><i style="--i:33">ר</i><i style="--i:34">נ</i><i style="--i:35">י</i><i style="--i:36">ו</i><i style="--i:37">פ</i><i style="--i:38">צ</i><i style="--i:39">י</i><i style="--i:40">א</i><i style="--i:41">ל</i><i style="--i:42">י</i><i style="--i:43">ת</i></span></span></span></div>
@@ -1877,6 +1900,13 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
     msg.textContent="תודה "+name+", הפנייה נקלטה. ניצור קשר בהקדם לתיאום פגישת הייעוץ.";
     this.reset();
   });
+
+  /* mobile hero: header logo appears once the large logo has scrolled away */
+  (function(){
+    var l=document.querySelector(".hero-logo img"),h=document.getElementById("hdr");
+    if(!l||!h)return;
+    new IntersectionObserver(function(e){h.classList.toggle("at-hero",e[e.length-1].isIntersecting);},{rootMargin:"-72px 0px 0px 0px"}).observe(l);
+  })();
 
   /* HERO: keep blurred background video in step with the sharp one */
   (function(){
