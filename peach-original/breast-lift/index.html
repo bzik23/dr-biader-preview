@@ -1196,6 +1196,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
 .ft-nav{align-items:center}.ft-nav h3{margin:0;padding-inline-end:clamp(18px,2.4vw,38px);border-inline-end:1px solid rgba(194,154,74,.55)}
 @media (max-width:760px){.ft-nav h3{width:100%;text-align:center;padding:0 0 .5rem;border:0}}
 .ft-soc{display:flex;gap:.8rem}
+.form-ok{display:flex;align-items:flex-start;gap:.7rem;margin:0;padding:.35rem 0;font-size:.98rem;font-weight:500;line-height:1.5;cursor:pointer}.form-ok input{flex:none;width:22px;height:22px;margin:.05rem 0 0;padding:0;accent-color:var(--olive-deep);cursor:pointer}.form-ok input[aria-invalid="true"]{outline:2px solid var(--mauve-deep);outline-offset:2px}.form-ok a{color:var(--mauve-deep);text-decoration:underline;text-underline-offset:3px}
 .form-priv{margin:0;font-size:.95rem;line-height:1.55;color:var(--muted);text-wrap:pretty}.form-priv a{color:var(--mauve-deep);text-decoration:underline;text-underline-offset:3px}
 .ft-soc a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#fff;transition:transform .3s cubic-bezier(.22,.8,.24,1)}
 .ft-soc a:hover{transform:translateY(-3px)}footer a:focus-visible{outline:2px solid #E8C988;outline-offset:4px}
@@ -1486,8 +1487,9 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
             <label for="f-msg">הודעה</label>
             <textarea id="f-msg" name="msg" rows="3" placeholder="מה חשוב לכם לשתף לפני הפגישה?"></textarea>
           </div>
+          <label class="form-ok" for="f-ok"><input id="f-ok" name="privacy_ok" type="checkbox" required><span>אני מאשר/ת את <a href="../privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a> ומסכים/ה לשימוש כמפורט בה *</span></label>
           <button class="btn btn-primary" type="submit" style="justify-content:center">שליחה לתיאום ייעוץ</button>
-          <p class="form-priv">הפרטים נמסרים מרצון ומשמשים לחזרה אליכם ולתיאום הייעוץ. אין צורך לפרט כאן מידע רפואי. <a href="../privacy/">מדיניות הפרטיות</a></p>
+          <p class="form-priv">הפרטים נמסרים מרצון ומשמשים לחזרה אליכם ולתיאום הייעוץ. אין צורך לפרט כאן מידע רפואי.</p>
           <p class="form-msg" id="fmsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -1636,10 +1638,14 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
     var phone=document.getElementById("f-phone").value.trim();
     var msg=document.getElementById("fmsg");
     if(!name||!phone){msg.style.color="var(--mauve-deep)";msg.textContent="נא למלא שם וטלפון כדי שנחזור אליכם.";return;}
+    var ok=document.getElementById("f-ok");
+    if(!ok.checked){ok.setAttribute("aria-invalid","true");ok.focus();msg.style.color="var(--mauve-deep)";msg.textContent="כדי לשלוח, יש לאשר את מדיניות הפרטיות.";return;}
     msg.style.color="var(--olive-deep)";
     msg.textContent="תודה "+name+", הפנייה נקלטה. ניצור קשר בהקדם לתיאום פגישת הייעוץ.";
     this.reset();
   });
+
+  document.getElementById("f-ok").addEventListener("change",function(){if(this.checked){this.removeAttribute("aria-invalid");document.getElementById("fmsg").textContent="";}});
 
   /* mobile treatment cards: one open at a time; a link to #t-... opens its card */
   (function(){
