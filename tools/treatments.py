@@ -100,7 +100,7 @@ def way(name,steps,rec):
       <div class="tp-rec"><h3>{name}</h3><dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rec)}</dl></div></div></section>'''
 def doc(img,w,h,pos,alt,q,t):
     return f'''<section class="tp-doc"><div class="wrap tp-dgrid"><div class="tp-dimg"><img src="../../img/{img}" width="{w}" height="{h}" style="object-position:{pos}" alt="{alt}" loading="lazy" decoding="async"></div>
-      <div><blockquote>“{q}”</blockquote><p>{t}</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div></div></section>'''
+      <div><blockquote>“{q}”</blockquote><p>{t}</p><a class="tp-link" href="../about/">עוד על ד״ר ביאדר</a></div></div></section>'''
 def faqs(name,L):
     return f'''<section class="section tp-faq"><div class="wrap tp-two"><div><h2>שאלות נפוצות על {name}</h2><p class="lead">יש לכם שאלה אחרת? <a href="#wa" data-wa>אפשר לכתוב לנו בוואטסאפ</a>.</p></div>
       <div>{''.join(f'<details{" open" if n==0 else ""}><summary>{q}</summary><p>{x}</p></details>' for n,(q,x) in enumerate(L))}</div></div></section>'''

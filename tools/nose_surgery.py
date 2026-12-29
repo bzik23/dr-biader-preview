@@ -126,7 +126,7 @@ main=f'''<main id="top">
 
     <section class="tp-doc"><div class="wrap tp-dgrid">
       <div class="tp-dimg"><img src="../../img/lift-or.webp" width="1400" height="933" alt="ד״ר ביאדר בלאל בזמן ניתוח" loading="lazy" decoding="async"></div>
-      <div><blockquote>“צריך לעשות את זה בצורה חכמה ומעודנת.”</blockquote><p>כך ד״ר ביאדר מסביר את הגישה שלו תוך כדי ניתוח: להסיר רק מה שצריך, לשמור על התמיכה של האף ועל הנשימה, ולהימנע ממראה מלאכותי. הוא מומחה בכירורגיה פלסטית, עם למעלה מ-13 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית, התחום שעוסק במבנה הפנים.</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div>
+      <div><blockquote>“צריך לעשות את זה בצורה חכמה ומעודנת.”</blockquote><p>כך ד״ר ביאדר מסביר את הגישה שלו תוך כדי ניתוח: להסיר רק מה שצריך, לשמור על התמיכה של האף ועל הנשימה, ולהימנע ממראה מלאכותי. הוא מומחה בכירורגיה פלסטית, עם למעלה מ-13 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית, התחום שעוסק במבנה הפנים.</p><a class="tp-link" href="../about/">עוד על ד״ר ביאדר</a></div>
     </div></section>
 
     <section class="section nr"><div class="wrap"><h2>מטופלים.ות מספרים.ות</h2><div class="nr-grid">{''.join(f'<figure><blockquote>{q}</blockquote><figcaption><b>{n}</b>{t}</figcaption></figure>' for q,n,t in rev)}</div></div></section>

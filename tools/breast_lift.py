@@ -98,7 +98,7 @@ main=f'''<main id="top">
 
     <section class="tp-doc"><div class="wrap tp-dgrid">
       <div class="tp-dimg"><img src="../../img/lift-or.webp" width="1400" height="933" alt="ד״ר ביאדר בלאל בזמן ניתוח" loading="lazy" decoding="async"></div>
-      <div><blockquote>“אין טיפול אחד שמתאים לכולם.”</blockquote><p>ד״ר ביאדר בלאל הוא מומחה בכירורגיה פלסטית, עם למעלה מ-13 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית. לפני שמדברים על ניתוח, הוא רוצה להבין אתכם: מה מפריע, מה חשוב לשמור, ועם מה יהיה לכם נוח.</p><a class="tp-link" href="../#about">עוד על ד״ר ביאדר</a></div>
+      <div><blockquote>“אין טיפול אחד שמתאים לכולם.”</blockquote><p>ד״ר ביאדר בלאל הוא מומחה בכירורגיה פלסטית, עם למעלה מ-13 שנות ניסיון ותת-התמחות בכירורגיה קרניופציאלית. לפני שמדברים על ניתוח, הוא רוצה להבין אתכם: מה מפריע, מה חשוב לשמור, ועם מה יהיה לכם נוח.</p><a class="tp-link" href="../about/">עוד על ד״ר ביאדר</a></div>
     </div></section>
 
     <section class="section tp-faq"><div class="wrap tp-two"><div><h2>שאלות נפוצות על הרמת חזה</h2><p class="lead">לא מצאת תשובה? <a href="#wa" data-wa>אפשר לכתוב לנו בוואטסאפ</a>.</p></div>
