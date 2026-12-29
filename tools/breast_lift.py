@@ -9,7 +9,7 @@ H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 a='<a href="#t-breast">הרמת חזה</a>'
 if a in H:
     assert H.count(a)==1; H=H.replace(a,'<a href="breast-lift/">הרמת חזה</a>'); open('peach-original/index.html','w',encoding='utf-8',newline='\n' ).write(H)
-home=H.replace('href="breast-lift/"','href="./"')
+home=H
 def ab(x): return rel(x,'breast-lift',())
 k=home.index('</style>',home.index('LAYOUT CONCEPT')); head=home[:k]
 head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',head)
