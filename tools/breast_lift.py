@@ -159,10 +159,10 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
 .tp-pair p{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.6rem;font-size:.92rem;color:var(--muted)}
 .tp-pair i{width:30px;border-top:2px dashed #94691F}
 .tp-way{overflow-x:clip}
-/* a gentle wave travels along the line, in the direction of the steps */
-.tp-steps::before{content:"";position:absolute;z-index:-1;top:86px;left:12%;right:12%;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18'%3E%3Cpath d='M-14 9Q0 -5 14 9T42 9T70 9' fill='none' stroke='%23C29A4A' stroke-width='1.7'/%3E%3C/svg%3E") 0 0/56px 18px repeat-x;animation:tpWave 2.6s linear infinite}
-@keyframes tpWave{to{background-position:-56px 0}}
-@keyframes tpWaveV{to{background-position:0 40px}}
+/* straight gold line, a soft light travels along it in the direction of the steps */
+.tp-steps::before{content:"";position:absolute;z-index:-1;left:12%;right:12%;top:83px;height:24px;background:radial-gradient(closest-side,#FFF3DC 0,#F6B163 16%,rgba(240,150,84,.5) 42%,rgba(240,150,84,0) 100%) calc(100% + 240px) 50%/240px 24px no-repeat,linear-gradient(rgba(194,154,74,.6),rgba(194,154,74,.6)) 0 50%/100% 2px no-repeat;animation:npLight 4.2s cubic-bezier(.45,.1,.55,.9) infinite}
+@keyframes npLight{from{background-position:calc(100% + 240px) 50%,0 50%}to{background-position:-240px 50%,0 50%}}
+@keyframes npLightV{from{background-position:50% -200px,50% 0}to{background-position:50% calc(100% + 200px),50% 0}}
 @media (prefers-reduced-motion:reduce){.tp-steps::before{animation:none!important}}
 .tp-steps .wl-pic{width:190px;height:190px}
 .tp-rec{margin-top:clamp(48px,6vw,80px)}
@@ -195,7 +195,7 @@ main .section h2{font-size:var(--fs-h2);line-height:1.15;text-wrap:balance}
   .tp-steps{grid-template-columns:1fr;gap:1.6rem;text-align:start;max-width:560px;margin-inline:auto}
   .tp-steps li{display:grid;grid-template-columns:128px 1fr;gap:1.1rem;align-items:center}
   .tp-steps .wl-pic{width:128px;height:128px}
-  .tp-steps::before{top:64px;bottom:64px;left:auto;right:55px;width:18px;height:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='40'%3E%3Cpath d='M9 -10Q-5 0 9 10T9 30T9 50' fill='none' stroke='%23C29A4A' stroke-width='1.7'/%3E%3C/svg%3E") 0 0/18px 40px repeat-y;animation-name:tpWaveV}
+  .tp-steps::before{bottom:64px;left:auto;top:64px;height:auto;right:52px;width:24px;background:radial-gradient(closest-side,#FFF3DC 0,#F6B163 16%,rgba(240,150,84,.5) 42%,rgba(240,150,84,0) 100%) 50% -200px/24px 200px no-repeat,linear-gradient(rgba(194,154,74,.6),rgba(194,154,74,.6)) 50% 0/2px 100% no-repeat;animation-name:npLightV}
   .tp-steps{gap:2.6rem}
   .tp-rec dl{grid-template-columns:1fr 1fr;border-top:0}.tp-rec dl div{border-top:1px solid #C29A4A}
 }
