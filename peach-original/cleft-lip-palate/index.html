@@ -1598,13 +1598,26 @@ main [id]{scroll-margin-top:80px}
   document.querySelectorAll(".has-mega").forEach(function(w){
     var b=w.querySelector(".mg-btn"),t=0;
     function set(o){clearTimeout(t);if(o)closers.forEach(function(f){if(f!==set)f(false);});w.classList.toggle("open",o);b.setAttribute("aria-expanded",o);}
-    w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){set(true);}});
-    w.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){clearTimeout(t);t=setTimeout(function(){set(false);},220);}});
-    /* categories: small delay so a diagonal move toward the list does not switch */
+    /* with the other menu open, brushing past this title on the way down must not swap menus */
+    var st=0;
+    w.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;var o=document.querySelector(".has-mega.open");clearTimeout(st);if(o&&o!==w)st=setTimeout(function(){set(true);},180);else set(true);});
+    w.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){clearTimeout(st);clearTimeout(t);t=setTimeout(function(){set(false);},350);}});
+    /* categories: while the mouse is heading toward the list, the rows it crosses do not switch; moving straight up or down does */
     var cats=[].slice.call(w.querySelectorAll(".mg-cat")),panes=w.querySelectorAll(".mg-pane"),pics=w.querySelectorAll(".mg-pic img"),ct=0;
     function pick(i){clearTimeout(ct);[cats,panes,pics].forEach(function(l){[].forEach.call(l,function(x,n){x.classList.toggle("on",n===i);});});}
+    var trail=[],box=w.querySelector(".mg-panes");
+    w.querySelector(".mg-cats").addEventListener("pointermove",function(e){trail.push([e.clientX,e.clientY,performance.now()]);if(trail.length>40)trail.shift();});
+    function aiming(){
+      var n=performance.now(),l=trail[trail.length-1];if(trail.length<2||n-l[2]>320)return false;
+      var f=trail.filter(function(q){return l[2]-q[2]<160;})[0];if(f===l)f=trail[trail.length-2]; /* slow computer: events arrive in jumps */
+      var dx=f[0]-l[0],r=box.getBoundingClientRect();
+      if(dx<3)return false;
+      var y=l[1]+(l[1]-f[1])/dx*Math.max(0,l[0]-r.right);
+      return y>r.top-50&&y<r.bottom+50;
+    }
+    function want(i){clearTimeout(ct);ct=setTimeout(function(){if(aiming())want(i);else pick(i);},70);}
     cats.forEach(function(c,i){
-      c.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){clearTimeout(ct);ct=setTimeout(function(){pick(i);},110);}});
+      c.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&!c.classList.contains("on"))want(i);});
       c.addEventListener("pointerleave",function(){clearTimeout(ct);});
       c.addEventListener("focus",function(){pick(i);});
       /* a category with its own page: mouse and keyboard go straight there, a first tap only opens its list */
