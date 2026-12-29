@@ -528,6 +528,8 @@ header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var
 .trust-cell:nth-child(5n+4) .trust-ic{background:var(--ic4)}
 .trust-cell:nth-child(5n+5) .trust-ic{background:var(--ic5)}
 .trust-ic{color:var(--trust-ic)!important}
+/* phones: craniofacial surgery sits beside the expertise cell, years of experience moves to the second row */
+@media (max-width:560px){.trust-cell:nth-child(2){order:2}.trust-cell:nth-child(3){order:1}.trust-cell:nth-child(n+4){order:3}}
 .trust-cell span{display:block;margin-top:.45rem;font-size:.875rem;color:var(--ink);font-weight:500;letter-spacing:.01em;line-height:1.5}
 
 /* ============ SECTION HEAD ============ */
