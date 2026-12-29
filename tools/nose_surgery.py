@@ -99,7 +99,7 @@ main=f'''<main id="top">
       <div class="sec-head center"><h2>ניתוח אף סגור או פתוח?</h2><p class="lead">שתי הגישות טובות. ההבדל הוא במקום החתכים, והבחירה נעשית לפי האף שלכם.</p></div>
       <div class="nm-grid">
         <article><h3>גישה סגורה</h3><p>כל החתכים נמצאים בתוך האף, בלי צלקת חיצונית בין הנחיריים.</p><ul><li>מתאימה להסרת גבנון ולעידון הקצה</li><li>ההחלמה לרוב מהירה יותר</li><li>דורשת מיומנות, כי שדה הראייה מצומצם</li></ul></article>
-        <figure class="nm-film"><div class="ff"><video playsinline preload="none" poster="../../img/nose-closed-poster.webp" width="630" height="840" aria-label="ד״ר ביאדר מסביר על ניתוח אף סגור"><source src="../../media/nose-closed.mp4" type="video/mp4"></video>{CTL}</div>
+        <figure class="nm-film"><div class="ff"><video playsinline preload="none" poster="../../img/nose-closed-poster.webp" width="630" height="840" aria-label="ד״ר ביאדר מסביר על ניתוח אף סגור"><source src="../../media/nose-closed.mp4" type="video/mp4"><track kind="captions" srclang="he" label="עברית" src="../../media/nose-closed.vtt" default></video>{CTL}</div>
           <figcaption><b>ד״ר ביאדר מסביר תוך כדי ניתוח</b><small>דקה אחת · כולל צילום מחדר הניתוח</small></figcaption></figure>
         <article><h3>גישה פתוחה</h3><p>נוסף חתך קטן בעור שבין הנחיריים, שבדרך כלל מיטשטש עם הזמן.</p><ul><li>מתאימה למבנה מורכב ולאסימטריה</li><li>נפוצה בניתוחים חוזרים</li><li>הנפיחות בקצה עשויה להימשך יותר</li></ul></article>
       </div>
