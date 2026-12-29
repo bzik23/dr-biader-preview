@@ -1,5 +1,5 @@
 # run from the repo root: python -X utf8 tools/nose_surgery.py   (rerun after any change to the home header/menu/CSS)
-from links import rel
+from links import rel,meta
 import re,json,os
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 SRC=open('tools/breast_lift.py',encoding='utf-8').read()
@@ -9,7 +9,7 @@ def cut(s,a,b): i=s.index(a); return s[i:s.index(b,i)]
 k=H.index('</style>',H.index('LAYOUT CONCEPT')); head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',H[:k])
 T='ניתוח אף בתל אביב | ד״ר ביאדר בלאל, כירורג פלסטי'; D='ניתוח אף אצל ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית: לפני ואחרי, גישה סגורה ופתוחה, החלמה ותיקון ניתוח קודם.'
 assert len(T)<=60 and len(D)<=120,(len(T),len(D))
-head=re.sub(r'<title>.*?</title>',f'<title>{T}</title>\n<meta name="description" content="{D}">',head)
+head=meta(head,T,D,'nose-surgery')
 shell=ab(H[k+8:H.index('<main id="top">')])
 contact=cut(H,'<section class="section" id="contact"','</section>')+'</section>'
 def rep(s,a,b): assert a in s,a; return s.replace(a,b)

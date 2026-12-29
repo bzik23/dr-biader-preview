@@ -1,5 +1,5 @@
 # run from the repo root: python -X utf8 tools/botox.py   (rerun after any change to the home header/menu/footer/CSS)
-from links import rel
+from links import rel,meta
 import re,json,os
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 base_css=re.search(r"\ncss='''(.*?)'''",open('tools/breast_lift.py',encoding='utf-8').read(),re.S).group(1)
@@ -12,7 +12,7 @@ T='בוטוקס במצח ובצידי העיניים וחומרי מילוי | �
 assert len(T)<=60 and len(D)<=120,(len(T),len(D))
 k=H.index('</style>',H.index('LAYOUT CONCEPT')); head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',H[:k])
 head=re.sub(r'<meta name="description"[^>]*>\n?','',head)
-head=re.sub(r'<title>.*?</title>',lambda m:f'<title>{T}</title>\n<meta name="description" content="{D}">',head)
+head=meta(head,T,D,'botox')
 shell=ab(H[k+8:H.index('<main id="top">')])
 contact=ab(cut(H,'<section class="section" id="contact"','</section>')+'</section>')
 contact=rep(contact,'פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבחן את מבנה הפנים ואת תנועת השרירים, נבין מה חשוב לכם, ונבנה תוכנית טיפול אישית.')

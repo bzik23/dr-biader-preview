@@ -1,4 +1,4 @@
-from links import rel
+from links import rel,meta
 # run from the repo root: python -X utf8 tools/privacy.py   (rerun after any change to the home header/menu/footer/CSS)
 import re,os
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
@@ -9,7 +9,7 @@ T='מדיניות פרטיות | ד״ר ביאדר בלאל, כירורג פלס
 assert len(T)<=60 and len(D)<=120,(len(T),len(D))
 k=H.index('</style>',H.index('LAYOUT CONCEPT')); head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',H[:k])
 head=re.sub(r'<meta name="description"[^>]*>\n?','',head)
-head=re.sub(r'<title>.*?</title>',lambda m:f'<title>{T}</title>\n<meta name="description" content="{D}">',head)
+head=meta(head,T,D,'privacy')
 shell=ab(H[k+8:H.index('<main id="top">')])
 foot=ab(cut(H,'  <footer>','<script>\n(function(){\n  "use strict"'))
 js=H[H.index('<script>\n(function(){\n  "use strict"'):]

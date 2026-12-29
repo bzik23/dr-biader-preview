@@ -1,7 +1,7 @@
 # run from the repo root: python -X utf8 tools/treatments.py   (rerun after any change to the home header/menu/CSS)
 # builds: eyelid-surgery, ear-pinning, breast-reduction, breast-augmentation, tummy-tuck, liposuction
 import re,json,os
-from links import rel
+from links import rel,meta
 H=open('peach-original/index.html',encoding='utf-8').read().replace('\r\n','\n')
 def cut(s,a,b): i=s.index(a); return s[i:s.index(b,i)]
 def rep(s,a,b): assert a in s,a; return s.replace(a,b)
@@ -284,7 +284,7 @@ exec(open('tools/more_treatments.py',encoding='utf-8').read())
 for p in P:
     s=p['slug']; assert len(p['T'])<=60 and len(p['D'])<=120,(s,len(p['T']),len(p['D']))
     ab=lambda x:rel(x,s,p['keep'])
-    hd=re.sub(r'<title>.*?</title>',lambda m:f'<title>{p["T"]}</title>\n<meta name="description" content="{p["D"]}">',HEAD)
+    hd=meta(HEAD,p['T'],p['D'],s)
     c=rep(CONTACT,'פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק מה מתאים לכם, נענה על כל שאלה, ותצאו עם תמונה ברורה.')
     c=rep(c,'מה תרצו לשתף','מה חשוב לכם לשתף'); c=rep(c,f'<option>{p["opt"]}</option>',f'<option selected>{p["opt"]}</option>')
     j=rep(JS0,'כדי שנחזור אליכם','ונחזור אליכם בהקדם'); j=rep(j,'היי, הגעתי מהאתר ואשמח לתאם פגישת ייעוץ',f'היי, הגעתי מעמוד {p["crumb"]} באתר ואשמח לתאם פגישת ייעוץ')

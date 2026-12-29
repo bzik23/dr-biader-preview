@@ -1,4 +1,4 @@
-from links import rel
+from links import rel,meta
 import re,json,os,sys
 from PIL import Image
 # run from the repo root: python -X utf8 tools/breast_lift.py [scratch dir with source photos]
@@ -15,7 +15,7 @@ k=home.index('</style>',home.index('LAYOUT CONCEPT')); head=home[:k]
 head=re.sub(r'<link rel="preload" as="video"[^>]*>\n','',head)
 T='ניתוח הרמת חזה | ד״ר ביאדר בלאל, כירורג פלסטי'; D='ניתוח הרמת חזה אצל ד״ר ביאדר בלאל, מומחה בכירורגיה פלסטית בתל אביב: עם שתל או בלי, צלקות, החלמה ומחיר.'
 assert len(T)<=60 and len(D)<=120,(len(T),len(D))
-head=re.sub(r'<title>.*?</title>',f'<title>{T}</title>\n<meta name="description" content="{D}">',head)
+head=meta(head,T,D,'breast-lift')
 j=home.index('<main id="top">'); shell=ab(home[k+8:j])
 contact=home[home.index('<section class="section" id="contact"'):]; contact=contact[:contact.index('</section>')+10]
 contact=contact.replace('<h2>נתחיל בשיחה</h2>','<h2>נתחיל בשיחה</h2>').replace('פגישת ייעוץ היא הצעד הראשון. נכיר, נבין מה חשוב לכם, ונבנה יחד את התהליך הנכון.','בפגישת הייעוץ נבדוק מה מתאים לכם, נענה על כל שאלה, ותצאו עם תמונה ברורה.').replace('מה תרצו לשתף','מה חשוב לכם לשתף').replace('<option>ניתוח אף</option>','<option selected>הרמת חזה</option><option>ניתוח אף</option>')
