@@ -542,7 +542,20 @@ header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var
 .trust-cell:nth-child(5n+5) .trust-ic{background:var(--ic5)}
 .trust-ic{color:var(--trust-ic)!important}
 /* phones: craniofacial surgery sits beside the expertise cell, years of experience moves to the second row */
-@media (max-width:560px){.trust-cell:nth-child(2){order:2}.trust-cell:nth-child(3){order:1}.trust-cell:nth-child(n+4){order:3}}
+/* phones: one item at a time, soft cross-fade every 2s (JS adds .ts-on) */
+.ts-dots{display:none}
+@media (max-width:760px){
+  .trust-row.ts-on{display:grid;grid-template-columns:minmax(0,1fr);touch-action:pan-y}
+  .ts-on .trust-cell{grid-area:1/1;align-self:start;padding:1.7rem 1rem .9rem;opacity:0;transform:translateX(-14px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+  .ts-on .trust-cell.out{transform:translateX(14px)}
+  .ts-on .trust-cell.on{opacity:1;transform:none}
+  .ts-on .trust-cell b{font-size:1.6rem}.ts-on .trust-cell span{font-size:1rem}
+  .ts-on+.ts-dots{display:flex;justify-content:center;padding-bottom:.7rem}
+  .ts-dots button{width:28px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+  .ts-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--mauve);opacity:.4;transition:width .4s,opacity .4s,background .4s}
+  .ts-dots button[aria-current="true"]::before{width:18px;opacity:1;background:#C29A4A}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.ts-on .trust-cell,.ts-dots button::before{transition:none}}
 .trust-cell span{display:block;margin-top:.45rem;font-size:.875rem;color:var(--ink);font-weight:500;letter-spacing:.01em;line-height:1.5}
 
 /* ============ SECTION HEAD ============ */

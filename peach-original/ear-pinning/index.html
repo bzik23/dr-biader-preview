@@ -542,7 +542,20 @@ header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var
 .trust-cell:nth-child(5n+5) .trust-ic{background:var(--ic5)}
 .trust-ic{color:var(--trust-ic)!important}
 /* phones: craniofacial surgery sits beside the expertise cell, years of experience moves to the second row */
-@media (max-width:560px){.trust-cell:nth-child(2){order:2}.trust-cell:nth-child(3){order:1}.trust-cell:nth-child(n+4){order:3}}
+/* phones: one item at a time, soft cross-fade every 2s (JS adds .ts-on) */
+.ts-dots{display:none}
+@media (max-width:760px){
+  .trust-row.ts-on{display:grid;grid-template-columns:minmax(0,1fr);touch-action:pan-y}
+  .ts-on .trust-cell{grid-area:1/1;align-self:start;padding:1.7rem 1rem .9rem;opacity:0;transform:translateX(-14px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+  .ts-on .trust-cell.out{transform:translateX(14px)}
+  .ts-on .trust-cell.on{opacity:1;transform:none}
+  .ts-on .trust-cell b{font-size:1.6rem}.ts-on .trust-cell span{font-size:1rem}
+  .ts-on+.ts-dots{display:flex;justify-content:center;padding-bottom:.7rem}
+  .ts-dots button{width:28px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+  .ts-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--mauve);opacity:.4;transition:width .4s,opacity .4s,background .4s}
+  .ts-dots button[aria-current="true"]::before{width:18px;opacity:1;background:#C29A4A}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.ts-on .trust-cell,.ts-dots button::before{transition:none}}
 .trust-cell span{display:block;margin-top:.45rem;font-size:.875rem;color:var(--ink);font-weight:500;letter-spacing:.01em;line-height:1.5}
 
 /* ============ SECTION HEAD ============ */
@@ -1784,6 +1797,23 @@ main [id]{scroll-margin-top:80px}
   });
 
   document.getElementById("f-ok").addEventListener("change",function(){if(this.checked){this.removeAttribute("aria-invalid");document.getElementById("fmsg").textContent="";}});
+
+  /* trust strip on phones: soft slider, 2s each; waits after a touch, off-screen, or when motion is turned off */
+  (function(){
+    var row=document.querySelector(".trust-row");if(!row)return;
+    var c=[].slice.call(row.children),calm=matchMedia("(prefers-reduced-motion:reduce)"),phone=matchMedia("(max-width:760px)"),i=0,hold=0,seen=false,down=false,x=0,y=0;
+    c.splice(1,2,c[2],c[1]); /* craniofacial before 13+ */
+    var dots=document.createElement("div");dots.className="ts-dots";
+    c.forEach(function(e,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",e.querySelector("b").textContent);b.addEventListener("click",function(){hold=Date.now()+6000;go(k);});dots.appendChild(b);});
+    row.after(dots);
+    function go(n){var o=i;i=(n+c.length)%c.length;c.forEach(function(e,k){e.classList.toggle("on",k===i);e.classList.toggle("out",k===o&&o!==i);dots.children[k].setAttribute("aria-current",k===i);});}
+    go(0);row.classList.add("ts-on");
+    row.addEventListener("touchstart",function(e){down=true;x=e.touches[0].clientX;y=e.touches[0].clientY;},{passive:true});
+    row.addEventListener("touchend",function(e){down=false;var t=e.changedTouches[0],d=t.clientX-x;hold=Date.now()+4000;if(Math.abs(d)>35&&Math.abs(d)>Math.abs(t.clientY-y))go(i+(d>0?1:-1));},{passive:true});
+    row.addEventListener("touchcancel",function(){down=false;},{passive:true});
+    new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;},{threshold:.4}).observe(row);
+    setInterval(function(){if(seen&&!down&&phone.matches&&!calm.matches&&!document.hidden&&Date.now()>=hold&&!document.documentElement.classList.contains("a11y-still"))go(i+1);},2000);
+  })();
 
   /* mobile treatment cards: one open at a time; a link to #t-... opens its card */
   (function(){
