@@ -29,7 +29,8 @@ CSS=re.search(r"\ncss='''(.*?)'''",LIFT,re.S).group(1)+re.search(r"\ncss=base_cs
 .tx{padding:clamp(28px,4vw,48px) 0 0}.tx .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;align-items:center}.tx b{font-family:var(--font-display);font-size:1.25rem}
 .tx a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--mauve-deep);text-decoration:underline;text-decoration-color:#C29A4A;text-underline-offset:6px}
 .tp-o3 a,.tp-faq details a,.tz a:not(.tp-link){color:var(--mauve-deep);text-decoration:underline;text-underline-offset:4px}
-@media (max-width:980px){.nh-film,.nh-film.tall{width:min(72vw,340px)}.tc{max-width:none}.tm article .tm-i{width:130px}}
+.ff video{border-radius:26px}
+@media (max-width:980px){.nh-film,.nh-film.tall{width:min(100%,430px)}.tc{max-width:none}.tm article .tm-i{width:130px}}
 @media (max-width:620px){.tp-facts dd{white-space:normal;font-size:1.2rem}.tz .tp-pair{gap:1.4rem 1.9rem}}
 '''
 CTL=re.search(r"\nCTL='(.*?)'\n",NOSE).group(1)
