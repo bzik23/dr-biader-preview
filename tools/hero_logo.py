@@ -1,0 +1,51 @@
+# builds /hero-logo/ from /peach-original/: on desktop too, the hero shows only the logo; the copy moves under it, above the trust strip
+import re,pathlib
+R=pathlib.Path(__file__).resolve().parent.parent
+s=(R/"peach-original/index.html").read_text(encoding="utf-8")
+def sub(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)
+s=re.sub(r'href="(?!https?:|tel:|mailto:|\.|/|#|data:)([a-z][a-z-]*/(?:#[\w-]+)?)"',r'href="../peach-original/\1"',s)
+sub('<meta property="og:type"','<meta name="robots" content="noindex">\n<meta property="og:type"')
+sub('dr-biader-preview/peach-original/">','dr-biader-preview/hero-logo/">')
+sub('<blockquote class="hero-quote">','<div class="hero-side"><blockquote class="hero-quote">')
+sub('222 חוות דעת של מטופלים.ות</div>\n        </div>','222 חוות דעת של מטופלים.ות</div></div>\n        </div>')
+CSS='''/* ===== desktop hero (30/12): like mobile, the logo alone beside the film; the copy follows right below, above the trust strip ===== */
+@media (min-width:981px){
+  #hero{display:block;min-height:0;padding-bottom:0}
+  #hero .hero-panels{inset:0 0 auto;height:100vh;height:100svh}
+  #hero .hero-panels::after{background:
+    linear-gradient(to top,var(--bg) 0%,rgba(var(--scrim-rgb),0) 20%),
+    linear-gradient(to left, rgba(var(--scrim-rgb),.97) 0%, rgba(var(--scrim-rgb),.93) 30%, rgba(var(--scrim-rgb),.7) 44%, rgba(var(--scrim-rgb),.25) 54%, rgba(var(--scrim-rgb),0) 62%),
+    linear-gradient(to bottom, rgba(var(--scrim-rgb),.6) 0%, rgba(var(--scrim-rgb),0) 15%),
+    radial-gradient(120% 90% at 86% 8%, var(--mauve-soft) 0%, transparent 46%)}
+  .hero-logo{position:relative;z-index:2;display:grid;place-items:center;height:100vh;height:100svh;padding-top:72px;margin-inline-end:47vw}
+  .hero-logo img{grid-area:1/1;width:min(30vw,440px,62vh);height:auto;opacity:0;animation:sgFade 1.4s cubic-bezier(.22,.8,.24,1) .2s forwards}
+  .hero-logo .hl-sub{clip-path:inset(93% -2px -2px -2px);filter:brightness(.8) drop-shadow(.35px 0 0 #94722F)}
+  #hero .hero-cue{top:0;bottom:auto;height:calc(100svh - 18px);align-items:flex-end;color:var(--ink)}
+  #hero .hero-inner{background:var(--bg);padding-block:clamp(2.6rem,6vh,4.6rem) clamp(2.8rem,6.5vh,5rem)}
+  #hero .hero-copy{max-width:1080px;margin-inline:auto;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(2.5rem,6vw,6rem);align-items:center}
+  #hero .hero-id{grid-area:1/1}
+  #hero h1.blend{grid-area:2/1;font-size:clamp(2.5rem,4.2vw,4rem)}
+  #hero .hero-side{grid-area:1/2/3/3;border-inline-start:2px solid var(--olive);padding-inline-start:clamp(1.6rem,3vw,2.8rem)}
+  #hero .hero-quote{margin:0;border:0;padding:0}
+  #hero .hero-rating{margin-top:1.3rem}
+  /* the header logo steps aside while the large one is on screen */
+  #hdr .brand{transition:opacity .35s,visibility .35s}
+  body:has(#hero) #hdr.at-hero .brand{opacity:0;visibility:hidden}
+}
+@media (min-width:981px) and (prefers-reduced-motion:reduce){.hero-logo img{opacity:1;animation:none}}
+/* the copy sits below the fold now, so its entrance waits until it is reached */
+.hero-copy.wait,.hero-copy.wait *{animation-play-state:paused!important}
+
+'''
+sub('/* ===== header actions (25/12)',CSS+'/* ===== header actions (25/12)')
+sub('  /* HERO: keep blurred background video in step','''  /* hero copy: play its entrance when it scrolls into view */
+  (function(){
+    var c=document.querySelector(".hero-copy");if(!c||!("IntersectionObserver" in window))return;
+    c.classList.add("wait");
+    new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){c.classList.remove("wait");o.disconnect();}},{threshold:.2}).observe(c);
+  })();
+
+  /* HERO: keep blurred background video in step''')
+(R/"hero-logo/index.html").write_text(s,encoding="utf-8",newline="\n")
