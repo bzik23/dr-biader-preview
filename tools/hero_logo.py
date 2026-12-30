@@ -40,6 +40,8 @@ CSS='''/* ===== desktop hero (30/12): like mobile, the logo alone beside the fil
   body:has(#hero) #hdr.at-hero .brand{opacity:0;visibility:hidden}
 }
 @media (min-width:981px) and (prefers-reduced-motion:reduce){.hero-logo img{opacity:1;animation:none}}
+/* mobile (30/12): a finer, quieter logo over the film */
+@media (max-width:980px){.hero-logo img{width:min(46vw,230px)}}
 /* the copy sits below the fold now, so its entrance waits until it is reached */
 .hero-copy.wait,.hero-copy.wait *{animation-play-state:paused!important}
 
