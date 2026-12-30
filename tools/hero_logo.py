@@ -35,9 +35,6 @@ CSS='''/* ===== desktop hero (30/12): like mobile, the logo alone beside the fil
   #hero .hero-quote{margin:0;border:0;padding:0;font-size:clamp(1.05rem,1.2vw,1.18rem);line-height:1.7}
   #hero .hero-rating{margin-top:1rem;font-size:.86rem}
   #hero .hero-rating b{font-weight:500;font-size:1rem}
-  /* the header logo steps aside while the large one is on screen */
-  #hdr .brand{transition:opacity .35s,visibility .35s}
-  body:has(#hero) #hdr.at-hero .brand{opacity:0;visibility:hidden}
 }
 @media (min-width:981px) and (prefers-reduced-motion:reduce){.hero-logo img{opacity:1;animation:none}}
 /* mobile (30/12): a finer, quieter logo over the film */
