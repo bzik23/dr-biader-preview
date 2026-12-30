@@ -20,7 +20,7 @@ CSS='''/* ===== desktop hero (30/12): like mobile, the logo alone beside the fil
     linear-gradient(to bottom, rgba(var(--scrim-rgb),.6) 0%, rgba(var(--scrim-rgb),0) 15%),
     radial-gradient(120% 90% at 86% 8%, var(--mauve-soft) 0%, transparent 46%)}
   .hero-logo{position:relative;z-index:2;display:grid;place-items:center;height:100vh;height:100svh;padding-bottom:12vh;margin-inline-end:47vw}
-  .hero-logo img{grid-area:1/1;width:min(20vw,280px,40vh);height:auto;opacity:0;animation:sgFade 1.4s cubic-bezier(.22,.8,.24,1) .2s forwards}
+  .hero-logo img{grid-area:1/1;width:clamp(160px,13.5vw,190px);height:auto;opacity:0;animation:sgFade 1.4s cubic-bezier(.22,.8,.24,1) .2s forwards}
   .hero-logo .hl-sub{clip-path:inset(93% -2px -2px -2px);filter:brightness(.8) drop-shadow(.35px 0 0 #94722F)}
   #hero .hero-cue{top:0;bottom:auto;height:calc(100svh - 18px);align-items:flex-end;color:var(--ink)}
   #hero .hero-inner{background:var(--bg);padding-block:clamp(2.6rem,6vh,4.6rem) clamp(2.8rem,6.5vh,5rem)}
