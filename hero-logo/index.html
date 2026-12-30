@@ -1023,6 +1023,11 @@ html.a11y-still .hero-logo img{opacity:1!important}
 @media (min-width:981px) and (prefers-reduced-motion:reduce){.hero-logo img{opacity:1;animation:none}}
 /* mobile (30/12): a finer, quieter logo over the film */
 @media (max-width:980px){.hero-logo img{width:min(46vw,230px)}}
+/* trust slider on phones (30/12): 1.5s each; the old item clears before the next one appears, so texts never overlap */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .ts-on .trust-cell{transition:opacity .16s ease-in,transform 0s .16s}
+  .ts-on .trust-cell.on{transition:opacity .32s ease-out .16s,transform .45s cubic-bezier(.22,.8,.24,1) .16s}
+}
 /* the copy sits below the fold now, so its entrance waits until it is reached */
 .hero-copy.wait,.hero-copy.wait *{animation-play-state:paused!important}
 
@@ -2037,7 +2042,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
 
   document.getElementById("f-ok").addEventListener("change",function(){if(this.checked){this.removeAttribute("aria-invalid");document.getElementById("fmsg").textContent="";}});
 
-  /* trust strip on phones: soft slider, 2s each; waits after a touch, off-screen, or when motion is turned off */
+  /* trust strip on phones: soft slider, 1.5s each; waits after a touch, off-screen, or when motion is turned off */
   (function(){
     var row=document.querySelector(".trust-row");if(!row)return;
     var c=[].slice.call(row.children),calm=matchMedia("(prefers-reduced-motion:reduce)"),phone=matchMedia("(max-width:760px)"),i=0,hold=0,seen=false,down=false,x=0,y=0;
@@ -2051,7 +2056,7 @@ footer h3{font-family:var(--font-display);font-weight:500;font-size:1.55rem;line
     row.addEventListener("touchend",function(e){down=false;var t=e.changedTouches[0],d=t.clientX-x;hold=Date.now()+4000;if(Math.abs(d)>35&&Math.abs(d)>Math.abs(t.clientY-y))go(i+(d>0?1:-1));},{passive:true});
     row.addEventListener("touchcancel",function(){down=false;},{passive:true});
     new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;},{threshold:.4}).observe(row);
-    setInterval(function(){if(seen&&!down&&phone.matches&&!calm.matches&&!document.hidden&&Date.now()>=hold&&!document.documentElement.classList.contains("a11y-still"))go(i+1);},2000);
+    setInterval(function(){if(seen&&!down&&phone.matches&&!calm.matches&&!document.hidden&&Date.now()>=hold&&!document.documentElement.classList.contains("a11y-still"))go(i+1);},1500);
   })();
 
   /* mobile treatment cards: one open at a time; a link to #t-... opens its card */

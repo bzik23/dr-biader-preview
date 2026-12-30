@@ -42,6 +42,11 @@ CSS='''/* ===== desktop hero (30/12): like mobile, the logo alone beside the fil
 @media (min-width:981px) and (prefers-reduced-motion:reduce){.hero-logo img{opacity:1;animation:none}}
 /* mobile (30/12): a finer, quieter logo over the film */
 @media (max-width:980px){.hero-logo img{width:min(46vw,230px)}}
+/* trust slider on phones (30/12): 1.5s each; the old item clears before the next one appears, so texts never overlap */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .ts-on .trust-cell{transition:opacity .16s ease-in,transform 0s .16s}
+  .ts-on .trust-cell.on{transition:opacity .32s ease-out .16s,transform .45s cubic-bezier(.22,.8,.24,1) .16s}
+}
 /* the copy sits below the fold now, so its entrance waits until it is reached */
 .hero-copy.wait,.hero-copy.wait *{animation-play-state:paused!important}
 
@@ -55,4 +60,6 @@ sub('  /* HERO: keep blurred background video in step','''  /* hero copy: play i
   })();
 
   /* HERO: keep blurred background video in step''')
+sub('contains("a11y-still"))go(i+1);},2000);','contains("a11y-still"))go(i+1);},1500);')
+sub("soft slider, 2s each","soft slider, 1.5s each")
 (R/"hero-logo/index.html").write_text(s,encoding="utf-8",newline="\n")
